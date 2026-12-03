@@ -1,4 +1,4 @@
-import { ParallelAgents } from "@/components/fx/agents";
+import { LazyParallelAgents as ParallelAgents } from "@/components/fx/lazy-agents";
 import { PhotoStack } from "@/components/home/photo-stack";
 import { ArrowUpRight } from "@/components/site/icons";
 import { Picture } from "@/components/site/picture";

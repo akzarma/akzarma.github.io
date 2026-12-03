@@ -1,11 +1,14 @@
 "use client";
 
-import { forwardRef, useCallback, useRef } from "react";
-import { VoiceBeam } from "voice-glow";
+import { forwardRef, lazy, Suspense, useCallback, useRef } from "react";
 
 import { Search } from "@/components/site/icons";
+import { useHydrated } from "@/hooks/use-hydrated";
+import { useInView } from "@/hooks/use-in-view";
 import { useReducedMotion } from "@/hooks/use-media";
 import { useTheme } from "@/lib/theme";
+
+const GlowImpl = lazy(() => import("@/components/fx/impl/voice-glow"));
 
 /**
  * A search field wrapped in voice-glow (libraries.dev, MIT). There is no
@@ -18,6 +21,9 @@ export const VoiceSearch = forwardRef<
 >(function VoiceSearch({ value, onChange, label, placeholder }, ref) {
   const reduce = useReducedMotion();
   const { theme } = useTheme();
+  const hydrated = useHydrated();
+  const box = useRef<HTMLDivElement>(null);
+  const near = useInView(box, { rootMargin: "500px", once: true });
   const energy = useRef({ value: 0, at: 0 });
 
   const level = useCallback(() => {
@@ -60,10 +66,18 @@ export const VoiceSearch = forwardRef<
     </div>
   );
 
-  if (reduce) return field;
+  // The glow is an overlay that loads when the field comes near, so the input
+  // itself is never re-mounted (and never loses focus) when it arrives.
   return (
-    <VoiceBeam level={level} theme={theme} colorVariant="colorful" type="default" idle={0.06} strength={0.9}>
+    <div ref={box} className="relative">
       {field}
-    </VoiceBeam>
+      {hydrated && near && !reduce && (
+        <div className="pointer-events-none absolute inset-0" aria-hidden>
+          <Suspense fallback={null}>
+            <GlowImpl level={level} theme={theme} />
+          </Suspense>
+        </div>
+      )}
+    </div>
   );
 });

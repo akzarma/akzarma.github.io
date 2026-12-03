@@ -1,28 +1,40 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { MetalFx, type MetalFxPreset } from "metal-fx";
+import { lazy, Suspense, useRef, type ReactNode } from "react";
+import type { MetalFxPreset } from "metal-fx";
 
 import { useHydrated } from "@/hooks/use-hydrated";
+import { useInView } from "@/hooks/use-in-view";
 import { useReducedMotion } from "@/hooks/use-media";
 import { useTheme } from "@/lib/theme";
 
+const MetalImpl = lazy(() => import("@/components/fx/impl/metal"));
+
 /**
  * metal-fx (libraries.dev, MIT): a WebGL liquid-metal ring around one pill.
- * It decides WebGL2 support on its first client render, so it is mounted
- * after hydration; until then (and without WebGL2) the plain pill shows.
- * Reduced motion freezes the shader.
+ * The library (and its shader) only loads once the pill is near the viewport;
+ * until then, and without WebGL2, a matching plain pill shows. Reduced motion
+ * freezes the shader.
  */
 export function MetalButton({ children, preset = "silver", className }: { children: ReactNode; preset?: MetalFxPreset; className?: string }) {
   const { theme } = useTheme();
   const reduce = useReducedMotion();
-  const mounted = useHydrated();
+  const hydrated = useHydrated();
+  const ref = useRef<HTMLDivElement>(null);
+  const near = useInView(ref, { rootMargin: "600px", once: true });
 
-  // Before hydration, a pill that matches the metal one (white in light, charcoal in dark).
-  if (!mounted) return <div className={`inline-flex rounded-full border border-line-strong bg-elevated text-ink ${className ?? ""}`}>{children}</div>;
+  const plain = <div className={`inline-flex rounded-full border border-line-strong bg-elevated text-ink ${className ?? ""}`}>{children}</div>;
   return (
-    <MetalFx variant="button" preset={preset} theme={theme} paused={reduce} strength={0.9} className={className}>
-      {children}
-    </MetalFx>
+    <div ref={ref} className="inline-flex">
+      {hydrated && near ? (
+        <Suspense fallback={plain}>
+          <MetalImpl preset={preset} theme={theme} paused={reduce} className={className}>
+            {children}
+          </MetalImpl>
+        </Suspense>
+      ) : (
+        plain
+      )}
+    </div>
   );
 }
