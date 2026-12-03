@@ -24,6 +24,7 @@ export function LivePreview({
   name,
   sizes,
   className,
+  toggleClassName,
 }: {
   shot: Shot;
   device?: "desktop" | "mobile";
@@ -31,6 +32,8 @@ export function LivePreview({
   name: string;
   sizes?: string;
   className?: string;
+  /** Where the run-it-live button sits. Defaults to the frame's corner (desktop) or below the phone. */
+  toggleClassName?: string;
 }) {
   const [on, setOn] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -69,7 +72,8 @@ export function LivePreview({
       onClick={() => setOn((v) => !v)}
       aria-pressed={on}
       className={cn(
-        "btn btn-sm absolute bottom-3 right-3 z-10 border border-line shadow-[var(--shadow-2)] backdrop-blur-md",
+        "btn btn-sm z-10 border border-line shadow-[var(--shadow-2)] backdrop-blur-md",
+        toggleClassName ?? (device === "mobile" ? undefined : "absolute bottom-3 right-3"),
         on ? "bg-pill text-pill-ink" : "bg-[color-mix(in_oklab,var(--elevated)_88%,transparent)] text-ink",
       )}
     >
@@ -82,7 +86,7 @@ export function LivePreview({
     return (
       <div className={cn("relative mx-auto w-full max-w-[260px]", className)}>
         <Iphone>{screen}</Iphone>
-        {toggle && <div className="mt-4 flex justify-center [&>button]:static">{toggle}</div>}
+        {toggle && (toggleClassName ? toggle : <div className="mt-4 flex justify-center">{toggle}</div>)}
       </div>
     );
   }

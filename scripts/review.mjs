@@ -4,7 +4,7 @@
 // Full-page screenshots land in review/ for a visual pass.
 //
 //   npm run build && npm run review            all pages
-//   npm run review -- / /projects/fieldatlas    specific pages
+//   npm run review -- / /projects/hellotag      specific pages
 //   REVIEW_SHOTS=0 npm run review              checks only
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";

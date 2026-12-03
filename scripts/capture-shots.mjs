@@ -1,8 +1,8 @@
 // Captures the screenshots used on the site from each project's live website.
 //
 //   npm run shots                         capture everything into assets/shots/
-//   npm run shots fieldatlas              capture one project
-//   npm run shots fieldatlas home-details capture one image
+//   npm run shots jctsl                   capture one project
+//   npm run shots jctsl mobile            capture one image
 //
 // Pages are rendered in headless Chromium with reduced motion, so scroll
 // reveals are already settled. Crops are chosen per section so that only
@@ -10,7 +10,7 @@
 // Output: JPEG at 2x density in assets/shots/<project>/<name>.jpg, which
 // `npm run images` then converts to responsive WebP in public/.
 import { chromium } from "playwright";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,8 +29,7 @@ const jobs = {
   fieldatlas: [
     // The product site. Only its footer mentions the company behind it, and
     // every crop here stops well above the footer.
-    { url: `${FA}/`, width: 1440, crops: [{ name: "site-home", viewport: true }, { name: "site-editions", section: "One platform, two editions" }] },
-    { url: `${FA}/`, width: 390, height: 844, crops: [{ name: "site-home-mobile", viewport: true }] },
+    { url: `${FA}/`, width: 1440, crops: [{ name: "site-home", viewport: true }] },
   ],
   threadboard: [
     {
@@ -51,34 +50,6 @@ const jobs = {
     { url: "https://hello-tag-seven.vercel.app/", width: 390, height: 844, crops: [{ name: "mobile", viewport: true }] },
   ],
 };
-
-/** Product screenshots the FieldAtlas site itself serves (signed-in screens included). */
-const fieldatlasProductShots = [
-  "research-home", "research-search", "research-hub", "research-publication", "research-solution",
-  "research-dashboard", "research-programme", "field-dashboard", "field-jobs", "field-job",
-  "field-phone-jobs", "field-phone-checklist", "field-phone-hindi",
-];
-
-/**
- * The running FieldAtlas product. Its demo workspaces get a new public address
- * each time they start; the product website reads the current one from this
- * gist, and so does this script. Only public pages of the Research edition
- * are captured (the Field edition is sign-in only).
- */
-const LIVE_GIST = "https://api.github.com/gists/9f4d215d23caffe0dc43474d83060f5c";
-
-async function liveWorkspaceJobs() {
-  const res = await fetch(LIVE_GIST, { headers: { Accept: "application/vnd.github+json" } });
-  if (!res.ok) throw new Error(`Live links gist: HTTP ${res.status}`);
-  const gist = await res.json();
-  const live = JSON.parse(gist.files["fieldatlas-live.json"].content);
-  if (live.status !== "online") throw new Error("FieldAtlas demo workspaces are offline; run ./demo up in the fieldatlas repo.");
-  const app = live.workspaces.research.url.replace(/\/$/, "");
-  return [
-    { url: `${app}/`, width: 390, height: 844, crops: [{ name: "app-research-mobile", viewport: true }] },
-    { url: `${app}/search?q=milk`, width: 390, height: 844, crops: [{ name: "app-research-search-mobile", viewport: true }] },
-  ];
-}
 
 const only = process.argv[2];
 const onlyCrop = process.argv[3];
@@ -150,23 +121,6 @@ for (const [project, list] of Object.entries(jobs)) {
   if (only && only !== project) continue;
   console.log(project);
   for (const job of list) await shoot(project, job);
-}
-
-if ((!only || only === "fieldatlas") && !onlyCrop) {
-  console.log("fieldatlas product screenshots");
-  for (const name of fieldatlasProductShots) {
-    const res = await fetch(`${FA}/assets/shots/${name}.jpg`);
-    if (!res.ok) throw new Error(`Download failed: ${name} (${res.status})`);
-    const file = out("fieldatlas", `product-${name}`);
-    await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, Buffer.from(await res.arrayBuffer()));
-    console.log(`  fieldatlas/product-${name}.jpg`);
-  }
-}
-
-if ((!only || only === "fieldatlas" || only === "fieldatlas-app") && !onlyCrop) {
-  console.log("fieldatlas live workspace");
-  for (const job of await liveWorkspaceJobs()) await shoot("fieldatlas", job);
 }
 
 await browser.close();

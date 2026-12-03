@@ -12,7 +12,6 @@ const REVAMP = "2026-12-03";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: REVAMP, changeFrequency: "monthly", priority: 1 },
-    { url: absoluteUrl("/projects/fieldatlas/"), lastModified: REVAMP, changeFrequency: "monthly", priority: 0.9 },
     ...projectsWithPages.map((p) => ({
       url: absoluteUrl(`/projects/${p.slug}/`),
       lastModified: REVAMP,

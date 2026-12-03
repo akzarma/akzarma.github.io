@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { LivePreview } from "@/components/home/live-preview";
-import { ArrowRight, ArrowUpRight, Lock } from "@/components/site/icons";
+import { ArrowRight, ArrowUpRight } from "@/components/site/icons";
 import { MagicCard } from "@/components/ui/magic-card";
 import { projectBySlug, type Project } from "@/content/projects";
 import { cn } from "@/lib/utils";
@@ -14,11 +14,12 @@ function get(slug: string) {
 }
 
 function Meta({ project }: { project: Project }) {
+  if (!project.status && !project.context) return null;
   return (
     <div className="flex flex-wrap items-center gap-2">
       {project.status && (
         <span className="chip">
-          {project.status === "Private repository" || project.status === "Company project" ? <Lock size={12} /> : <span className="status-dot !size-1.5" />}
+          <span className="status-dot !size-1.5" />
           {project.status}
         </span>
       )}
@@ -76,21 +77,21 @@ function Tile({ children, className, i = 0 }: { children: ReactNode; className?:
   );
 }
 
-function Heading({ project, as: As = "h3" }: { project: Project; as?: "h3" }) {
+function Heading({ project }: { project: Project }) {
   return (
     <div>
-      <As className="display-sm">{project.name}</As>
+      <h3 className="display-sm">{project.name}</h3>
       <p className="mt-2 text-[15px] text-ink-3">{project.tagline}</p>
     </div>
   );
 }
 
-/** A large tile with a desktop preview. */
-function Feature({ slug, i, reverse }: { slug: string; i: number; reverse?: boolean }) {
+/** Threadboard, full width: a desktop preview beside the text. */
+function Feature({ slug, i }: { slug: string; i: number }) {
   const p = get(slug);
   return (
     <Tile className="md:col-span-12" i={i}>
-      <div className={cn("grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10", reverse && "lg:[&>*:first-child]:order-2")}>
+      <div className="grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
         <div className="lg:col-span-7">
           {p.shots?.desktop && <LivePreview shot={p.shots.desktop} live={p.frameable} name={p.name} sizes="(min-width: 1024px) 720px, 100vw" />}
         </div>
@@ -106,42 +107,64 @@ function Feature({ slug, i, reverse }: { slug: string; i: number; reverse?: bool
   );
 }
 
-/** A tile with a phone preview. */
-function PhoneTile({ slug, i, className }: { slug: string; i: number; className?: string }) {
-  const p = get(slug);
-  return (
-    <Tile className={className} i={i}>
-      <div className="flex h-full flex-col gap-6 p-5 sm:p-8">
-        <Meta project={p} />
-        <Heading project={p} />
-        <p className="text-[15.5px] leading-relaxed text-ink-2">{p.summary}</p>
-        {p.shots?.mobile && (
-          <div className="mt-auto rounded-[20px] bg-surface px-6 pb-6 pt-8">
-            <LivePreview shot={p.shots.mobile} device="mobile" live={p.frameable} name={p.name} sizes="260px" />
-          </div>
-        )}
-        <Stack items={p.stack} />
-        <Links project={p} />
-      </div>
-    </Tile>
-  );
-}
+type Media = "desktop" | "phone" | ReactNode;
 
-/** A compact tile without a screenshot; `visual` illustrates what it does. */
-function TextTile({ slug, i, visual, className }: { slug: string; i: number; visual: ReactNode; className?: string }) {
+/**
+ * Every other project: a media well on top, then the text. The well has the
+ * same proportions on every tile, so tiles side by side line up whether they
+ * hold a site in a browser, a phone, or a sketch of what the project does.
+ */
+function ProjectTile({ slug, i, media, className, wellClassName }: { slug: string; i: number; media: Media; className?: string; wellClassName?: string }) {
   const p = get(slug);
+  const well = "relative aspect-[16/10] overflow-hidden rounded-[18px] bg-surface";
+  let content: ReactNode;
+  if (media === "desktop" && p.shots?.desktop) {
+    content = (
+      <div className={cn(well, "px-5 pt-5 sm:px-7 sm:pt-7", wellClassName)}>
+        <LivePreview
+          shot={p.shots.desktop}
+          live={p.frameable}
+          name={p.name}
+          sizes="(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw"
+          className="static"
+          toggleClassName="absolute bottom-3 right-3"
+        />
+      </div>
+    );
+  } else if (media === "phone" && p.shots?.mobile) {
+    content = (
+      <div className={cn(well, "pt-6 sm:pt-8", wellClassName)}>
+        <LivePreview
+          shot={p.shots.mobile}
+          device="mobile"
+          live={p.frameable}
+          name={p.name}
+          sizes="240px"
+          className="static w-[38%] max-w-none"
+          toggleClassName="absolute bottom-3 right-3"
+        />
+      </div>
+    );
+  } else {
+    content = (
+      <div className={cn(well, "well-art grid place-items-center p-5 sm:p-8", wellClassName)} aria-hidden>
+        <div className="w-full max-w-[400px]">{media}</div>
+      </div>
+    );
+  }
+
   return (
     <Tile className={className} i={i}>
-      <div className="flex h-full flex-col gap-5 p-5 sm:p-8">
-        <Meta project={p} />
-        <div className="rounded-2xl bg-surface p-4" aria-hidden>
-          {visual}
-        </div>
-        <Heading project={p} />
-        <p className="text-[15px] leading-relaxed text-ink-2">{p.summary}</p>
-        <div className="mt-auto flex flex-col gap-5 pt-1">
-          <Stack items={p.stack} />
-          <Links project={p} />
+      <div className="flex h-full flex-col p-2.5 sm:p-3">
+        {content}
+        <div className="flex flex-1 flex-col gap-5 px-3 pb-4 pt-6 sm:px-5 sm:pb-6 sm:pt-7">
+          <Meta project={p} />
+          <Heading project={p} />
+          <p className="text-[15px] leading-relaxed text-ink-2">{p.summary}</p>
+          <div className="mt-auto flex flex-col gap-5 pt-1">
+            <Stack items={p.stack} />
+            <Links project={p} />
+          </div>
         </div>
       </div>
     </Tile>
@@ -162,6 +185,50 @@ function Bubble({ children, me }: { children: ReactNode; me?: boolean }) {
 }
 
 const visuals = {
+  video: (
+    <div className="space-y-2">
+      <Bubble me>Trim the intro to 3 seconds</Bubble>
+      <Bubble me>Add a fade between scenes 2 and 3</Bubble>
+      <div className="space-y-1 pt-2">
+        <div className="flex gap-1">
+          {[18, 30, 22, 14, 26].map((w, n) => (
+            <span key={n} className="h-6 rounded-md bg-surface-3" style={{ flex: w }} />
+          ))}
+        </div>
+        <div className="flex gap-1 pr-[30%]">
+          {[26, 12, 20].map((w, n) => (
+            <span key={n} className="h-3 rounded bg-surface-2 ring-1 ring-line" style={{ flex: w }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  ),
+  editor: (
+    <ul className="mono space-y-1.5 text-[12px]">
+      {["format_text", "move_layer", "insert_asset", "set_layout"].map((t) => (
+        <li key={t} className="flex items-center justify-between rounded-lg border border-line bg-elevated px-3 py-2 text-ink-2">
+          <span>{t}</span>
+          <span className="text-ink-3">tool</span>
+        </li>
+      ))}
+    </ul>
+  ),
+  executorch: (
+    <div className="flex items-center justify-between gap-2 text-[12.5px]">
+      {["Email", "Model on the phone", "SQLite"].map((s, n) => (
+        <div key={s} className="flex flex-1 items-center gap-2">
+          <span className="w-full rounded-xl border border-line bg-elevated px-2 py-3 text-center text-ink-2">{s}</span>
+          {n < 2 && <ArrowRight size={14} className="shrink-0 text-ink-3" />}
+        </div>
+      ))}
+    </div>
+  ),
+  inbox: (
+    <div className="space-y-2">
+      <Bubble me>How much did I spend on flights in 2024?</Bubble>
+      <Bubble>I found the booking confirmations and added them up, with links to each email.</Bubble>
+    </div>
+  ),
   stockgpt: (
     <ol className="grid grid-cols-3 gap-2 text-center">
       {[
@@ -177,43 +244,6 @@ const visuals = {
       ))}
     </ol>
   ),
-  inbox: (
-    <div className="space-y-2">
-      <Bubble me>How much did I spend on flights in 2024?</Bubble>
-      <Bubble>I found the booking confirmations and added them up, with links to each email.</Bubble>
-    </div>
-  ),
-  executorch: (
-    <div className="flex items-center justify-between gap-3 text-[12.5px]">
-      {["Email", "Model on the phone", "SQLite"].map((s, n) => (
-        <div key={s} className="flex flex-1 items-center gap-2">
-          <span className="w-full rounded-xl border border-line bg-elevated px-2 py-2.5 text-center text-ink-2">{s}</span>
-          {n < 2 && <ArrowRight size={14} className="shrink-0 text-ink-3" />}
-        </div>
-      ))}
-    </div>
-  ),
-  video: (
-    <div className="space-y-2">
-      <Bubble me>Trim the intro to 3 seconds</Bubble>
-      <Bubble me>Add a fade between scenes 2 and 3</Bubble>
-      <div className="flex gap-1 pt-1">
-        {[18, 30, 22, 14, 26].map((w, n) => (
-          <span key={n} className="h-6 rounded-md bg-surface-3" style={{ flex: w }} />
-        ))}
-      </div>
-    </div>
-  ),
-  editor: (
-    <ul className="mono space-y-1.5 text-[12px]">
-      {["format_text", "move_layer", "insert_asset", "set_layout"].map((t) => (
-        <li key={t} className="flex items-center justify-between rounded-lg border border-line bg-elevated px-3 py-2 text-ink-2">
-          <span>{t}</span>
-          <span className="text-ink-3">tool</span>
-        </li>
-      ))}
-    </ul>
-  ),
 };
 
 export function Work() {
@@ -228,46 +258,30 @@ export function Work() {
             </h2>
           </div>
           <p className="lede md:col-span-5" data-reveal="fade">
-            Shipped products, open-source tools and private experiments. Screenshots come from each live site, and where a
-            site allows it, you can run it right here.
+            What I built at ngram, products I ship on my own, and open-source tools. Screenshots come from each live site,
+            and where a site allows it, you can run it right here.
           </p>
         </div>
 
         <div className="mt-14 grid gap-4 md:grid-cols-12 md:gap-5">
+          <ProjectTile slug="hellotag" media="phone" i={0} className="md:col-span-6" />
+          <ProjectTile slug="ai-video-editor" media={visuals.video} i={1} className="md:col-span-6" />
+          <ProjectTile slug="web-editor" media={visuals.editor} i={0} className="md:col-span-6" />
+          <ProjectTile slug="jctsl" media="phone" i={1} className="md:col-span-6" />
           <Feature slug="threadboard" i={0} />
-          <PhoneTile slug="jctsl" i={1} className="md:col-span-6" />
-          <PhoneTile slug="hellotag" i={2} className="md:col-span-6" />
-          <Tile className="md:col-span-12 lg:col-span-7" i={3}>
-            <CraftTile />
-          </Tile>
-          <TextTile slug="inbox-ai" i={4} visual={visuals.inbox} className="md:col-span-12 lg:col-span-5" />
-          <TextTile slug="stockgpt" i={5} visual={visuals.stockgpt} className="md:col-span-6" />
-          <TextTile slug="executorch-mobile-kit" i={6} visual={visuals.executorch} className="md:col-span-6" />
-        </div>
-
-        <div className="mt-16 flex flex-col gap-2 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6" data-reveal="fade">
-          <h3 className="title">At ngram</h3>
-          <p className="text-[14.5px] text-ink-3">Company projects, so no public links.</p>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 md:gap-5">
-          <TextTile slug="ai-video-editor" i={0} visual={visuals.video} />
-          <TextTile slug="web-editor" i={1} visual={visuals.editor} />
+          <ProjectTile slug="executorch-mobile-kit" media={visuals.executorch} i={0} className="md:col-span-6" />
+          <ProjectTile slug="craftmyresume" media="desktop" i={1} className="md:col-span-6" />
+          <ProjectTile slug="inbox-ai" media={visuals.inbox} i={0} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="fieldatlas" media="desktop" i={1} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile
+            slug="stockgpt"
+            media={visuals.stockgpt}
+            i={2}
+            className="md:col-span-12 lg:col-span-4"
+            wellClassName="md:max-lg:aspect-[16/5]"
+          />
         </div>
       </div>
     </section>
-  );
-}
-
-function CraftTile() {
-  const p = get("craftmyresume");
-  return (
-    <div className="flex h-full flex-col gap-6 p-5 sm:p-8">
-      <Meta project={p} />
-      <Heading project={p} />
-      <p className="text-[15.5px] leading-relaxed text-ink-2">{p.summary}</p>
-      {p.shots?.desktop && <LivePreview shot={p.shots.desktop} live={p.frameable} name={p.name} sizes="(min-width: 1024px) 640px, 100vw" className="mt-auto" />}
-      <Stack items={p.stack} />
-      <Links project={p} />
-    </div>
   );
 }

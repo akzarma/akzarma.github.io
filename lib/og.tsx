@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import sharp from "sharp";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -18,12 +17,6 @@ async function fonts() {
     { name: "Geist", data: regular, weight: 400 as const, style: "normal" as const },
     { name: "Geist Mono", data: mono, weight: 500 as const, style: "normal" as const },
   ];
-}
-
-/** A screenshot from assets/, resized and inlined so the image needs no network. */
-async function inlineShot(rel: string, width: number) {
-  const buf = await sharp(join(process.cwd(), rel)).resize({ width }).jpeg({ quality: 82 }).toBuffer();
-  return `data:image/jpeg;base64,${buf.toString("base64")}`;
 }
 
 const PAPER = "#fbfaf8";
@@ -88,35 +81,8 @@ export async function homeOgImage() {
             <span>end to end.</span>
           </div>
           <div style={{ fontSize: 26, color: "#3a3732", marginTop: 30, display: "flex" }}>
-            Founding engineer at ngram. Builder of FieldAtlas. Writing code since 2014.
+            Founding engineer at ngram. Writing code since 2014.
           </div>
-        </div>
-      </div>
-    ),
-    { ...ogSize, fonts: await fonts() },
-  );
-}
-
-export async function caseStudyOgImage() {
-  const shot = await inlineShot("assets/shots/fieldatlas/product-field-dashboard.jpg", 900);
-  return new ImageResponse(
-    (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: PAPER, position: "relative", fontFamily: "Geist" }}>
-        <Orbs />
-        <div style={{ display: "flex", flexDirection: "column", padding: "64px 0 64px 72px", width: 520 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <Mark />
-            <div style={{ fontSize: 22, color: INK }}>Akshay Kumar Sharma</div>
-          </div>
-          <div style={{ fontFamily: "Geist Mono", fontSize: 17, letterSpacing: "0.14em", color: INK3, marginTop: "auto" }}>CASE STUDY</div>
-          <div style={{ fontSize: 96, fontWeight: 300, letterSpacing: "-0.05em", color: INK, marginTop: 14, lineHeight: 1 }}>FieldAtlas</div>
-          <div style={{ fontSize: 25, color: "#3a3732", marginTop: 22, lineHeight: 1.35, display: "flex" }}>
-            Field work, turned into proof people can trust. Drupal 11, two editions, one isolated workspace per organisation.
-          </div>
-        </div>
-        <div style={{ display: "flex", position: "absolute", right: -60, top: 96, width: 660, borderRadius: 18, overflow: "hidden", border: "1px solid #e6e2db", boxShadow: "0 30px 70px -20px rgba(23,20,16,0.35)", background: "#fff" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- satori renders plain <img> only */}
-          <img src={shot} width={660} height={412} alt="" style={{ objectFit: "cover", objectPosition: "top left" }} />
         </div>
       </div>
     ),

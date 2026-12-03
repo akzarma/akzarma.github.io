@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { LivePreview } from "@/components/home/live-preview";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "@/components/site/icons";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/site/icons";
 import { JsonLd } from "@/components/site/json-ld";
 import { absoluteUrl, profile } from "@/content/profile";
 import { siteOgImage } from "@/lib/seo";
@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="mt-10 flex flex-wrap gap-2">
             {p.status && (
               <span className="chip">
-                {p.status === "Private repository" || p.status === "Company project" ? <Lock size={12} /> : <span className="status-dot !size-1.5" />}
+                <span className="status-dot !size-1.5" />
                 {p.status}
               </span>
             )}

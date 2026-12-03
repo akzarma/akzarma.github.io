@@ -11,7 +11,7 @@ import { absoluteUrl, profile, siteUrl, basePath } from "@/content/profile";
 import { PAPER, themeBootScript } from "@/lib/theme-script";
 
 const description =
-  "Akshay Kumar Sharma is a full-stack and AI engineer, founding engineer at ngram, and the builder of FieldAtlas. Products, case studies, experience and writing.";
+  "Akshay Kumar Sharma is a full-stack and AI engineer and founding engineer at ngram, previously at Blueshift and Deqode. Projects, open-source tools and writing.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}${basePath}/`),
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     "full-stack engineer",
     "AI engineer",
     "founding engineer",
-    "FieldAtlas",
     "Drupal 11",
     "React",
     "Next.js",
