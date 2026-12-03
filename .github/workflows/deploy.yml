@@ -1,0 +1,73 @@
+# Builds the static export and deploys it to GitHub Pages.
+#
+# Pushes to master deploy. Any other branch (and pull requests) only build,
+# so a branch can be checked without touching the live site.
+#
+# One-time setup when this lands on master: Settings → Pages → Build and
+# deployment → Source: "GitHub Actions" (it is "Deploy from a branch" today).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint and type-check
+        run: |
+          npm run lint
+          npm run typecheck
+
+      # For akzarma.github.io (a user site) the base path is empty. Should the
+      # site ever move to a project page, GitHub reports the right base path.
+      - id: pages
+        if: github.ref == 'refs/heads/master'
+        uses: actions/configure-pages@v5
+
+      - name: Build static export
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_TELEMETRY_DISABLED: 1
+
+      # GitHub Pages runs Jekyll on uploaded files unless told not to, which
+      # would hide the _next/ folder.
+      - run: touch out/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/master'
+        with:
+          path: out
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
