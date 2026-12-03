@@ -98,7 +98,7 @@ export async function homeOgImage() {
 }
 
 export async function caseStudyOgImage() {
-  const shot = await inlineShot("assets/shots/fieldatlas/app-research-home.jpg", 900);
+  const shot = await inlineShot("assets/shots/fieldatlas/product-field-dashboard.jpg", 900);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: PAPER, position: "relative", fontFamily: "Geist" }}>
@@ -116,7 +116,7 @@ export async function caseStudyOgImage() {
         </div>
         <div style={{ display: "flex", position: "absolute", right: -60, top: 96, width: 660, borderRadius: 18, overflow: "hidden", border: "1px solid #e6e2db", boxShadow: "0 30px 70px -20px rgba(23,20,16,0.35)", background: "#fff" }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- satori renders plain <img> only */}
-          <img src={shot} width={660} height={412} alt="" style={{ objectFit: "cover", objectPosition: "top" }} />
+          <img src={shot} width={660} height={412} alt="" style={{ objectFit: "cover", objectPosition: "top left" }} />
         </div>
       </div>
     ),

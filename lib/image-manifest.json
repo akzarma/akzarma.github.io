@@ -1,25 +1,4 @@
 {
-  "/images/photos/author-taj-mahal": {
-    "width": 1075,
-    "height": 1268,
-    "widths": [
-      384,
-      640,
-      1075
-    ],
-    "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBACdASoQABMAPu1iqU2ppaOiMAgBMB2JZgCsACHhoYXg2IrHtKnLt6AA/uqPeuCoAVOU3YZHUumKu8POkpTDvhliuWOs3usKgsFfkQRscbikjiEV+8eTCBFLBBwPxbRTY6kBfEBiqBQOko1B/GIlp5p7MeJPw/izvCQmEPnnppRzwMNqM8uS4Nc1NgFkh7UL/kAAAAA="
-  },
-  "/images/photos/github-hq-laptop": {
-    "width": 1280,
-    "height": 1707,
-    "widths": [
-      384,
-      640,
-      1080,
-      1280
-    ],
-    "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JaACdABego51NZgI39Lk4GAD+O+h6dLIXO8r71k7Mn8TGwWGhn4XqwhrKeBcweehsxuewbjj/kNvxGRdyRUl+7UewPklqRyt+4Qn+IW2mYACjFk3H/DOZlr2kP75s2DI/r9czvgdvK00zhlc0N9NYEvBvsAAA"
-  },
   "/images/photos/grand-canyon": {
     "width": 1080,
     "height": 720,
@@ -86,16 +65,6 @@
     ],
     "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAkAA4BaJQBdgMWg3QknMAAA/smC1CWX34OJBu4Qcz3mRR+Y1hk4Vf0t81jWG3KGtGem+DI5Yn+lUN6UBor/yJwAAA=="
   },
-  "/images/photos/rajasthan-offroad": {
-    "width": 1080,
-    "height": 1440,
-    "widths": [
-      384,
-      640,
-      1080
-    ],
-    "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JaACxG1ABppCsMvCdn+5ltJIAAMx6B3TOsgOFkddmIz0FxZ8M8ME56yUkkNASvxNvnwJUiNLGtCeYZErI7HFOVs4chu1gevUOUCBMIsfxvjGWU7iTAl8iJKMw2Sb/zfG7AtjLXmgTE7pqutQAAA=="
-  },
   "/images/photos/sikkim": {
     "width": 1080,
     "height": 1440,
@@ -137,50 +106,6 @@
     ],
     "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAABwAQCdASoQAAoAA4BaJZQCdAFAAAD+8uLafZ++S0jzimmbop8KM1SJ4ydJnwhOUKR4AAAA"
   },
-  "/images/shots/fieldatlas/app-research-fr": {
-    "width": 2880,
-    "height": 1800,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAoAA4BaJQAAXOpdPzDwAP72RrGzWt8CL11to9O6NOWUinL7IyMb4pXRHX1HWR42V2t0AAA="
-  },
-  "/images/shots/fieldatlas/app-research-home": {
-    "width": 2880,
-    "height": 1800,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAoAA4BaJYwAAu06wUCd8AD+9kYmsAtGqnH20cplNJTdSDsOzKrZQM47yEY5m+dUAUPp3FhV626v3wROnMeKHdAgOAAA"
-  },
-  "/images/shots/fieldatlas/app-research-home-tall": {
-    "width": 2880,
-    "height": 5200,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAAAQBQCdASoQAB0APu1orU6ppiSiMAgBMB2JZQDFCn9gf4tmNyYt0MWwQXwyiS7cRa+AAP7wQKcHLvIOh7QG4AhKkfCX+0e6Uyk6Cb8XE+X0XsORS3HYCUe5ipjZbPx2fnop3SKk6S8/ufSfsQWzaE/+03l/96DwZhPXLfLrvn3tuoBTeuXg2M7/H3Sh9SoWHE92udwOnKnDj5XBmgDS/Fv77Mwg8QYeoi1FcVF35QoNJeXweKgdZYXvxmdkwJmChRXedAq0a4AAAA=="
-  },
-  "/images/shots/fieldatlas/app-research-hub": {
-    "width": 2880,
-    "height": 1800,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAoAA4BaJQBOgMW5yX8hQyQAAP7rvNAqeN3Vt/YrgzSGaZpclwANwWH/uQ/sVcPPB8RP+4T/yeM4tfR9LbCOtrfdr2NCdxoAAA=="
-  },
   "/images/shots/fieldatlas/app-research-mobile": {
     "width": 780,
     "height": 1688,
@@ -189,28 +114,6 @@
       780
     ],
     "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASoQACMAPu1oq1CppaOiqqgBMB2JZwDM0y6pMfuXZjUjcAUwN5J7HB7AAP7tqVziQrZ/ggVPN3nDrdJ/1JfTln1gcOsCYx0S95NEXpjD0ORhr4pAVVCSVqFpCLj6sGOs9t7WA1f/gDGDQyDdpA4VeHGa1bMM3Jl7r/41IbgaMnM6a6Ul7MTHUSvi4u9kAA=="
-  },
-  "/images/shots/fieldatlas/app-research-publication": {
-    "width": 2880,
-    "height": 1800,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAoAA4BaJZQAAvmFLnNyF7AAAP72RiR/KTOl9dEEHooUkkdZg8tBtx5jkoewdvGYASPnl+zMuyA7P9OAdy9AURPLwAAA"
-  },
-  "/images/shots/fieldatlas/app-research-search": {
-    "width": 2880,
-    "height": 1800,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAoAA4BaJaQAAu0IvdYAAP73ElIhj1TthiH7YLsTsD79T6vYmiRoTsB0Kp192AA="
   },
   "/images/shots/fieldatlas/app-research-search-mobile": {
     "width": 780,
@@ -221,38 +124,158 @@
     ],
     "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoQACMAPu1qrVCppaQiqqgBMB2JaQDNhBffL/7VGmUYYElAAP7tqgMS9+4+CMXf6ZUq5SfOcSfmZIOiq9BA+J4LT+rPxJcqDeN9Tpk3SLhY4iqIh3PPtxjgKgA="
   },
-  "/images/shots/fieldatlas/field-handover": {
-    "width": 2880,
-    "height": 1716,
+  "/images/shots/fieldatlas/product-field-dashboard": {
+    "width": 2400,
+    "height": 1500,
     "widths": [
       640,
       1080,
       1600,
       2048
     ],
-    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACQAQCdASoQAAoAA4BaJaQAAuXJuEAA/vVHAUm8YzRJJf6M1UBpODq6hQIAAA=="
+    "blur": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAAAwAQCdASoQAAoAA4BaJaQAA3AA/vPXsr9sn8DVVJr0m/SAAAA="
   },
-  "/images/shots/fieldatlas/field-job": {
-    "width": 2880,
-    "height": 5208,
+  "/images/shots/fieldatlas/product-field-job": {
+    "width": 2400,
+    "height": 1500,
     "widths": [
       640,
       1080,
       1600,
       2048
     ],
-    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoQAB0APu1iqU2ppaOiMAgBMB2JaQAAYf7KvgO55QbqptcaAP7t5uL/hKP6BckZ0uYgIEJuTz+MvMKUZasdvodv2kBxn4R4kaqbr5/PiXW5kAAA"
+    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACQAQCdASoQAAoAA4BaJaQAAuQNMEAA/vZVvmSfgTbGEjyDOlspvo4D0AAAAA=="
   },
-  "/images/shots/fieldatlas/field-mobile": {
-    "width": 780,
-    "height": 1688,
+  "/images/shots/fieldatlas/product-field-jobs": {
+    "width": 2400,
+    "height": 1500,
     "widths": [
       640,
-      780
+      1080,
+      1600,
+      2048
     ],
-    "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoQACMAPu1kqk6ppaOiKqwBMB2JZwAD5dFfjApluOXo6+jPtul9N0kQAP7wELGiE295KNIZpDu5dpPTY/UUgun4ibgTDLjMTSHEIl0S+Va3zOMUxEePawc3+mvTSU2x1l6qNHk1DwYQd0gf0aIz7boL0E680SWGxGCA2s4dOoWn3FuW/IYxyJowJheydViBgE+wl/najshAAA=="
+    "blur": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAABwAQCdASoQAAoAA4BaJaVsKAGIAAD+89XgdQqplhzOxcC0b/AAAA=="
   },
-  "/images/shots/fieldatlas/field-top": {
+  "/images/shots/fieldatlas/product-field-phone-checklist": {
+    "width": 1109,
+    "height": 2400,
+    "widths": [
+      640,
+      1080,
+      1109
+    ],
+    "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwBACdASoQACMAPu1cqE2ppKOiNVgIATAdiWcAv+wWbUimB2d2DFMtJzJkAAD+63LNoxrO8Bid5jUzy2IQ+se43hZiS1fKsmjwVUgJVqv2e9DSDyRS9cj0fcGHkPvi01JJ6O/5IC94qLzn+nePRLYzwcEAcoyZAAA="
+  },
+  "/images/shots/fieldatlas/product-field-phone-hindi": {
+    "width": 1109,
+    "height": 2400,
+    "widths": [
+      640,
+      1080,
+      1109
+    ],
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAwCdASoQACMAPt1apE2opSOiNUgBEBuJZwAAmGDoCazwAP7w1GFOmw/xFwsQV+P+QEgpE0Of1uR7/wPFu0yh5dOZSjAUM9A8cnUgtbe7FLb3L70jq12QAAA="
+  },
+  "/images/shots/fieldatlas/product-field-phone-jobs": {
+    "width": 1109,
+    "height": 2400,
+    "widths": [
+      640,
+      1080,
+      1109
+    ],
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAwCdASoQACMAPt1apE2opSOiNUgBEBuJZwAAmGDoCazwAP7w1GQQ47+YaRfa+15gV9m82F6c4LQ7NE3pRCwULmkEX5/hbIrcSeLOdenuVtCLXF/QddkAAAA="
+  },
+  "/images/shots/fieldatlas/product-research-dashboard": {
+    "width": 2400,
+    "height": 1500,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoQAAoAA4BaJaQAAu1g6aWAAP72Fexp6Iur4LesYKXlQAAA"
+  },
+  "/images/shots/fieldatlas/product-research-home": {
+    "width": 2400,
+    "height": 1500,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAoAA4BaJYwAAu06BdmreAD+9kYmsAtGqnH20cplNSf+H57x9e3XwZE7JftdnP9uS3oB0cLgCMU7ODipjUT1bAA="
+  },
+  "/images/shots/fieldatlas/product-research-hub": {
+    "width": 2400,
+    "height": 1500,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAQCdASoQAAoAA4BaJYwAAudaQEvAAP7ijZJfonDiz+QUh5pIclTFpn3a98U60BfBwgE1jVCW0aXTrEfJj55hblNQIkj4z6Lzvm4AAAA="
+  },
+  "/images/shots/fieldatlas/product-research-programme": {
+    "width": 2400,
+    "height": 1500,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAABwAQCdASoQAAoAA4BaJaV9qAGIAAD+82FZw0phPQmoiMqAvXAAAA=="
+  },
+  "/images/shots/fieldatlas/product-research-publication": {
+    "width": 2400,
+    "height": 1500,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAoAA4BaJZQAAusoJX4UmAAA/vZGJbYV48afm+s68XBZlnHAorHaxZDeXrDFn9c/iZtanyeuuiLAdunJiEX8lxm+ZeAA"
+  },
+  "/images/shots/fieldatlas/product-research-search": {
+    "width": 2400,
+    "height": 1500,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAgCdASoQAAoAA4BaJZQC7H8AGLVFzfq3AAD+9zsly+hwstlJRsPOaSp474XcAdZ8NmH+n25xXBOeSJAAAA=="
+  },
+  "/images/shots/fieldatlas/product-research-solution": {
+    "width": 2400,
+    "height": 1500,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAoAA4BaJZQAAto5H1UhOAD+9kYmsYR4dgz32Ovbojm83T2mK0puSmWa7/xOhrT2x1UjUC5zKiLtmhYlFigA"
+  },
+  "/images/shots/fieldatlas/site-editions": {
+    "width": 2880,
+    "height": 2382,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoQAA0AA4BaJZwAAxZhT8OHoAAA/vUWx6KvKAjtYf1YNcSlDsSoMcgWSyn6GbU/DNyBAAAA"
+  },
+  "/images/shots/fieldatlas/site-home": {
     "width": 2880,
     "height": 1800,
     "widths": [
@@ -261,104 +284,16 @@
       1600,
       2048
     ],
-    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAoAA4BaJZQAAu08FxUhbM0AAP72RrHNkyKgHFoqIppZXcEeHHWiQ4N4H8m/XJiW2LSTkw0thRy3xRmkBQAA"
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAoAA4BaJZwAAug1tvBeAAD+9/EDzoL3DMhMttYt3ULd+IOSReGYfNqrwU6czgyVkqBAAAA="
   },
-  "/images/shots/fieldatlas/home-details": {
-    "width": 2880,
-    "height": 3818,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaQAAYf+DrbT/Ji/zAAD+7eTwXI0HHCCD64/mWlUDi/QNaNb3GkV2sD97t8QNyoPiUXPPqGSeh8AA"
-  },
-  "/images/shots/fieldatlas/home-editions": {
-    "width": 2880,
-    "height": 2506,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAQCdASoQAA4AA4BaJZwAA3AA/vLVLXd+heMGqsKYuQF3z/LVAXGAbvnAaklA7FLd62RGwIAAAA=="
-  },
-  "/images/shots/fieldatlas/home-flow": {
-    "width": 2880,
-    "height": 2592,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAwAgCdASoQAA4AA4BaJaQAAu19ce5yHITlAAD+9kLRVrKACeCJVyCbf2pwDVU+dtN63hAA"
-  },
-  "/images/shots/fieldatlas/home-hero": {
-    "width": 2880,
-    "height": 1402,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAQCdASoQAAgAA4BaJZwAAtuDzAAA/vP08JgQ7uKkGs/Q6dB5dS/rnkldTABNQV4eDJdKfDm1zZ4ejazYBEgAAAA="
-  },
-  "/images/shots/fieldatlas/home-platform": {
-    "width": 2880,
-    "height": 1856,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAoAA4BaJaQAAhUBxdAAAP6t+KLl9ZHp9stZO1v4z//hZG/lSIdkxxxdvoZF1PO/AXsEoIZemtlIAAA="
-  },
-  "/images/shots/fieldatlas/research-editors": {
-    "width": 2880,
-    "height": 2362,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoQAA0AA4BaJaQAAxf/mN5oAAD+9SHP6tcxVUSafCYUgTT4EAA="
-  },
-  "/images/shots/fieldatlas/research-mobile": {
+  "/images/shots/fieldatlas/site-home-mobile": {
     "width": 780,
     "height": 1688,
     "widths": [
       640,
       780
     ],
-    "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBACdASoQACMAPu1cqE2ppKOiNVgIATAdiUAZx+9QDNDIBkmnnwv5HurtUqIAAP7wETpmDbljM7XvUdr9hl7bP8O6EbgInnrjZRkEqbfVvXpKleW5Ram87l6J8zs15vb0gh7uUja/G+KWfmRXVtIkcTC+PPYrJaELo2ftFlqs89Vl7/JZ8KODLVtNf+b0p3WjFVOnqAfXulhz0qieYRydTpx5awAA"
-  },
-  "/images/shots/fieldatlas/research-states": {
-    "width": 2880,
-    "height": 1864,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoAA4BaJaQAAu19OmkSAAD+9kkrssGGNymOTrlNHAAA"
-  },
-  "/images/shots/fieldatlas/research-top": {
-    "width": 2880,
-    "height": 1800,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAoAA4BaJZwAAugxsQcwAAD+9kaxpkFkWH7xmgyqkrtnyYgMOpy5hFvbD8KbZlMagAAA"
+    "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADQBACdASoQACMAPulgp02pJaOiNVgIASAdCWcAAD6v72Zpf0zoQ7zQqWSktV7KAAD+8BE6baJLxj62Xvr21q5UH4GlFCD5jEmPqxLsB0g5O1sgJS74RRh4mVLGr29hmV+RR/4U8nTax21kGH7E0OPvgNnIasWYnCPdXtZeR+FU/ox36xnwJl+zCf5eiI8+LaIZgAAA"
   },
   "/images/shots/hellotag/mobile": {
     "width": 780,
@@ -399,17 +334,6 @@
       2048
     ],
     "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAAAwAQCdASoQAAoAA4BaJYwAA3AA/vHO7fbWk0mCBmPJ8WAA"
-  },
-  "/images/shots/threadboard/demo": {
-    "width": 2880,
-    "height": 1276,
-    "widths": [
-      640,
-      1080,
-      1600,
-      2048
-    ],
-    "blur": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABQAQCdASoQAAcAA4BaJaQABAAAAP7zE2+AlvpG0KAAAA=="
   },
   "/images/shots/threadboard/top": {
     "width": 2880,

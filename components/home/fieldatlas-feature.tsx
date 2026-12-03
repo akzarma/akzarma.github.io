@@ -61,9 +61,9 @@ export function FieldAtlasFeature() {
                   label: "Research edition",
                   content: (
                     <Shot
-                      src="/images/shots/fieldatlas/app-research-home"
-                      alt="A live FieldAtlas Research workspace: the public home page of a demo research institute, with a large headline, a search box and audience shortcuts."
-                      caption="Research edition: the public site of a live demo workspace."
+                      src="/images/shots/fieldatlas/product-research-home"
+                      alt="The public home page of a demo research institute built with FieldAtlas Research, with English and French language options, a search box and audience shortcuts."
+                      caption="Research edition: a research institute’s public site."
                     />
                   ),
                 }}
@@ -72,16 +72,16 @@ export function FieldAtlasFeature() {
                   label: "Field edition",
                   content: (
                     <Shot
-                      src="/images/shots/fieldatlas/field-top"
-                      alt="The FieldAtlas Field page: “Stop assembling WhatsApp threads into handover documents.” beside a phone showing a rooftop solar checklist with photos and readings."
-                      caption="Field edition, as presented on the product site."
+                      src="/images/shots/fieldatlas/product-field-dashboard"
+                      alt="The FieldAtlas Field dashboard of a demo solar contractor: counts of upcoming, overdue, awaiting-review and delivered jobs, with lists of jobs awaiting review and overdue jobs."
+                      caption="Field edition: a contractor’s operations dashboard."
                     />
                   ),
                 }}
               />
             </div>
             <p className="mt-4 text-center text-[13px] text-ink-3">
-              Screenshots from the live demo workspace and product site. Switch editions to compare.
+              Product screenshots from FieldAtlas’s live site, with fictional demo data. Switch editions to compare.
             </p>
           </div>
         </div>

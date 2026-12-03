@@ -1,7 +1,8 @@
 // Captures the screenshots used on the site from each project's live website.
 //
-//   npm run shots            capture everything into assets/shots/
-//   npm run shots fieldatlas capture one project
+//   npm run shots                         capture everything into assets/shots/
+//   npm run shots fieldatlas              capture one project
+//   npm run shots fieldatlas home-details capture one image
 //
 // Pages are rendered in headless Chromium with reduced motion, so scroll
 // reveals are already settled. Crops are chosen per section so that only
@@ -9,7 +10,7 @@
 // Output: JPEG at 2x density in assets/shots/<project>/<name>.jpg, which
 // `npm run images` then converts to responsive WebP in public/.
 import { chromium } from "playwright";
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -26,47 +27,16 @@ const FA = "https://fieldatlas-app.vercel.app";
  */
 const jobs = {
   fieldatlas: [
-    {
-      url: `${FA}/`,
-      width: 1440,
-      crops: [
-        // The hero starts below its small eyebrow line, so the crop starts there.
-        { name: "home-hero", fromSelector: ".hero h1", pad: 6, to: 900 },
-        { name: "home-editions", section: "Different fields. The same promise about evidence." },
-        { name: "home-flow", section: "Capture. Review. Deliver. In that order, every time." },
-        { name: "home-details", section: "The unglamorous details, done properly." },
-        { name: "home-platform", section: "Your own workspace. Not a slice of someone else’s." },
-      ],
-    },
-    {
-      url: `${FA}/research`,
-      width: 1440,
-      crops: [
-        { name: "research-top", viewport: true },
-        { name: "research-states", section: "Clear states. Clear rules. No surprises on the live site." },
-        { name: "research-editors", section: "Everything editors and translators need, in one place." },
-      ],
-    },
-    {
-      url: `${FA}/field`,
-      width: 1440,
-      crops: [
-        { name: "field-top", viewport: true },
-        { name: "field-job", section: "One job, followed all the way through." },
-        { name: "field-handover", section: "The document your customer actually keeps." },
-      ],
-    },
-    { url: `${FA}/field`, width: 390, height: 844, crops: [{ name: "field-mobile", viewport: true }] },
-    { url: `${FA}/research`, width: 390, height: 844, crops: [{ name: "research-mobile", viewport: true }] },
+    // The product site. Only its footer mentions the company behind it, and
+    // every crop here stops well above the footer.
+    { url: `${FA}/`, width: 1440, crops: [{ name: "site-home", viewport: true }, { name: "site-editions", section: "One platform, two editions" }] },
+    { url: `${FA}/`, width: 390, height: 844, crops: [{ name: "site-home-mobile", viewport: true }] },
   ],
   threadboard: [
     {
       url: "https://threadboard-mac.vercel.app/",
       width: 1440,
-      crops: [
-        { name: "top", viewport: true },
-        { name: "demo", section: "A little clarity, live." },
-      ],
+      crops: [{ name: "top", viewport: true }],
     },
   ],
   jctsl: [
@@ -81,6 +51,13 @@ const jobs = {
     { url: "https://hello-tag-seven.vercel.app/", width: 390, height: 844, crops: [{ name: "mobile", viewport: true }] },
   ],
 };
+
+/** Product screenshots the FieldAtlas site itself serves (signed-in screens included). */
+const fieldatlasProductShots = [
+  "research-home", "research-search", "research-hub", "research-publication", "research-solution",
+  "research-dashboard", "research-programme", "field-dashboard", "field-jobs", "field-job",
+  "field-phone-jobs", "field-phone-checklist", "field-phone-hindi",
+];
 
 /**
  * The running FieldAtlas product. Its demo workspaces get a new public address
@@ -98,31 +75,17 @@ async function liveWorkspaceJobs() {
   if (live.status !== "online") throw new Error("FieldAtlas demo workspaces are offline; run ./demo up in the fieldatlas repo.");
   const app = live.workspaces.research.url.replace(/\/$/, "");
   return [
-    {
-      url: `${app}/`,
-      width: 1440,
-      crops: [
-        { name: "app-research-home", viewport: true },
-        { name: "app-research-home-tall", from: 0, to: 2600 },
-      ],
-    },
-    { url: `${app}/search?q=milk`, width: 1440, crops: [{ name: "app-research-search", viewport: true }] },
-    { url: `${app}/countries/india`, width: 1440, crops: [{ name: "app-research-hub", viewport: true }] },
-    { url: `${app}/fr/home`, width: 1440, crops: [{ name: "app-research-fr", viewport: true }] },
-    {
-      url: `${app}/research/fixing-last-mile-animal-health-services-india-lessons-telangana-and-andhra-pradesh-state-livestock`,
-      width: 1440,
-      crops: [{ name: "app-research-publication", viewport: true }],
-    },
     { url: `${app}/`, width: 390, height: 844, crops: [{ name: "app-research-mobile", viewport: true }] },
     { url: `${app}/search?q=milk`, width: 390, height: 844, crops: [{ name: "app-research-search-mobile", viewport: true }] },
   ];
 }
 
 const only = process.argv[2];
+const onlyCrop = process.argv[3];
 const browser = await chromium.launch();
 
 async function shoot(project, job) {
+  if (onlyCrop && !job.crops.some((c) => c.name === onlyCrop)) return;
   const height = job.height ?? 900;
   const context = await browser.newContext({
     viewport: { width: job.width, height },
@@ -146,6 +109,7 @@ async function shoot(project, job) {
   await page.waitForTimeout(800);
 
   for (const crop of job.crops) {
+    if (onlyCrop && crop.name !== onlyCrop) continue;
     let clip;
     if (crop.viewport) {
       clip = { x: 0, y: 0, width: job.width, height };
@@ -160,7 +124,8 @@ async function shoot(project, job) {
         return { y: r.top + window.scrollY, height: r.height };
       }, crop.section);
       if (!box) throw new Error(`Section not found on ${job.url}: ${crop.section}`);
-      clip = { x: 0, y: Math.round(box.y), width: job.width, height: Math.round(box.height) };
+      const trim = crop.trimTop ?? 0;
+      clip = { x: 0, y: Math.round(box.y) + trim, width: job.width, height: Math.round(box.height) - trim };
     } else if (crop.to != null && crop.from != null) {
       const total = await page.evaluate(() => document.documentElement.scrollHeight);
       clip = { x: 0, y: crop.from, width: job.width, height: Math.min(crop.to, total) - crop.from };
@@ -187,7 +152,19 @@ for (const [project, list] of Object.entries(jobs)) {
   for (const job of list) await shoot(project, job);
 }
 
-if (!only || only === "fieldatlas" || only === "fieldatlas-app") {
+if ((!only || only === "fieldatlas") && !onlyCrop) {
+  console.log("fieldatlas product screenshots");
+  for (const name of fieldatlasProductShots) {
+    const res = await fetch(`${FA}/assets/shots/${name}.jpg`);
+    if (!res.ok) throw new Error(`Download failed: ${name} (${res.status})`);
+    const file = out("fieldatlas", `product-${name}`);
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, Buffer.from(await res.arrayBuffer()));
+    console.log(`  fieldatlas/product-${name}.jpg`);
+  }
+}
+
+if ((!only || only === "fieldatlas" || only === "fieldatlas-app") && !onlyCrop) {
   console.log("fieldatlas live workspace");
   for (const job of await liveWorkspaceJobs()) await shoot("fieldatlas", job);
 }
