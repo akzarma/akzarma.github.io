@@ -30,6 +30,12 @@ export const ArrowRight = (p: IconProps) => (
   </svg>
 );
 
+export const Plus = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
 export const ArrowLeft = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M19.5 12h-15M10.5 6l-6 6 6 6" />
