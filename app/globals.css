@@ -528,6 +528,21 @@
   mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
 }
 
+/* A fine static grain over the orbs: it reads as texture and hides the
+   banding soft gradients get on 8-bit screens. */
+.orbs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+}
+
+[data-theme="dark"] .orbs::after {
+  opacity: 0.07;
+}
+
 .orb {
   position: absolute;
   border-radius: 9999px;
