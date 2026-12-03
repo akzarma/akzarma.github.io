@@ -13,7 +13,7 @@ export const librariesDev: Credit[] = [
   { name: "liquid-gooey 0.2", href: "https://libraries.dev/gooey.html", licence: "MIT", use: "The liquid selection thumb in the theme switch and the stack filter tabs." },
   { name: "distortion-waves 0.1", href: "https://libraries.dev/waves.html", licence: "MIT", use: "The wave that carries one FieldAtlas edition into the other, on the home page and in the case study." },
   { name: "voice-glow 0.5", href: "https://libraries.dev/voice.html", licence: "MIT", use: "The glow under the stack search field, which rises as you type." },
-  { name: "bot-avatars 0.2", href: "https://libraries.dev/bots.html", licence: "MIT", use: "The four agents working in parallel in the About section." },
+  { name: "bot-avatars 0.2", href: "https://libraries.dev/bots.html", licence: "MIT", use: "The agents working in parallel in the About section, and the overnight agents in the “I sleep. My agents keep working.” card and post." },
   { name: "img-fx 0.5", href: "https://libraries.dev/image.html", licence: "MIT", use: "The case study’s screen cycler, which “generates” each FieldAtlas screenshot." },
 ];
 
