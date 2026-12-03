@@ -1,6 +1,6 @@
 # akzarma.github.io
 
-Akshay Kumar Sharma’s portfolio: work, the FieldAtlas case study, experience, stack and writing.
+Akshay Kumar Sharma’s portfolio: experience, work, stack and writing.
 
 A Next.js 16 static export, deployed to GitHub Pages. Warm-paper light theme and near-black dark theme (system by default, remembered once chosen, no flash on load), Geist light display type, and effects from [libraries.dev](https://libraries.dev) plus a few other open-source libraries. Every effect respects `prefers-reduced-motion`.
 
@@ -41,7 +41,7 @@ The site is a user site served from the domain root, so the base path is empty. 
 
 ## Why Next.js
 
-The previous site was a single 70 KB hand-written HTML page on Bootstrap and Font Awesome, nine near-identical project pages, and two unfinished React drafts (Vite and Next.js) checked in beside it. Next.js’s static export keeps GitHub Pages hosting while giving typed, single-source content, React components for the libraries.dev effects (they are React-first), build-time Open Graph images, a generated sitemap and robots file, and per-route code splitting so heavy effects (three.js, WebGL) only load on the pages and sections that use them.
+The previous site was a single 70 KB hand-written HTML page on Bootstrap and Font Awesome, nine near-identical project pages, and two unfinished React drafts (Vite and Next.js) checked in beside it. Next.js’s static export keeps GitHub Pages hosting while giving typed, single-source content, React components for the libraries.dev effects (they are React-first), build-time Open Graph images, a generated sitemap and robots file, and per-route code splitting so heavy effects (WebGL shaders, animated avatars) only load on the pages and sections that use them.
 
 Pages are exported as `/path/index.html` (`trailingSlash: true`). Next.js also writes per-route data into a folder named after each page, and GitHub Pages would pick that folder over `/path.html`.
 
