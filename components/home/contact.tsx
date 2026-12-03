@@ -7,7 +7,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="page pb-24 pt-4 md:pb-32">
       <Beam variant="colorful" size="md" strength={0.9} duration={8} radius={28}>
-        <div className="relative isolate overflow-hidden rounded-[28px] bg-surface px-6 py-16 text-center sm:px-12 sm:py-24">
+        <div className="has-orbs relative isolate overflow-hidden rounded-[28px] bg-surface px-6 py-16 text-center sm:px-12 sm:py-24">
           <div className="orbs" aria-hidden>
             <span className="orb" style={{ width: 420, height: 420, left: "-6%", top: "-30%", background: "var(--orb-2)", ["--orb-duration" as string]: "30s" }} />
             <span className="orb" style={{ width: 380, height: 380, right: "-4%", bottom: "-40%", background: "var(--orb-3)", ["--orb-dx" as string]: "-50px" }} />

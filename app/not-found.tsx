@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="page relative isolate grid min-h-[70vh] place-content-center py-24 text-center">
+    <section className="has-orbs page relative isolate grid min-h-[70vh] place-content-center py-24 text-center">
       <div className="orbs" aria-hidden>
         <span className="orb" style={{ width: 420, height: 420, left: "50%", top: "10%", marginLeft: -210, background: "var(--orb-1)" }} />
       </div>

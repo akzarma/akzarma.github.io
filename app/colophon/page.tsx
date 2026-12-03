@@ -17,9 +17,9 @@ function Table({ caption, rows }: { caption: string; rows: Credit[] }) {
         <caption className="title pb-5 text-left">{caption}</caption>
         <thead>
           <tr className="border-b border-line-strong">
-            <th scope="col" className="eyebrow w-[24%] py-3 pr-6 font-medium">Library</th>
-            <th scope="col" className="eyebrow py-3 pr-6 font-medium">Where it is used</th>
-            <th scope="col" className="eyebrow w-[22%] py-3 font-medium">Licence</th>
+            <th scope="col" className="w-[24%] py-3 pr-6 font-medium text-left"><span className="eyebrow">Library</span></th>
+            <th scope="col" className="py-3 pr-6 font-medium text-left"><span className="eyebrow">Where it is used</span></th>
+            <th scope="col" className="w-[22%] py-3 font-medium text-left"><span className="eyebrow">Licence</span></th>
           </tr>
         </thead>
         <tbody>

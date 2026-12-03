@@ -71,6 +71,9 @@ function Scene({ theme, animate }: { theme: "light" | "dark"; animate: boolean }
  */
 export default function IsolationScene() {
   const ref = useRef<HTMLDivElement>(null);
+  // Create the WebGL context once, when the diagram first comes near; after
+  // that only pause and resume it.
+  const seen = useInView(ref, { rootMargin: "200px", once: true });
   const inView = useInView(ref, { rootMargin: "100px" });
   const reduce = useReducedMotion();
   const { theme } = useTheme();
@@ -79,7 +82,7 @@ export default function IsolationScene() {
 
   return (
     <div ref={ref} className="relative aspect-[4/3] w-full" aria-hidden>
-      {inView && (
+      {seen && (
         <Canvas
           camera={camera}
           dpr={[1, 2]}

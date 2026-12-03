@@ -27,9 +27,9 @@ export function ScreenCycler({ screens }: { screens: Screen[] }) {
   return (
     <figure>
       <BrowserFrame url="fieldatlas demo workspace">
-        <div className="relative aspect-[16/10]">
+        <div className="relative">
           {reduce ? (
-            <Picture src={screens[0].src} alt={screens[0].alt} sizes="(min-width: 1024px) 1100px, 100vw" className="absolute inset-0 size-full object-cover object-top" />
+            <Picture src={screens[0].src} alt={screens[0].alt} sizes="(min-width: 1024px) 1100px, 100vw" className="block h-auto w-full" />
           ) : (
             <ImageGeneration
               preset="pixels-organic"
@@ -45,10 +45,11 @@ export function ScreenCycler({ screens }: { screens: Screen[] }) {
                 if (e.phase === "reveal" && e.src) setCurrent(urls.indexOf(e.src));
                 if (e.phase === "idle") setCurrent(null);
               }}
-              className="absolute inset-0"
               aria-hidden
+              // The library's root is inline-block and would shrink to nothing.
+              style={{ display: "block", width: "100%" }}
             >
-              <div className="size-full" />
+              <div className="aspect-[16/10] w-full" />
             </ImageGeneration>
           )}
         </div>

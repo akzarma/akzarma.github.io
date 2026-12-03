@@ -260,6 +260,11 @@
     color: var(--ink-3);
   }
 
+  /* Over gradient orbs the softer label colour can dip below 4.5:1. */
+  .has-orbs .eyebrow {
+    color: var(--ink-2);
+  }
+
   .mono {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
@@ -290,7 +295,7 @@
     letter-spacing: -0.015em;
   }
 
-  .prose-body a {
+  .prose-body a:not(.btn) {
     color: var(--ink);
     text-decoration: underline;
     text-decoration-color: var(--line-strong);
@@ -299,7 +304,7 @@
     transition: text-decoration-color 0.2s var(--ease);
   }
 
-  .prose-body a:hover {
+  .prose-body a:not(.btn):hover {
     text-decoration-color: var(--ink);
   }
 

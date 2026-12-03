@@ -224,11 +224,12 @@ export function Work() {
           <div className="md:col-span-7">
             <p className="eyebrow" data-reveal="fade">Selected work</p>
             <h2 id="work-title" className="display-md mt-5" data-reveal="rise">
-              Products, tools and experiments, most of them live.
+              Products, tools and experiments.
             </h2>
           </div>
           <p className="lede md:col-span-5" data-reveal="fade">
-            Screenshots come from each live site. Where a site allows it, run it right here.
+            Shipped products, open-source tools and private experiments. Screenshots come from each live site, and where a
+            site allows it, you can run it right here.
           </p>
         </div>
 

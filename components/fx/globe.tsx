@@ -25,7 +25,12 @@ function anglesFor(place: Place) {
 export function Globe({ places, focus }: { places: Place[]; focus: Place | null }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  const seen = useInView(wrap, { rootMargin: "200px", once: true });
   const inView = useInView(wrap, { rootMargin: "150px" });
+  const running = useRef(false);
+  useEffect(() => {
+    running.current = inView;
+  }, [inView]);
   const reduce = useReducedMotion();
   const { theme } = useTheme();
   const [ready, setReady] = useState(false);
@@ -38,7 +43,7 @@ export function Globe({ places, focus }: { places: Place[]; focus: Place | null 
 
   useEffect(() => {
     const el = canvas.current;
-    if (!el || !inView) return;
+    if (!el || !seen) return;
     const dark = theme === "dark";
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let width = el.offsetWidth;
@@ -73,6 +78,8 @@ export function Globe({ places, focus }: { places: Place[]; focus: Place | null 
     window.addEventListener("resize", onResize);
 
     const frame = () => {
+      raf = requestAnimationFrame(frame);
+      if (!running.current) return; // off-screen: keep the context, skip the work
       const goal = target.current;
       if (drag.current) {
         // Pointer is driving phi directly.
@@ -88,7 +95,6 @@ export function Globe({ places, focus }: { places: Place[]; focus: Place | null 
         theta += (0.3 - theta) * 0.04;
       }
       globe.update({ phi, theta });
-      raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
     setReady(true);
@@ -121,7 +127,7 @@ export function Globe({ places, focus }: { places: Place[]; focus: Place | null 
       el.removeEventListener("pointercancel", onUp);
       globe.destroy();
     };
-  }, [inView, theme, places, reduce]);
+  }, [seen, theme, places, reduce]);
 
   return (
     <div ref={wrap} className="relative mx-auto aspect-square w-full max-w-[520px]">

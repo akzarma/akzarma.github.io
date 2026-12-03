@@ -24,7 +24,7 @@ export function PostLayout({ post, kicker, children, aside }: { post: Post; kick
           ...(post.canonical ? { isBasedOn: post.canonical } : {}),
         }}
       />
-      <header className="relative isolate -mt-[var(--header-h)] overflow-hidden pt-[var(--header-h)]">
+      <header className="has-orbs relative isolate -mt-[var(--header-h)] overflow-hidden pt-[var(--header-h)]">
         <div className="orbs" aria-hidden>
           <span className="orb" style={{ width: 460, height: 460, right: "-6%", top: "-26%", background: "var(--orb-1)" }} />
         </div>

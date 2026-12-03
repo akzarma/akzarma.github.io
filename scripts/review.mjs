@@ -93,8 +93,7 @@ for (const path of pages) {
       });
 
       const res = await page.goto(origin + path, { waitUntil: "networkidle", timeout: 60_000 });
-      const expected = path === "/404.html" ? 200 : 400;
-      if (!res || res.status() >= expected) errors.push(`page status ${res?.status()}`);
+      if (!res || (path !== "/404.html" && res.status() >= 400)) errors.push(`page status ${res?.status()}`);
 
       // Scroll through so reveals, lazy images and in-view effects all run.
       await page.evaluate(async () => {
