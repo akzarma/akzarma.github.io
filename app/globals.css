@@ -1,0 +1,691 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* Dark mode is driven by <html data-theme="dark">, set before first paint
+   by the inline script in app/layout.tsx. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces: warm paper, not cream */
+  --paper: #fbfaf8;
+  --surface: #f3f1ed;
+  --surface-2: #ebe8e3;
+  --surface-3: #e2ded8;
+  --elevated: #ffffff;
+  --line: #e6e2db;
+  --line-strong: #d6d1c9;
+
+  /* Ink (ink-3 is the lightest colour used for text: >= 4.7:1 on every surface) */
+  --ink: #0a0a0a;
+  --ink-2: #3a3732;
+  --ink-3: #6a655e;
+  --ink-4: #8e8981;
+  --on-ink: #ffffff;
+
+  /* Pills */
+  --pill: #000000;
+  --pill-ink: #ffffff;
+  --pill-2: #ffffff;
+  --pill-2-ink: #0a0a0a;
+
+  /* Orbs: soft, airy pastels that read as light, not colour accents */
+  --orb-1: #c9b8ff;
+  --orb-2: #a3d2ff;
+  --orb-3: #ffc6a5;
+  --orb-4: #ade9d0;
+  --orb-opacity: 0.85;
+
+  /* Status */
+  --ok: #1d7a4c;
+  --live: #16a34a;
+
+  /* Depth */
+  --shadow-1: 0 1px 2px rgb(23 20 16 / 0.05);
+  --shadow-2: 0 1px 2px rgb(23 20 16 / 0.04), 0 10px 30px -8px rgb(23 20 16 / 0.1);
+  --shadow-3: 0 2px 6px rgb(23 20 16 / 0.05), 0 30px 70px -20px rgb(23 20 16 / 0.22);
+  --frame-shadow: 0 1px 1px rgb(23 20 16 / 0.04), 0 24px 60px -24px rgb(23 20 16 / 0.28);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* Layout */
+  --page-max: 1320px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --header-h: 68px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0b0b0a;
+  --surface: #151513;
+  --surface-2: #1d1c1a;
+  --surface-3: #262522;
+  --elevated: #1a1917;
+  --line: #262522;
+  --line-strong: #35332f;
+
+  --ink: #f7f6f3;
+  --ink-2: #d3cfc8;
+  --ink-3: #a39e96;
+  --ink-4: #78736c;
+  --on-ink: #0a0a0a;
+
+  --pill: #ffffff;
+  --pill-ink: #0a0a0a;
+  --pill-2: #1d1c1a;
+  --pill-2-ink: #f7f6f3;
+
+  --orb-1: #5b3df5;
+  --orb-2: #1f6fff;
+  --orb-3: #ff6a3d;
+  --orb-4: #12b39a;
+  --orb-opacity: 0.42;
+
+  --ok: #4ade80;
+  --live: #4ade80;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -10px rgb(0 0 0 / 0.6);
+  --shadow-3: 0 2px 6px rgb(0 0 0 / 0.4), 0 32px 80px -24px rgb(0 0 0 / 0.8);
+  --frame-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 28px 70px -28px rgb(0 0 0 / 0.9);
+}
+
+@theme inline {
+  --font-display: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-pill: var(--pill);
+  --color-pill-ink: var(--pill-ink);
+  --color-live: var(--live);
+
+  --radius-panel: 28px;
+  --radius-card: 20px;
+  --radius-chip: 10px;
+
+  --shadow-soft: var(--shadow-2);
+  --shadow-lift: var(--shadow-3);
+
+  --ease-soft: var(--ease);
+}
+
+/* -------------------------------------------------------------------- base */
+
+@layer base {
+  html {
+    background: var(--paper);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--orb-1) 55%, transparent);
+    color: var(--ink);
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 300;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  img, svg, canvas, video {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* A grid without explicit columns gets one column that can shrink below
+     its content's min-content width (Tailwind's grid-cols-* still win). */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ------------------------------------------------------------- typography */
+
+@layer components {
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(3.25rem, 9.4vw, 9.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.052em;
+    color: var(--ink);
+  }
+
+  .display-lg {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.6rem, 6.6vw, 6.5rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+  }
+
+  .display-md {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.15rem, 4.4vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.038em;
+    color: var(--ink);
+  }
+
+  .display-sm {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(1.6rem, 2.6vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+  }
+
+  .lede {
+    font-size: clamp(1.08rem, 1.35vw, 1.3rem);
+    line-height: 1.55;
+    color: var(--ink-2);
+    letter-spacing: -0.006em;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+  }
+
+  .prose-body {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--ink-2);
+  }
+
+  .prose-body > * + * {
+    margin-top: 1.15em;
+  }
+
+  .prose-body h2 {
+    margin-top: 2.6em;
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .prose-body h3 {
+    margin-top: 2em;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .prose-body a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.2s var(--ease);
+  }
+
+  .prose-body a:hover {
+    text-decoration-color: var(--ink);
+  }
+
+  .prose-body ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .prose-body ul > li {
+    position: relative;
+    padding-left: 1.4em;
+  }
+
+  .prose-body ul > li + li {
+    margin-top: 0.55em;
+  }
+
+  .prose-body ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0.15em;
+    top: 0.78em;
+    width: 0.5em;
+    height: 1px;
+    background: var(--ink-3);
+  }
+
+  .prose-body code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    padding: 0.12em 0.4em;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  .prose-body pre {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    padding: 1.1rem 1.25rem;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    color: var(--ink);
+  }
+
+  .prose-body pre code {
+    padding: 0;
+    background: none;
+  }
+
+  /* --------------------------------------------------------------- layout */
+
+  .page {
+    width: 100%;
+    max-width: calc(var(--page-max) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 8.5vw, 8rem);
+  }
+
+  .panel {
+    background: var(--surface);
+    border-radius: clamp(22px, 2.2vw, 28px);
+  }
+
+  .card {
+    position: relative;
+    background: var(--elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-1);
+  }
+
+  .hairline {
+    border-color: var(--line);
+  }
+
+  /* --------------------------------------------------------------- pills */
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.2rem;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease),
+      box-shadow 0.35s var(--ease),
+      transform 0.35s var(--ease),
+      border-color 0.25s var(--ease);
+  }
+
+  .btn-primary {
+    background: var(--pill);
+    color: var(--pill-ink);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 8px 20px -10px rgb(0 0 0 / 0.45);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 14px 30px -12px rgb(0 0 0 / 0.55);
+  }
+
+  .btn-secondary {
+    background: var(--pill-2);
+    color: var(--pill-2-ink);
+    border: 1px solid var(--line-strong);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--ink-3);
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 0.95rem;
+    font-size: 0.875rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 28px;
+    padding: 0 0.7rem;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background: var(--elevated);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+
+  .link-arrow svg {
+    transition: transform 0.35s var(--ease);
+  }
+
+  .link-arrow:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .underline-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease);
+  }
+
+  .underline-link:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Hover lift for interactive cards */
+  .lift {
+    transition:
+      transform 0.5s var(--ease),
+      box-shadow 0.5s var(--ease),
+      border-color 0.3s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .lift:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-3);
+    }
+  }
+
+  .status-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: var(--live);
+    flex: none;
+  }
+
+  .status-dot::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    background: var(--live);
+    opacity: 0.25;
+    animation: status-pulse 2.4s var(--ease) infinite;
+  }
+}
+
+/* ---------------------------------------------------------- gradient orbs */
+
+.orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  opacity: var(--orb-opacity);
+  will-change: transform;
+  animation: orb-drift var(--orb-duration, 26s) var(--ease) infinite alternate;
+}
+
+@keyframes orb-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(var(--orb-dx, 40px), var(--orb-dy, -30px), 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(calc(var(--orb-dx, 40px) * -0.6), calc(var(--orb-dy, -30px) * -0.8), 0) scale(0.96);
+  }
+}
+
+@keyframes status-pulse {
+  0%, 100% {
+    transform: scale(0.6);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------ page load */
+
+.hero-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.hero-line > span {
+  display: block;
+  animation: line-in 1.15s var(--ease) both;
+  animation-delay: calc(var(--l, 0) * 110ms + 80ms);
+}
+
+.hero-fade {
+  animation: fade-in 1s var(--ease) both;
+  animation-delay: var(--d, 400ms);
+}
+
+@keyframes line-in {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------ scroll reveal
+   Applied only once JS is running (html.js), so content is never hidden
+   for visitors without JavaScript. */
+
+.js [data-reveal] {
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease),
+    clip-path 1.2s var(--ease),
+    filter 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.js [data-reveal="rise"]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.js [data-reveal="fade"]:not([data-revealed]) {
+  opacity: 0;
+}
+
+.js [data-reveal="blur"]:not([data-revealed]) {
+  opacity: 0;
+  filter: blur(10px);
+}
+
+/* The clip goes on the child: IntersectionObserver treats an element that
+   is fully clipped by its own clip-path as not visible. */
+.js [data-reveal="wipe"] > * {
+  transition: clip-path 1.2s var(--ease), transform 1.4s var(--ease);
+}
+
+.js [data-reveal="wipe"]:not([data-revealed]) > * {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.06);
+}
+
+.js [data-reveal="scale"]:not([data-revealed]) {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* If the reveal script never runs, show everything after a moment. */
+.js:not([data-reveal-ready]) [data-reveal],
+.js:not([data-reveal-ready]) [data-reveal="wipe"] > * {
+  animation: reveal-fallback 0.01s 2.5s forwards;
+}
+
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    filter: none;
+  }
+}
+
+/* -------------------------------------------------------- view transition */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .orb {
+    animation: none;
+  }
+
+  .js [data-reveal],
+  .js [data-reveal="wipe"] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+
+  .lift:hover {
+    transform: none;
+  }
+}
