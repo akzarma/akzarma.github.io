@@ -1,6 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRef } from "react";
+
+import { useInView } from "@/hooks/use-in-view";
 
 const placeholder = (
   <div className="grid grid-cols-4 gap-2 sm:gap-3" aria-hidden>
@@ -14,8 +17,14 @@ const placeholder = (
   </div>
 );
 
-// bot-avatars is ~60 KB gzipped and sits near the bottom of the page.
-export const LazyParallelAgents = dynamic(() => import("@/components/fx/agents").then((m) => m.ParallelAgents), {
+const ParallelAgents = dynamic(() => import("@/components/fx/agents").then((m) => m.ParallelAgents), {
   ssr: false,
   loading: () => placeholder,
 });
+
+/** bot-avatars is ~60 KB gzipped, so it loads only once the card comes near. */
+export function LazyParallelAgents() {
+  const ref = useRef<HTMLDivElement>(null);
+  const near = useInView(ref, { rootMargin: "600px", once: true });
+  return <div ref={ref}>{near ? <ParallelAgents /> : placeholder}</div>;
+}

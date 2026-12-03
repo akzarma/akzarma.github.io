@@ -14,6 +14,16 @@ export type Post = {
 
 export const writing: Post[] = [
   {
+    slug: "i-sleep-my-agents-keep-working",
+    title: "I sleep. My agents keep working.",
+    summary:
+      "How I built an overnight engineering workflow at ngram with Slack and Codex, and what made its bug investigations useful by morning.",
+    date: "Dec 2026",
+    iso: "2026-12-01",
+    where: "Engineering notes",
+    href: "/blog/i-sleep-my-agents-keep-working/",
+  },
+  {
     slug: "claude-find-conversation",
     title: "I built a search plugin for Claude Code",
     summary:

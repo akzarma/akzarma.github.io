@@ -67,10 +67,12 @@ export const timeline: TimelineEntry[] = [
       "Built a web-based video editor with an AI companion that edits timelines, clips, effects and captions from plain-English requests.",
       "Designed the AI chat and the MCP tool layer of a full web editor, so a new AI feature ships as one tool definition.",
       "Worked across that editor’s editing UX, rendering workflow, state management and performance.",
+      "Set up an overnight workflow in which Codex agents pick up bug reports from Slack, trace them through browser evidence, saved state and logs, and leave a pull request or a clear next step to review in the morning.",
     ],
     links: [
       { label: "AI video editor", href: "/projects/ai-video-editor/" },
       { label: "Web editor", href: "/projects/web-editor/" },
+      { label: "The overnight workflow", href: "/blog/i-sleep-my-agents-keep-working/" },
     ],
   },
   {
