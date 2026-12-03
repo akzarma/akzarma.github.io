@@ -35,7 +35,7 @@ npm run preview      # http://localhost:4173
 
 `.github/workflows/deploy.yml` builds on every push. Only pushes to `master` deploy; other branches just build, so they never touch the live site.
 
-One-time switch when this lands on `master`: **Settings → Pages → Build and deployment → Source: GitHub Actions** (today the site deploys from the `master` branch root, which cannot run a build).
+One-time switch before this lands on `master`: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Today the site deploys straight from the `master` branch root, which cannot run a build, so a merge without the switch would publish the source tree instead of the site. Switch first, then merge, so the first deploy of the new site comes from the workflow.
 
 The site is a user site served from the domain root, so the base path is empty. If it ever moves to a project page, the workflow passes the base path GitHub reports as `NEXT_PUBLIC_BASE_PATH`, and links, images and metadata follow it.
 
