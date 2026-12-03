@@ -9,6 +9,8 @@ export const profile = {
   handle: "akzarma",
   role: "Full-stack and AI engineer",
   email: "akzarma@gmail.com",
+  /** Google Calendar booking page for a 30-minute call. */
+  booking: "https://calendar.app.google/fq4A7R8FwtGom2PC6",
   codingSince: 2014,
   /** Lines of code tracked since 2014, as published on the previous site (Feb 2026). */
   lines: { work: 1_006_891, personal: 625_356, asOf: "February 2026" },

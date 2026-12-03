@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
-import { Close, Menu, Mail } from "@/components/site/icons";
+import { Calendar, Close, Menu, Mail } from "@/components/site/icons";
 import { ThemeSwitch } from "@/components/site/theme-switch";
 import { Mark } from "@/components/site/mark";
 import { nav } from "@/components/site/nav";
@@ -69,10 +69,18 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1.5">
-            <AnimatedThemeToggler />
-            <a href={`mailto:${profile.email}`} className="btn btn-primary btn-sm ml-1 hidden sm:inline-flex">
-              <Mail size={15} />
-              Email me
+            <AnimatedThemeToggler className="max-sm:hidden" />
+            <a
+              href={profile.booking}
+              target="_blank"
+              rel="noopener"
+              className="btn btn-primary btn-sm ml-1 max-sm:px-3.5"
+              aria-label="Book a call: 30 minutes with Akshay, opens Google Calendar"
+              title="Book a 30-minute call (Google Calendar)"
+            >
+              <Calendar size={15} />
+              <span className="sm:hidden">Book</span>
+              <span className="max-sm:hidden">Book a call</span>
             </a>
             <button
               type="button"
@@ -122,11 +130,17 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
-            <a href={`mailto:${profile.email}`} className="btn btn-primary">
+          <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-8">
+            <a href={profile.booking} target="_blank" rel="noopener" className="btn btn-primary">
+              <Calendar size={16} />
+              Book a 30-minute call
+            </a>
+            <a href={`mailto:${profile.email}`} className="btn btn-secondary">
               <Mail size={16} />
               {profile.email}
             </a>
+          </div>
+          <div className="mt-8">
             <ThemeSwitch />
           </div>
         </nav>

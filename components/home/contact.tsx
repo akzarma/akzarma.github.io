@@ -1,6 +1,6 @@
 import { Beam } from "@/components/fx/border-beam";
 import { MetalButton } from "@/components/fx/metal-button";
-import { Mail, socialIcon } from "@/components/site/icons";
+import { Calendar, Mail, socialIcon } from "@/components/site/icons";
 import { profile } from "@/content/profile";
 
 export function Contact() {
@@ -18,15 +18,19 @@ export function Contact() {
             Tell me what you’re building.
           </h2>
           <p className="lede mx-auto mt-6 max-w-[32rem]" data-reveal="fade">
-            Products, prototypes, AI features, or a codebase that needs a steady hand. Email is the quickest way to reach me.
+            Products, prototypes, AI features, or a codebase that needs a steady hand. Book a 30-minute call, or email me.
           </p>
-          <div className="mt-10 flex justify-center" data-reveal="fade">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3" data-reveal="fade">
             <MetalButton>
-              <a href={`mailto:${profile.email}`} className="btn h-14 px-7 text-[16px] text-inherit">
-                <Mail size={18} />
-                {profile.email}
+              <a href={profile.booking} target="_blank" rel="noopener" className="btn h-14 px-7 text-[16px] text-inherit">
+                <Calendar size={18} />
+                Book a 30-minute call
               </a>
             </MetalButton>
+            <a href={`mailto:${profile.email}`} className="btn btn-secondary h-14 px-7 text-[16px]">
+              <Mail size={18} />
+              {profile.email}
+            </a>
           </div>
           <ul className="mt-8 flex flex-wrap justify-center gap-2" data-reveal="fade">
             {profile.socials.map((s) => {
