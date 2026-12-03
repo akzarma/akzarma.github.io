@@ -1,0 +1,425 @@
+{
+  "/images/photos/author-taj-mahal": {
+    "width": 1075,
+    "height": 1268,
+    "widths": [
+      384,
+      640,
+      1075
+    ],
+    "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBACdASoQABMAPu1iqU2ppaOiMAgBMB2JZgCsACHhoYXg2IrHtKnLt6AA/uqPeuCoAVOU3YZHUumKu8POkpTDvhliuWOs3usKgsFfkQRscbikjiEV+8eTCBFLBBwPxbRTY6kBfEBiqBQOko1B/GIlp5p7MeJPw/izvCQmEPnnppRzwMNqM8uS4Nc1NgFkh7UL/kAAAAA="
+  },
+  "/images/photos/github-hq-laptop": {
+    "width": 1280,
+    "height": 1707,
+    "widths": [
+      384,
+      640,
+      1080,
+      1280
+    ],
+    "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JaACdABego51NZgI39Lk4GAD+O+h6dLIXO8r71k7Mn8TGwWGhn4XqwhrKeBcweehsxuewbjj/kNvxGRdyRUl+7UewPklqRyt+4Qn+IW2mYACjFk3H/DOZlr2kP75s2DI/r9czvgdvK00zhlc0N9NYEvBvsAAA"
+  },
+  "/images/photos/grand-canyon": {
+    "width": 1080,
+    "height": 720,
+    "widths": [
+      384,
+      640,
+      1080
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAsAA4BaJYgCdAEPNITHvgAA/I/7khRTzmKdG4jlrU92GU+2unu7fSAURWNI9lHWAZnQ52VD6L9KtBxQZayQGtzuHooA"
+  },
+  "/images/photos/hackathon-github-hq": {
+    "width": 2048,
+    "height": 1365,
+    "widths": [
+      384,
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAQCdASoQAAsAA4BaJZQAAkqWHAAA/k5RdwHh2EthTGTKPH5llsIvE2paqxtY4UjMCCRmgxWVJozkvAEzYUmuYzp1AAAA"
+  },
+  "/images/photos/hacktoberfest-2025": {
+    "width": 1280,
+    "height": 964,
+    "widths": [
+      384,
+      640,
+      1080,
+      1280
+    ],
+    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoQAAwAA4BaJQBOgB4d3L06hesAAP7ax58TSRtI7rmTpatIZagwdvAp62auIK2kGsaOHqE3C5oANydSPmTEosEuFuEiWFmTo9iA7BkaFQvAYsGoATxiiQknEuEaz84hJCwmRwAA"
+  },
+  "/images/photos/log-chaos-banner": {
+    "width": 1376,
+    "height": 768,
+    "widths": [
+      384,
+      640,
+      1080,
+      1376
+    ],
+    "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoQAAkAA4BaJZQCsAFAAAD+8c8YRoVP4zvDrbnygCXfqjgA"
+  },
+  "/images/photos/portrait-bw": {
+    "width": 4905,
+    "height": 3261,
+    "widths": [
+      384,
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAsAA4BaJaQAAtq04HarAAD++cJeBbFDcfWf0Q+7XcrlF8LjPYTDp2mGxgN60jknUZUa7cAAAA=="
+  },
+  "/images/photos/rajasthan-drift": {
+    "width": 1080,
+    "height": 613,
+    "widths": [
+      384,
+      640,
+      1080
+    ],
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAkAA4BaJQBdgMWg3QknMAAA/smC1CWX34OJBu4Qcz3mRR+Y1hk4Vf0t81jWG3KGtGem+DI5Yn+lUN6UBor/yJwAAA=="
+  },
+  "/images/photos/rajasthan-offroad": {
+    "width": 1080,
+    "height": 1440,
+    "widths": [
+      384,
+      640,
+      1080
+    ],
+    "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JaACxG1ABppCsMvCdn+5ltJIAAMx6B3TOsgOFkddmIz0FxZ8M8ME56yUkkNASvxNvnwJUiNLGtCeYZErI7HFOVs4chu1gevUOUCBMIsfxvjGWU7iTAl8iJKMw2Sb/zfG7AtjLXmgTE7pqutQAAA=="
+  },
+  "/images/photos/sikkim": {
+    "width": 1080,
+    "height": 1440,
+    "widths": [
+      384,
+      640,
+      1080
+    ],
+    "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoQABUAPu1iqU2ppaQiMAgBMB2JQBdmUABpQmU51IbVkf4PbgAA/ucZU5K33Bobx3tXE/smw/WF6dPeQsa2J85FpcS9XH7ge5T8n9ZKKzN/jweQAechecD7R+xJSoxMbEE7sJ1H/2sU4pkAdxUDq+JBueuQS2qH7mwQAA=="
+  },
+  "/images/photos/skydiving-las-vegas": {
+    "width": 1080,
+    "height": 1080,
+    "widths": [
+      384,
+      640,
+      1080
+    ],
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQABAAA4BaJZwAAlXpwl0JcLIA/B0WVZJ/jf5XCNHRcEZK4BE6Jxl3Zyaf44842ruSZb6U6cvIPHE1pMVYSM4vD0GYL2Hsz6rvxX2G4e+QUp1nsAIQAA=="
+  },
+  "/images/photos/yosemite": {
+    "width": 1080,
+    "height": 1350,
+    "widths": [
+      384,
+      640,
+      1080
+    ],
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOnKAAcc7OYOLlRFi3yAAD+Ud73z2EF9hq51d1uDGTaVCY5RAzm1EaCLh75OL3z+MYqWJsqde7xzvkfCV12AAA="
+  },
+  "/images/shots/craftmyresume/top": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAABwAQCdASoQAAoAA4BaJZQCdAFAAAD+8uLafZ++S0jzimmbop8KM1SJ4ydJnwhOUKR4AAAA"
+  },
+  "/images/shots/fieldatlas/app-research-fr": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAoAA4BaJQAAXOpdPzDwAP72RrGzWt8CL11to9O6NOWUinL7IyMb4pXRHX1HWR42V2t0AAA="
+  },
+  "/images/shots/fieldatlas/app-research-home": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAoAA4BaJYwAAu06wUCd8AD+9kYmsAtGqnH20cplNJTdSDsOzKrZQM47yEY5m+dUAUPp3FhV626v3wROnMeKHdAgOAAA"
+  },
+  "/images/shots/fieldatlas/app-research-home-tall": {
+    "width": 2880,
+    "height": 5200,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAAAQBQCdASoQAB0APu1orU6ppiSiMAgBMB2JZQDFCn9gf4tmNyYt0MWwQXwyiS7cRa+AAP7wQKcHLvIOh7QG4AhKkfCX+0e6Uyk6Cb8XE+X0XsORS3HYCUe5ipjZbPx2fnop3SKk6S8/ufSfsQWzaE/+03l/96DwZhPXLfLrvn3tuoBTeuXg2M7/H3Sh9SoWHE92udwOnKnDj5XBmgDS/Fv77Mwg8QYeoi1FcVF35QoNJeXweKgdZYXvxmdkwJmChRXedAq0a4AAAA=="
+  },
+  "/images/shots/fieldatlas/app-research-hub": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAoAA4BaJQBOgMW5yX8hQyQAAP7rvNAqeN3Vt/YrgzSGaZpclwANwWH/uQ/sVcPPB8RP+4T/yeM4tfR9LbCOtrfdr2NCdxoAAA=="
+  },
+  "/images/shots/fieldatlas/app-research-mobile": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      640,
+      780
+    ],
+    "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASoQACMAPu1oq1CppaOiqqgBMB2JZwDM0y6pMfuXZjUjcAUwN5J7HB7AAP7tqVziQrZ/ggVPN3nDrdJ/1JfTln1gcOsCYx0S95NEXpjD0ORhr4pAVVCSVqFpCLj6sGOs9t7WA1f/gDGDQyDdpA4VeHGa1bMM3Jl7r/41IbgaMnM6a6Ul7MTHUSvi4u9kAA=="
+  },
+  "/images/shots/fieldatlas/app-research-publication": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAoAA4BaJZQAAvmFLnNyF7AAAP72RiR/KTOl9dEEHooUkkdZg8tBtx5jkoewdvGYASPnl+zMuyA7P9OAdy9AURPLwAAA"
+  },
+  "/images/shots/fieldatlas/app-research-search": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAoAA4BaJaQAAu0IvdYAAP73ElIhj1TthiH7YLsTsD79T6vYmiRoTsB0Kp192AA="
+  },
+  "/images/shots/fieldatlas/app-research-search-mobile": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      640,
+      780
+    ],
+    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoQACMAPu1qrVCppaQiqqgBMB2JaQDNhBffL/7VGmUYYElAAP7tqgMS9+4+CMXf6ZUq5SfOcSfmZIOiq9BA+J4LT+rPxJcqDeN9Tpk3SLhY4iqIh3PPtxjgKgA="
+  },
+  "/images/shots/fieldatlas/field-handover": {
+    "width": 2880,
+    "height": 1716,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACQAQCdASoQAAoAA4BaJaQAAuXJuEAA/vVHAUm8YzRJJf6M1UBpODq6hQIAAA=="
+  },
+  "/images/shots/fieldatlas/field-job": {
+    "width": 2880,
+    "height": 5208,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoQAB0APu1iqU2ppaOiMAgBMB2JaQAAYf7KvgO55QbqptcaAP7t5uL/hKP6BckZ0uYgIEJuTz+MvMKUZasdvodv2kBxn4R4kaqbr5/PiXW5kAAA"
+  },
+  "/images/shots/fieldatlas/field-mobile": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      640,
+      780
+    ],
+    "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoQACMAPu1kqk6ppaOiKqwBMB2JZwAD5dFfjApluOXo6+jPtul9N0kQAP7wELGiE295KNIZpDu5dpPTY/UUgun4ibgTDLjMTSHEIl0S+Va3zOMUxEePawc3+mvTSU2x1l6qNHk1DwYQd0gf0aIz7boL0E680SWGxGCA2s4dOoWn3FuW/IYxyJowJheydViBgE+wl/najshAAA=="
+  },
+  "/images/shots/fieldatlas/field-top": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAoAA4BaJZQAAu08FxUhbM0AAP72RrHNkyKgHFoqIppZXcEeHHWiQ4N4H8m/XJiW2LSTkw0thRy3xRmkBQAA"
+  },
+  "/images/shots/fieldatlas/home-details": {
+    "width": 2880,
+    "height": 3818,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaQAAYf+DrbT/Ji/zAAD+7eTwXI0HHCCD64/mWlUDi/QNaNb3GkV2sD97t8QNyoPiUXPPqGSeh8AA"
+  },
+  "/images/shots/fieldatlas/home-editions": {
+    "width": 2880,
+    "height": 2506,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAQCdASoQAA4AA4BaJZwAA3AA/vLVLXd+heMGqsKYuQF3z/LVAXGAbvnAaklA7FLd62RGwIAAAA=="
+  },
+  "/images/shots/fieldatlas/home-flow": {
+    "width": 2880,
+    "height": 2592,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAwAgCdASoQAA4AA4BaJaQAAu19ce5yHITlAAD+9kLRVrKACeCJVyCbf2pwDVU+dtN63hAA"
+  },
+  "/images/shots/fieldatlas/home-hero": {
+    "width": 2880,
+    "height": 1402,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAQCdASoQAAgAA4BaJZwAAtuDzAAA/vP08JgQ7uKkGs/Q6dB5dS/rnkldTABNQV4eDJdKfDm1zZ4ejazYBEgAAAA="
+  },
+  "/images/shots/fieldatlas/home-platform": {
+    "width": 2880,
+    "height": 1856,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAoAA4BaJaQAAhUBxdAAAP6t+KLl9ZHp9stZO1v4z//hZG/lSIdkxxxdvoZF1PO/AXsEoIZemtlIAAA="
+  },
+  "/images/shots/fieldatlas/research-editors": {
+    "width": 2880,
+    "height": 2362,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoQAA0AA4BaJaQAAxf/mN5oAAD+9SHP6tcxVUSafCYUgTT4EAA="
+  },
+  "/images/shots/fieldatlas/research-mobile": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      640,
+      780
+    ],
+    "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBACdASoQACMAPu1cqE2ppKOiNVgIATAdiUAZx+9QDNDIBkmnnwv5HurtUqIAAP7wETpmDbljM7XvUdr9hl7bP8O6EbgInnrjZRkEqbfVvXpKleW5Ram87l6J8zs15vb0gh7uUja/G+KWfmRXVtIkcTC+PPYrJaELo2ftFlqs89Vl7/JZ8KODLVtNf+b0p3WjFVOnqAfXulhz0qieYRydTpx5awAA"
+  },
+  "/images/shots/fieldatlas/research-states": {
+    "width": 2880,
+    "height": 1864,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoAA4BaJaQAAu19OmkSAAD+9kkrssGGNymOTrlNHAAA"
+  },
+  "/images/shots/fieldatlas/research-top": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAoAA4BaJZwAAugxsQcwAAD+9kaxpkFkWH7xmgyqkrtnyYgMOpy5hFvbD8KbZlMagAAA"
+  },
+  "/images/shots/hellotag/mobile": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      640,
+      780
+    ],
+    "blur": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAAAwBQCdASoQACMAPu1irE4ppaSiKqwBMB2JaAB4VmiCc6MaXFsTXWALOL9Rc0zeqZBxgAD+8mS/3p/2IjuChPDGPewWq3pshWb3ZhvH6I/BFRFDbd5yMU6Hh1gtGUHza+zMHMFCczwV7OOqjrFpv0FXve00ExBPkofn7Mg+g9uX+4Oa4KC3xSj1P2Q4bLoz6q7TTq6vMoczoX6pw9nlqnZTkDUncg4lfYcaus3WxH8UHez/qgjxufxb/9D9kGnK/QnFO8qql3+dVIZKgKy7fmgvVTaeBJwyQ2KRyHRVuR4AAA=="
+  },
+  "/images/shots/hellotag/top": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAoAA4BaJZgC7AYstwVuPBFfAAD+8jvQ6ZvC/EY414/0yja+FQYG0xAOQZrX/a4rfmurzYRklzWh3Xc5vlrB8TnsxdT6FQqBNgAA"
+  },
+  "/images/shots/jctsl/mobile": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      640,
+      780
+    ],
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoQACMAPu1kqk4ppaQiKqwBMB2JZy+9yiUBG+7Zfk9zD2DU8AD+1GqidFHJlkI+TNgTnaFdq2H3EfkkX7qHVT/hjO5a1xIlWqwl1xhe91Bl9x0Gm3Q7xMYj8jEdDpYoAAA="
+  },
+  "/images/shots/jctsl/top": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAAAwAQCdASoQAAoAA4BaJYwAA3AA/vHO7fbWk0mCBmPJ8WAA"
+  },
+  "/images/shots/threadboard/demo": {
+    "width": 2880,
+    "height": 1276,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABQAQCdASoQAAcAA4BaJaQABAAAAP7zE2+AlvpG0KAAAA=="
+  },
+  "/images/shots/threadboard/top": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAoAA4BaJZwAAugxft6KoAD+9xBW6kDv9j6rI+UAww2Xw/XYD7GnvyoS8AAA"
+  }
+}
