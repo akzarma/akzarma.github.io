@@ -6,6 +6,7 @@ import { LivePreview } from "@/components/home/live-preview";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/site/icons";
 import { JsonLd } from "@/components/site/json-ld";
+import { imageSize } from "@/components/site/picture";
 import { absoluteUrl, profile } from "@/content/profile";
 import { siteOgImage } from "@/lib/seo";
 import { projectBySlug, projectsWithPages } from "@/content/projects";
@@ -35,6 +36,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const p = projectBySlug(slug);
   if (!p?.page) notFound();
   const page = p.page;
+  // Phone-first projects lead with their screens; everything else goes in the gallery.
+  const phones = p.shots?.desktop
+    ? []
+    : [...(p.shots?.mobile ? [{ device: "mobile" as const, shot: p.shots.mobile, caption: "" }] : []), ...(p.gallery ?? []).filter((g) => g.device === "mobile")];
+  const gallery = (p.gallery ?? []).filter((g) => !phones.includes(g));
   const order = projectsWithPages;
   const next = order[(order.findIndex((x) => x.slug === p.slug) + 1) % order.length];
 
@@ -103,10 +109,33 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </header>
 
-      {p.shots?.desktop && (
+      {p.shots?.desktop ? (
         <div className="page" data-reveal="fade">
-          <LivePreview shot={p.shots.desktop} live={p.frameable} name={p.name} sizes="(min-width: 1320px) 1240px, 100vw" />
+          <LivePreview
+            shot={p.shots.desktop}
+            live={p.frameable}
+            name={p.name}
+            sizes="(min-width: 1320px) 1240px, 100vw"
+            className={p.shots.desktop.frame === "screen" ? "mx-auto max-w-[1000px]" : undefined}
+          />
         </div>
+      ) : (
+        phones.length > 0 && (
+          <div className="page" data-reveal="fade">
+            <div className="panel px-5 pb-10 pt-12 sm:px-10">
+              <ul className="mx-auto grid max-w-[1040px] grid-cols-2 gap-5 sm:gap-8 md:grid-cols-4">
+                {phones.map((item, i) => (
+                  <li key={item.shot.src} className={i % 2 ? "md:translate-y-8" : undefined}>
+                    <figure>
+                      <LivePreview shot={item.shot} device="mobile" name={p.name} sizes="(min-width: 768px) 240px, 45vw" />
+                      {item.caption && <figcaption className="mt-4 text-center text-[13.5px] leading-snug text-ink-3">{item.caption}</figcaption>}
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )
       )}
 
       <section aria-labelledby="overview-title" className="section">
@@ -124,6 +153,36 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+
+      {gallery.length > 0 && (
+        <section aria-labelledby="screens-title" className="section pt-0">
+          <div className="page">
+            <p className="eyebrow">Screens</p>
+            <h2 id="screens-title" className="display-sm mt-4">
+              Inside the product
+            </h2>
+            <ul className={`mt-10 grid gap-5 md:gap-6 ${gallery.length > 1 ? "md:grid-cols-2" : "max-w-[880px]"}`}>
+              {gallery.map((item, i) => (
+                <li key={item.shot.src} data-reveal="rise" style={{ ["--i" as string]: i % 2 }}>
+                  <figure className="panel flex h-full flex-col gap-5 p-4 sm:p-6">
+                    <div className="flex flex-1 items-center justify-center">
+                      <LivePreview
+                        shot={item.shot}
+                        device={item.device}
+                        name={p.name}
+                        natural
+                        sizes="(min-width: 768px) 600px, 100vw"
+                        className={item.shot.frame === "screen" && (imageSize(item.shot.src)?.height ?? 0) > (imageSize(item.shot.src)?.width ?? 1) ? "w-full max-w-[340px]" : "w-full"}
+                      />
+                    </div>
+                    <figcaption className="text-[14px] leading-relaxed text-ink-2">{item.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {page.flow && (
         <section aria-labelledby="flow-title" className="section pt-0">

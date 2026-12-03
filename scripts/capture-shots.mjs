@@ -46,8 +46,8 @@ const jobs = {
     { url: "https://build-resume-ai.vercel.app/", width: 1440, crops: [{ name: "top", viewport: true }] },
   ],
   hellotag: [
-    { url: "https://hello-tag-seven.vercel.app/", width: 1440, crops: [{ name: "top", viewport: true }] },
-    { url: "https://hello-tag-seven.vercel.app/", width: 390, height: 844, crops: [{ name: "mobile", viewport: true }] },
+    { url: "https://hellotag.site/", width: 1440, crops: [{ name: "top", viewport: true }] },
+    { url: "https://hellotag.site/", width: 390, height: 844, crops: [{ name: "mobile", viewport: true }] },
   ],
 };
 

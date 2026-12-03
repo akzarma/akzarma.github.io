@@ -86,27 +86,6 @@ function Heading({ project }: { project: Project }) {
   );
 }
 
-/** Threadboard, full width: a desktop preview beside the text. */
-function Feature({ slug, i }: { slug: string; i: number }) {
-  const p = get(slug);
-  return (
-    <Tile className="md:col-span-12" i={i}>
-      <div className="grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
-        <div className="lg:col-span-7">
-          {p.shots?.desktop && <LivePreview shot={p.shots.desktop} live={p.frameable} name={p.name} sizes="(min-width: 1024px) 720px, 100vw" />}
-        </div>
-        <div className="flex flex-col gap-6 lg:col-span-5">
-          <Meta project={p} />
-          <Heading project={p} />
-          <p className="text-[16px] leading-relaxed text-ink-2">{p.summary}</p>
-          <Stack items={p.stack} />
-          <Links project={p} />
-        </div>
-      </div>
-    </Tile>
-  );
-}
-
 type Media = "desktop" | "phone" | ReactNode;
 
 /**
@@ -203,16 +182,6 @@ const visuals = {
       </div>
     </div>
   ),
-  editor: (
-    <ul className="mono space-y-1.5 text-[12px]">
-      {["format_text", "move_layer", "insert_asset", "set_layout"].map((t) => (
-        <li key={t} className="flex items-center justify-between rounded-lg border border-line bg-elevated px-3 py-2 text-ink-2">
-          <span>{t}</span>
-          <span className="text-ink-3">tool</span>
-        </li>
-      ))}
-    </ul>
-  ),
   executorch: (
     <div className="flex items-center justify-between gap-2 text-[12.5px]">
       {["Email", "Model on the phone", "SQLite"].map((s, n) => (
@@ -258,21 +227,27 @@ export function Work() {
             </h2>
           </div>
           <p className="lede md:col-span-5" data-reveal="fade">
-            What I built at ngram, products I ship on my own, and open-source tools. Screenshots come from each live site,
-            and where a site allows it, you can run it right here.
+            Work at ngram, builds for clients, and products and tools of my own. Where a site allows it, you can run it
+            right here.
           </p>
         </div>
 
         <div className="mt-14 grid gap-4 md:grid-cols-12 md:gap-5">
-          <ProjectTile slug="hellotag" media="phone" i={0} className="md:col-span-6" />
-          <ProjectTile slug="ai-video-editor" media={visuals.video} i={1} className="md:col-span-6" />
-          <ProjectTile slug="web-editor" media={visuals.editor} i={0} className="md:col-span-6" />
-          <ProjectTile slug="jctsl" media="phone" i={1} className="md:col-span-6" />
-          <Feature slug="threadboard" i={0} />
-          <ProjectTile slug="executorch-mobile-kit" media={visuals.executorch} i={0} className="md:col-span-6" />
-          <ProjectTile slug="craftmyresume" media="desktop" i={1} className="md:col-span-6" />
+          <ProjectTile slug="ngram-iphone" media="phone" i={0} className="md:col-span-6" />
+          <ProjectTile slug="hellotag" media="phone" i={1} className="md:col-span-6" />
+          <ProjectTile slug="fieldatlas" media="desktop" i={0} className="md:col-span-6" />
+          <ProjectTile slug="ngram-ai-studio" media="desktop" i={1} className="md:col-span-6" />
+          <ProjectTile slug="rivayat-export" media="desktop" i={0} className="md:col-span-6" />
+          <ProjectTile slug="drape" media="desktop" i={1} className="md:col-span-6" />
+
+          <ProjectTile slug="ai-video-editor" media={visuals.video} i={0} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="rivayat-art" media="desktop" i={1} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="jctsl" media="phone" i={2} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="threadboard" media="desktop" i={0} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="executorch-mobile-kit" media={visuals.executorch} i={1} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="craftmyresume" media="desktop" i={2} className="md:col-span-6 lg:col-span-4" />
           <ProjectTile slug="inbox-ai" media={visuals.inbox} i={0} className="md:col-span-6 lg:col-span-4" />
-          <ProjectTile slug="fieldatlas" media="desktop" i={1} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="tidelathe" media="desktop" i={1} className="md:col-span-6 lg:col-span-4" />
           <ProjectTile
             slug="stockgpt"
             media={visuals.stockgpt}

@@ -7,6 +7,7 @@
       640,
       1080
     ],
+    "top": "#aad4fe",
     "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAsAA4BaJYgCdAEPNITHvgAA/I/7khRTzmKdG4jlrU92GU+2unu7fSAURWNI9lHWAZnQ52VD6L9KtBxQZayQGtzuHooA"
   },
   "/images/photos/hackathon-github-hq": {
@@ -19,6 +20,7 @@
       1600,
       2048
     ],
+    "top": "#070604",
     "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAQCdASoQAAsAA4BaJZQAAkqWHAAA/k5RdwHh2EthTGTKPH5llsIvE2paqxtY4UjMCCRmgxWVJozkvAEzYUmuYzp1AAAA"
   },
   "/images/photos/hacktoberfest-2025": {
@@ -30,6 +32,7 @@
       1080,
       1280
     ],
+    "top": "#4c3d2c",
     "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoQAAwAA4BaJQBOgB4d3L06hesAAP7ax58TSRtI7rmTpatIZagwdvAp62auIK2kGsaOHqE3C5oANydSPmTEosEuFuEiWFmTo9iA7BkaFQvAYsGoATxiiQknEuEaz84hJCwmRwAA"
   },
   "/images/photos/log-chaos-banner": {
@@ -41,6 +44,7 @@
       1080,
       1376
     ],
+    "top": "#f2ede3",
     "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoQAAkAA4BaJZQCsAFAAAD+8c8YRoVP4zvDrbnygCXfqjgA"
   },
   "/images/photos/profile": {
@@ -51,6 +55,7 @@
       640,
       1080
     ],
+    "top": "#7f8257",
     "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoQABAAA4BaJagCdAYwdqtFArw3gAD6RPibfDsJqNYMhEHJdfagQJyfxluDWl4QyOouUm+GjhJolZjns+1/RP3jJVT3THfWJRyj1T7+73toIEwqtYl06OmfFAN4hU99qbXS66TK4BCgAA=="
   },
   "/images/photos/rajasthan-drift": {
@@ -61,6 +66,7 @@
       640,
       1080
     ],
+    "top": "#d5d8dd",
     "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAkAA4BaJQBdgMWg3QknMAAA/smC1CWX34OJBu4Qcz3mRR+Y1hk4Vf0t81jWG3KGtGem+DI5Yn+lUN6UBor/yJwAAA=="
   },
   "/images/photos/sikkim": {
@@ -71,6 +77,7 @@
       640,
       1080
     ],
+    "top": "#d8d9c7",
     "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoQABUAPu1iqU2ppaQiMAgBMB2JQBdmUABpQmU51IbVkf4PbgAA/ucZU5K33Bobx3tXE/smw/WF6dPeQsa2J85FpcS9XH7ge5T8n9ZKKzN/jweQAechecD7R+xJSoxMbEE7sJ1H/2sU4pkAdxUDq+JBueuQS2qH7mwQAA=="
   },
   "/images/photos/skydiving-las-vegas": {
@@ -81,6 +88,7 @@
       640,
       1080
     ],
+    "top": "#abacae",
     "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQABAAA4BaJZwAAlXpwl0JcLIA/B0WVZJ/jf5XCNHRcEZK4BE6Jxl3Zyaf44842ruSZb6U6cvIPHE1pMVYSM4vD0GYL2Hsz6rvxX2G4e+QUp1nsAIQAA=="
   },
   "/images/photos/yosemite": {
@@ -91,6 +99,7 @@
       640,
       1080
     ],
+    "top": "#96b0cb",
     "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOnKAAcc7OYOLlRFi3yAAD+Ud73z2EF9hq51d1uDGTaVCY5RAzm1EaCLh75OL3z+MYqWJsqde7xzvkfCV12AAA="
   },
   "/images/shots/craftmyresume/top": {
@@ -102,7 +111,39 @@
       1600,
       2048
     ],
+    "top": "#fefbea",
     "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAABwAQCdASoQAAoAA4BaJZQCdAFAAAD+8uLafZ++S0jzimmbop8KM1SJ4ydJnwhOUKR4AAAA"
+  },
+  "/images/shots/drape/configurator": {
+    "width": 536,
+    "height": 861,
+    "widths": [
+      536
+    ],
+    "top": "#252a36",
+    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwAwCdASoQABoAPu1kqk2ppaQiMAgBMB2JZwC7AFfG+FYGZ+AA/vvkHTJAdwtm71VXjnYytzckH2E52M75dvf4aK5H3i+VS+7hrS3d+AO9sjWIl30PGaBl+71qK4twPj6wBKDPwMo7NAAA"
+  },
+  "/images/shots/drape/looks": {
+    "width": 1194,
+    "height": 834,
+    "widths": [
+      640,
+      1080,
+      1194
+    ],
+    "top": "#10151f",
+    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAsAA4BaJZTuAGMAMoAA/vD7iUUSC/Cqve5eDPP0uxD5v/JlNst2xXwq1oAA"
+  },
+  "/images/shots/drape/viewer": {
+    "width": 1194,
+    "height": 834,
+    "widths": [
+      640,
+      1080,
+      1194
+    ],
+    "top": "#10151f",
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAsAA4BaJZwCw7EO9rQRCAD+9crVAyFblnVg/dcKxMPHhPwIM2JEbbyPwetzYAA="
   },
   "/images/shots/fieldatlas/site-home": {
     "width": 2880,
@@ -113,6 +154,7 @@
       1600,
       2048
     ],
+    "top": "#fdfcfa",
     "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAoAA4BaJZwAAug1tvBeAAD+9/EDzoL3DMhMttYt3ULd+IOSReGYfNqrwU6czgyVkqBAAAA="
   },
   "/images/shots/hellotag/mobile": {
@@ -122,6 +164,7 @@
       640,
       780
     ],
+    "top": "#f7f8f2",
     "blur": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAAAwBQCdASoQACMAPu1irE4ppaSiKqwBMB2JaAB4VmiCc6MaXFsTXWALOL9Rc0zeqZBxgAD+8mS/3p/2IjuChPDGPewWq3pshWb3ZhvH6I/BFRFDbd5yMU6Hh1gtGUHza+zMHMFCczwV7OOqjrFpv0FXve00ExBPkofn7Mg+g9uX+4Oa4KC3xSj1P2Q4bLoz6q7TTq6vMoczoX6pw9nlqnZTkDUncg4lfYcaus3WxH8UHez/qgjxufxb/9D9kGnK/QnFO8qql3+dVIZKgKy7fmgvVTaeBJwyQ2KRyHRVuR4AAA=="
   },
   "/images/shots/hellotag/top": {
@@ -133,6 +176,7 @@
       1600,
       2048
     ],
+    "top": "#f7f8f2",
     "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAoAA4BaJZgC7AYstwVuPBFfAAD+8jvQ6ZvC/EY414/0yja+FQYG0xAOQZrX/a4rfmurzYRklzWh3Xc5vlrB8TnsxdT6FQqBNgAA"
   },
   "/images/shots/jctsl/mobile": {
@@ -142,6 +186,7 @@
       640,
       780
     ],
+    "top": "#fdf4f7",
     "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoQACMAPu1kqk4ppaQiKqwBMB2JZy+9yiUBG+7Zfk9zD2DU8AD+1GqidFHJlkI+TNgTnaFdq2H3EfkkX7qHVT/hjO5a1xIlWqwl1xhe91Bl9x0Gm3Q7xMYj8jEdDpYoAAA="
   },
   "/images/shots/jctsl/top": {
@@ -153,7 +198,126 @@
       1600,
       2048
     ],
+    "top": "#fdf4f7",
     "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAAAwAQCdASoQAAoAA4BaJYwAA3AA/vHO7fbWk0mCBmPJ8WAA"
+  },
+  "/images/shots/ngram-ai-studio/plan": {
+    "width": 768,
+    "height": 535,
+    "widths": [
+      640,
+      768
+    ],
+    "top": "#eeecea",
+    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoQAAsAA4BaJaQAAup2bC+vwAD+9iNphrXzNp0Uytl/egULAAA="
+  },
+  "/images/shots/ngram-ai-studio/studio": {
+    "width": 1376,
+    "height": 768,
+    "widths": [
+      640,
+      1080,
+      1376
+    ],
+    "top": "#fdfbf9",
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAkAA4BaJaQAAp078unhwAD+9ixMHD/ZY0wcQkxAz53wkd+h+2ExCNFiZ9rBIK2QM189h0gcAAAA"
+  },
+  "/images/shots/ngram-iphone/conversation": {
+    "width": 760,
+    "height": 1645,
+    "widths": [
+      640,
+      760
+    ],
+    "top": "#fefcfb",
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwBACdASoQACMAPulgp02pJaOiNVgIASAdCWkAAD6vrT3CKpZc0sE0PAAA/vHbeWjyC3y26VaxpVC0TQbIG3JLBqgpw6src2UQihy4ryGWN8EFBgH+KBol6AA="
+  },
+  "/images/shots/ngram-iphone/home": {
+    "width": 760,
+    "height": 1645,
+    "widths": [
+      640,
+      760
+    ],
+    "top": "#fefcfb",
+    "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQAwCdASoQACMAPt1Yo02opSMiNUgBEBuJQBmaBQLcJYU4lInAAP7yNVqlRubonDDdwv6AsbpVBdgcXzGbXXuAa96ZrjTrW7jab46OtjeDTiyxQvHn6id2vHZ0k1jdcUJAROwI/wrl/gL/7RNG6BWYf4g2pLNf8BWHXSUNFKOrAAAA"
+  },
+  "/images/shots/ngram-iphone/playback": {
+    "width": 760,
+    "height": 1645,
+    "widths": [
+      640,
+      760
+    ],
+    "top": "#c9c9c9",
+    "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwBACdASoQACMAPu1qrVCppaQiqqgBMB2JaQDO7BRP7JhlBMz600Afm292wHyAAP7D+UyBGTmf1a4A7nxUyKcZMytBIBtwQpZhrEU14bztjJ+TQXym4nfvq5gNKUCbhmy0k4tJxSk1N6KOmIgAAA=="
+  },
+  "/images/shots/ngram-iphone/welcome": {
+    "width": 760,
+    "height": 1652,
+    "widths": [
+      640,
+      760
+    ],
+    "top": "#e176af",
+    "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBACdASoQACMAPu1orVAppaQiqqgBMB2JbACdMoAIRBIMl3SZIGanozd7ZjwA7xXo5Vthdu3qPj/I2+ywmy7gUa01rvnXn9ICjMXpJy6E3aX+9IUcDTVzL/yU/y5D5BCykUJbToTLL2UV7FilT/Xznr23AaHk3uisDxO0tdh3iIzHhYY37X+OC6RFioKBwnwV6jnWEp+/CYtBAHyYzWfaH9X17C6XRdHrG+K8pSBWAAAA"
+  },
+  "/images/shots/rivayat-art/catalogue": {
+    "width": 1441,
+    "height": 844,
+    "widths": [
+      640,
+      1080,
+      1441
+    ],
+    "top": "#b96e53",
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoQAAkAA4BaJZQCdAEOlj3sAAD+86/G5Ssamk/AjOCKEFjF6fuy7jS3rX+HIu2Yn+48GgRg7efA9niZZiS84iXyDoIMY8DtAAA="
+  },
+  "/images/shots/rivayat-art/home": {
+    "width": 1441,
+    "height": 844,
+    "widths": [
+      640,
+      1080,
+      1441
+    ],
+    "top": "#b96e53",
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAkAA4BaJQBOgMXIts3QDrngAAD+4d3huXkB6VydKo9Hsz3FuPjL9drV93iQ22T7T3BznCa9FjZ0LHUWeC8liip1HXFQKEIfrMyGYQE/GKAA"
+  },
+  "/images/shots/rivayat-art/product": {
+    "width": 1441,
+    "height": 844,
+    "widths": [
+      640,
+      1080,
+      1441
+    ],
+    "top": "#b96e53",
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAkAA4BaJZwCdAYuvyI82CcgAP7wSN+JePviD2yhEst4o1AXlPgJCkGOVcuUDCsG9AarRIdT7fSZ+9sGDEWY0rP4AAAA"
+  },
+  "/images/shots/rivayat-export/shipments": {
+    "width": 1950,
+    "height": 1087,
+    "widths": [
+      640,
+      1080,
+      1600,
+      1950
+    ],
+    "top": "#ffffff",
+    "blur": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAkAA4BaJaQAA3AA/vS0kb324bwAAAA="
+  },
+  "/images/shots/rivayat-export/workspace": {
+    "width": 1990,
+    "height": 1680,
+    "widths": [
+      640,
+      1080,
+      1600,
+      1990
+    ],
+    "top": "#ffffff",
+    "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABwAQCdASoQAA4AA4BaJaWM+AGIAAD+9H3FHy9dN/GQAAAA"
   },
   "/images/shots/threadboard/top": {
     "width": 2880,
@@ -164,6 +328,39 @@
       1600,
       2048
     ],
+    "top": "#f6f7fb",
     "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAoAA4BaJZwAAugxft6KoAD+9xBW6kDv9j6rI+UAww2Xw/XYD7GnvyoS8AAA"
+  },
+  "/images/shots/tidelathe/desktop": {
+    "width": 1440,
+    "height": 1000,
+    "widths": [
+      640,
+      1080,
+      1440
+    ],
+    "top": "#f6f7f0",
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAsAA4BaJYwAAudmBxtVAAD+9QTZRlXXAuum/B3iT1Bii71JfOBQXuyAeWaVDGyIxLZHreuN5bBNVpLPnwzaoKwgAA=="
+  },
+  "/images/shots/tidelathe/editor": {
+    "width": 1456,
+    "height": 797,
+    "widths": [
+      640,
+      1080,
+      1456
+    ],
+    "top": "#1e1e1e",
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkAA4BaJZwAAurZbmMAAP7wG6HMakHQNfZaCwovebbbR6pW5rJBfBP3QG0AAAA="
+  },
+  "/images/shots/tidelathe/email": {
+    "width": 680,
+    "height": 807,
+    "widths": [
+      640,
+      680
+    ],
+    "top": "#e8ebf3",
+    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoQABMAPu1iqU2ppaOiMAgBMB2JYgC7ACHpNwl5u7aMAAD+5+j8W4TQSXPO5QAmCgYqQ6nntcTiGtmkvauo7veCRhI0PB8CoBVZz9/2VAj94TbhGpSuTnQAAAA="
   }
 }

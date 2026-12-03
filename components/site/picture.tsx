@@ -1,7 +1,7 @@
 import Image, { type ImageProps } from "next/image";
 import manifest from "@/lib/image-manifest.json";
 
-type Entry = { width: number; height: number; widths: number[]; blur: string };
+type Entry = { width: number; height: number; widths: number[]; top?: string; blur: string };
 const images = manifest as Record<string, Entry>;
 
 type PictureProps = Omit<ImageProps, "src" | "width" | "height" | "placeholder" | "blurDataURL"> & {
@@ -36,4 +36,9 @@ export function Picture({ src, alt, blur = true, sizes = "100vw", ...props }: Pi
 export function imageSize(src: string) {
   const entry = images[src];
   return entry ? { width: entry.width, height: entry.height } : null;
+}
+
+/** The average colour along the image's top edge, as #rrggbb. */
+export function imageTop(src: string) {
+  return images[src]?.top ?? null;
 }

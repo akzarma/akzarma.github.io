@@ -50,10 +50,15 @@ for (const source of SOURCES) {
       bytes += buf.length;
     }
     const blur = await sharp(file).rotate().resize({ width: 16 }).webp({ quality: 40 }).toBuffer();
+    // The colour along the top edge. Phone mockups paint it behind the status
+    // bar, so a site's header runs up under the notch the way it does on a phone.
+    const edge = Math.max(2, Math.round(height * 0.004));
+    const { data: top } = await sharp(file).rotate().extract({ left: 0, top: 0, width, height: edge }).resize(1, 1).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     manifest[key] = {
       width,
       height,
       widths,
+      top: `#${[...top].map((v) => v.toString(16).padStart(2, "0")).join("")}`,
       blur: `data:image/webp;base64,${blur.toString("base64")}`,
     };
   }
