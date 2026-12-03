@@ -283,6 +283,120 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "rivayat-art",
+    name: "Rivayat.art",
+    tagline: "Online ordering, payments and store admin",
+    summary:
+      "An online shop for handcrafted pieces from Rajasthan: a catalog by material and collection, prices in four currencies, guest checkout with Cashfree payments, and an admin panel for products, prices and orders.",
+    kind: "product",
+    stack: ["React", "TypeScript", "Cashfree", "Regional pricing"],
+    links: [{ label: "Visit the store", href: "https://www.rivayat.art/" }],
+    frameable: "https://www.rivayat.art/",
+    shots: {
+      desktop: {
+        src: "/images/shots/rivayat-art/home",
+        alt: "The Rivayat storefront: a terracotta header above photographs of blue pottery, marble and terracotta pieces.",
+        url: "rivayat.art",
+      },
+    },
+    gallery: [
+      {
+        device: "desktop",
+        shot: { src: "/images/shots/rivayat-art/catalogue", alt: "The Rivayat catalogue: a grid of blue pottery plates, platters and vases.", url: "rivayat.art/products" },
+        caption: "The catalogue, organised by material and collection.",
+      },
+      {
+        device: "desktop",
+        shot: { src: "/images/shots/rivayat-art/product", alt: "A product page for a blue pottery wall plate, with photographs, the price in rupees and product details.", url: "rivayat.art" },
+        caption: "Each piece has its own page, priced for the selected region.",
+      },
+    ],
+    page: {
+      overview: [
+        "Rivayat sells handcrafted pieces from Rajasthan. Blue pottery, marble, terracotta and ceramics have different uses and care needs, so the storefront organises them by material and collection and gives each piece its own page with photographs, product information and the price for the selected region.",
+        "I built the storefront and its commerce workflows. The catalog, product pages, care guide and cart are parts of one React and TypeScript web app, and product pages are rendered to static HTML at build time for search and sharing.",
+      ],
+      features: [
+        "A catalog by material and collection, with a care guide",
+        "A country selection that sets the currency: INR, USD, GBP or EUR",
+        "Guest checkout, with delivery, discounts and tax depending on the region and the store’s rules",
+        "Cashfree payment sessions, created on the server where supported",
+        "An admin panel for item details, images, regional prices and incoming orders",
+      ],
+      hard: [
+        {
+          title: "A price that carries through",
+          body: "The price a buyer sees while browsing has to carry through to the cart and checkout, where delivery, discounts and tax treatment depend on the region and the configured rules.",
+        },
+        {
+          title: "Payment you can trust",
+          body: "The server validates checkout information before it creates a Cashfree payment session, and a payment is confirmed against the provider’s order status, not by trusting the browser’s return.",
+        },
+        {
+          title: "Content apart from checkout",
+          body: "Catalog presentation is separate from checkout rules, so staff can change a description, images or prices in the admin without touching how payments work.",
+        },
+      ],
+      note: "Delivery and payment options depend on the buyer’s location and the store’s configuration.",
+    },
+  },
+  {
+    slug: "tidelathe",
+    name: "Tidelathe",
+    tagline: "Custom WordPress theme and HTML email",
+    summary:
+      "A build sample for a fictional coastal ceramics studio: a WordPress site whose hero, card grid and testimonials are Gutenberg blocks editors can change, a six-article journal, and a matching announcement email.",
+    kind: "experiment",
+    stack: ["WordPress", "PHP", "Gutenberg", "ACF Blocks API", "HTML email"],
+    links: [],
+    shots: {
+      desktop: {
+        src: "/images/shots/tidelathe/desktop",
+        alt: "The Tidelathe homepage: “Clay with a tidal pull.” beside a cobalt cup and a lichen-green dish.",
+      },
+    },
+    gallery: [
+      {
+        device: "desktop",
+        shot: { src: "/images/shots/tidelathe/editor", alt: "The WordPress block editor with the Tidelathe hero block selected and its editable fields in the sidebar." },
+        caption: "The hero block in Gutenberg, with the fields editors can change.",
+      },
+      {
+        device: "desktop",
+        shot: { src: "/images/shots/tidelathe/email", alt: "The Shoal Collection announcement email: a photo of the cup and dish, a short introduction and one button.", frame: "screen" },
+        caption: "The matching announcement email.",
+      },
+    ],
+    page: {
+      overview: [
+        "Tidelathe is a fictional coastal ceramics studio, made up for this build. Its Shoal Collection gets a collection site with Collection, Studio and Care pages, a six-article journal, and a matching announcement email.",
+        "The site is a custom WordPress theme. The hero, card grid and testimonials are server-rendered blocks defined with block metadata and the ACF Blocks API, so editors change text, replace media and reorder rows in Gutenberg. The journal uses regular posts, categories and featured images.",
+      ],
+      features: [
+        "Custom blocks with editable fields for the hero, card grid and testimonials",
+        "Field definitions shipped with the theme as local JSON",
+        "Tested in WordPress with Secure Custom Fields, with ACF PRO documented as the alternative",
+        "A six-article journal on standard WordPress posts",
+        "A 600 px announcement email with a plain-text alternative",
+      ],
+      hard: [
+        {
+          title: "Editable without code",
+          body: "Editors change text, replace media and reorder card or testimonial rows in Gutenberg, inside blocks whose fields the theme defines.",
+        },
+        {
+          title: "Email that survives Outlook",
+          body: "The announcement uses presentation tables, live text, one main action and a separate VML button for Word-based Outlook, with descriptive image text and documented campaign placeholders.",
+        },
+        {
+          title: "Checked, and honest about it",
+          body: "Local checks covered narrow widths, the dark palette and a missing hero image. Rendering in classic Outlook is recorded as unverified rather than assumed.",
+        },
+      ],
+      note: "Tidelathe, its products and its journal are fictional.",
+    },
+  },
+  {
     slug: "rivayat-export",
     name: "Rivayat export workspace",
     tagline: "Export program eligibility and annual reporting",
@@ -442,64 +556,6 @@ export const projects: Project[] = [
         },
       ],
       note: "Built at ngram. There is no public link.",
-    },
-  },
-  {
-    slug: "rivayat-art",
-    name: "Rivayat.art",
-    tagline: "Online ordering, payments and store admin",
-    summary:
-      "An online shop for handcrafted pieces from Rajasthan: a catalog by material and collection, prices in four currencies, guest checkout with Cashfree payments, and an admin panel for products, prices and orders.",
-    kind: "product",
-    stack: ["React", "TypeScript", "Cashfree", "Regional pricing"],
-    links: [{ label: "Visit the store", href: "https://www.rivayat.art/" }],
-    frameable: "https://www.rivayat.art/",
-    shots: {
-      desktop: {
-        src: "/images/shots/rivayat-art/home",
-        alt: "The Rivayat storefront: a terracotta header above photographs of blue pottery, marble and terracotta pieces.",
-        url: "rivayat.art",
-      },
-    },
-    gallery: [
-      {
-        device: "desktop",
-        shot: { src: "/images/shots/rivayat-art/catalogue", alt: "The Rivayat catalogue: a grid of blue pottery plates, platters and vases.", url: "rivayat.art/products" },
-        caption: "The catalogue, organised by material and collection.",
-      },
-      {
-        device: "desktop",
-        shot: { src: "/images/shots/rivayat-art/product", alt: "A product page for a blue pottery wall plate, with photographs, the price in rupees and product details.", url: "rivayat.art" },
-        caption: "Each piece has its own page, priced for the selected region.",
-      },
-    ],
-    page: {
-      overview: [
-        "Rivayat sells handcrafted pieces from Rajasthan. Blue pottery, marble, terracotta and ceramics have different uses and care needs, so the storefront organises them by material and collection and gives each piece its own page with photographs, product information and the price for the selected region.",
-        "I built the storefront and its commerce workflows. The catalog, product pages, care guide and cart are parts of one React and TypeScript web app, and product pages are rendered to static HTML at build time for search and sharing.",
-      ],
-      features: [
-        "A catalog by material and collection, with a care guide",
-        "A country selection that sets the currency: INR, USD, GBP or EUR",
-        "Guest checkout, with delivery, discounts and tax depending on the region and the store’s rules",
-        "Cashfree payment sessions, created on the server where supported",
-        "An admin panel for item details, images, regional prices and incoming orders",
-      ],
-      hard: [
-        {
-          title: "A price that carries through",
-          body: "The price a buyer sees while browsing has to carry through to the cart and checkout, where delivery, discounts and tax treatment depend on the region and the configured rules.",
-        },
-        {
-          title: "Payment you can trust",
-          body: "The server validates checkout information before it creates a Cashfree payment session, and a payment is confirmed against the provider’s order status, not by trusting the browser’s return.",
-        },
-        {
-          title: "Content apart from checkout",
-          body: "Catalog presentation is separate from checkout rules, so staff can change a description, images or prices in the admin without touching how payments work.",
-        },
-      ],
-      note: "Delivery and payment options depend on the buyer’s location and the store’s configuration.",
     },
   },
   {
@@ -672,62 +728,6 @@ export const projects: Project[] = [
           body: "The same question can cost very different amounts on each model. Adaptive context windowing sizes the retrieved context to each provider’s limits and pricing, so quality holds without surprise bills.",
         },
       ],
-    },
-  },
-  {
-    slug: "tidelathe",
-    name: "Tidelathe",
-    tagline: "Custom WordPress theme and HTML email",
-    summary:
-      "A build sample for a fictional coastal ceramics studio: a WordPress site whose hero, card grid and testimonials are Gutenberg blocks editors can change, a six-article journal, and a matching announcement email.",
-    kind: "experiment",
-    stack: ["WordPress", "PHP", "Gutenberg", "ACF Blocks API", "HTML email"],
-    links: [],
-    shots: {
-      desktop: {
-        src: "/images/shots/tidelathe/desktop",
-        alt: "The Tidelathe homepage: “Clay with a tidal pull.” beside a cobalt cup and a lichen-green dish.",
-      },
-    },
-    gallery: [
-      {
-        device: "desktop",
-        shot: { src: "/images/shots/tidelathe/editor", alt: "The WordPress block editor with the Tidelathe hero block selected and its editable fields in the sidebar." },
-        caption: "The hero block in Gutenberg, with the fields editors can change.",
-      },
-      {
-        device: "desktop",
-        shot: { src: "/images/shots/tidelathe/email", alt: "The Shoal Collection announcement email: a photo of the cup and dish, a short introduction and one button.", frame: "screen" },
-        caption: "The matching announcement email.",
-      },
-    ],
-    page: {
-      overview: [
-        "Tidelathe is a fictional coastal ceramics studio, made up for this build. Its Shoal Collection gets a collection site with Collection, Studio and Care pages, a six-article journal, and a matching announcement email.",
-        "The site is a custom WordPress theme. The hero, card grid and testimonials are server-rendered blocks defined with block metadata and the ACF Blocks API, so editors change text, replace media and reorder rows in Gutenberg. The journal uses regular posts, categories and featured images.",
-      ],
-      features: [
-        "Custom blocks with editable fields for the hero, card grid and testimonials",
-        "Field definitions shipped with the theme as local JSON",
-        "Tested in WordPress with Secure Custom Fields, with ACF PRO documented as the alternative",
-        "A six-article journal on standard WordPress posts",
-        "A 600 px announcement email with a plain-text alternative",
-      ],
-      hard: [
-        {
-          title: "Editable without code",
-          body: "Editors change text, replace media and reorder card or testimonial rows in Gutenberg, inside blocks whose fields the theme defines.",
-        },
-        {
-          title: "Email that survives Outlook",
-          body: "The announcement uses presentation tables, live text, one main action and a separate VML button for Word-based Outlook, with descriptive image text and documented campaign placeholders.",
-        },
-        {
-          title: "Checked, and honest about it",
-          body: "Local checks covered narrow widths, the dark palette and a missing hero image. Rendering in classic Outlook is recorded as unverified rather than assumed.",
-        },
-      ],
-      note: "Tidelathe, its products and its journal are fictional.",
     },
   },
   {

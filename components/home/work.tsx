@@ -237,17 +237,17 @@ export function Work() {
           <ProjectTile slug="hellotag" media="phone" i={1} className="md:col-span-6" />
           <ProjectTile slug="fieldatlas" media="desktop" i={0} className="md:col-span-6" />
           <ProjectTile slug="ngram-ai-studio" media="desktop" i={1} className="md:col-span-6" />
-          <ProjectTile slug="rivayat-export" media="desktop" i={0} className="md:col-span-6" />
-          <ProjectTile slug="drape" media="desktop" i={1} className="md:col-span-6" />
+          <ProjectTile slug="rivayat-art" media="desktop" i={0} className="md:col-span-6" />
+          <ProjectTile slug="tidelathe" media="desktop" i={1} className="md:col-span-6" />
 
-          <ProjectTile slug="ai-video-editor" media={visuals.video} i={0} className="md:col-span-6 lg:col-span-4" />
-          <ProjectTile slug="rivayat-art" media="desktop" i={1} className="md:col-span-6 lg:col-span-4" />
-          <ProjectTile slug="jctsl" media="phone" i={2} className="md:col-span-6 lg:col-span-4" />
-          <ProjectTile slug="threadboard" media="desktop" i={0} className="md:col-span-6 lg:col-span-4" />
-          <ProjectTile slug="executorch-mobile-kit" media={visuals.executorch} i={1} className="md:col-span-6 lg:col-span-4" />
-          <ProjectTile slug="craftmyresume" media="desktop" i={2} className="md:col-span-6 lg:col-span-4" />
-          <ProjectTile slug="inbox-ai" media={visuals.inbox} i={0} className="md:col-span-6 lg:col-span-4" />
-          <ProjectTile slug="tidelathe" media="desktop" i={1} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="rivayat-export" media="desktop" i={0} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="drape" media="desktop" i={1} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="ai-video-editor" media={visuals.video} i={2} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="jctsl" media="phone" i={0} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="threadboard" media="desktop" i={1} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="executorch-mobile-kit" media={visuals.executorch} i={2} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="craftmyresume" media="desktop" i={0} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="inbox-ai" media={visuals.inbox} i={1} className="md:col-span-6 lg:col-span-4" />
           <ProjectTile
             slug="stockgpt"
             media={visuals.stockgpt}
