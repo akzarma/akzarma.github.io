@@ -43,17 +43,15 @@
     ],
     "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoQAAkAA4BaJZQCsAFAAAD+8c8YRoVP4zvDrbnygCXfqjgA"
   },
-  "/images/photos/portrait-bw": {
-    "width": 4905,
-    "height": 3261,
+  "/images/photos/profile": {
+    "width": 1080,
+    "height": 1080,
     "widths": [
       384,
       640,
-      1080,
-      1600,
-      2048
+      1080
     ],
-    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAsAA4BaJaQAAtq04HarAAD++cJeBbFDcfWf0Q+7XcrlF8LjPYTDp2mGxgN60jknUZUa7cAAAA=="
+    "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoQABAAA4BaJagCdAYwdqtFArw3gAD6RPibfDsJqNYMhEHJdfagQJyfxluDWl4QyOouUm+GjhJolZjns+1/RP3jJVT3THfWJRyj1T7+73toIEwqtYl06OmfFAN4hU99qbXS66TK4BCgAA=="
   },
   "/images/photos/rajasthan-drift": {
     "width": 1080,

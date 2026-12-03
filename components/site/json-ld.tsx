@@ -20,7 +20,7 @@ export function personJsonLd(): Json {
     name: profile.name,
     alternateName: profile.handle,
     url: absoluteUrl("/"),
-    image: absoluteUrl("/images/photos/portrait-bw-1080.webp"),
+    image: absoluteUrl("/images/photos/profile-1080.webp"),
     email: `mailto:${profile.email}`,
     jobTitle: "Founding engineer",
     worksFor: { "@type": "Organization", name: "ngram", url: "https://www.ngram.com" },

@@ -1,6 +1,6 @@
 import { LazyParallelAgents as ParallelAgents } from "@/components/fx/lazy-agents";
 import { PhotoStack } from "@/components/home/photo-stack";
-import { ArrowUpRight } from "@/components/site/icons";
+import { ArrowUpRight, socialIcon } from "@/components/site/icons";
 import { Picture } from "@/components/site/picture";
 import { profile } from "@/content/profile";
 
@@ -16,15 +16,34 @@ export function About() {
         </h2>
 
         <div className="mt-14 grid gap-4 md:grid-cols-6 md:gap-5 lg:grid-cols-12">
-          <figure className="relative overflow-hidden rounded-[24px] bg-black md:col-span-3 md:row-span-2 lg:col-span-4" data-reveal="wipe">
-            <Picture
-              src="/images/photos/portrait-bw"
-              alt="Black and white portrait of Akshay Kumar Sharma, smiling, in a collarless shirt against a dark background."
-              sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"
-              className="h-full min-h-[420px] w-full object-cover object-[68%_50%]"
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-16 text-[14px] text-white/85">
-              {profile.name}
+          <figure className="card flex flex-col overflow-hidden md:col-span-3 md:row-span-2 lg:col-span-4" data-reveal="rise">
+            <div className="aspect-square overflow-hidden bg-surface" data-reveal="wipe">
+              <Picture
+                src="/images/photos/profile"
+                alt="Akshay Kumar Sharma in sunglasses, taking a selfie on a chairlift above a green hillside."
+                sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"
+                priority={false}
+                className="size-full object-cover"
+              />
+            </div>
+            <figcaption className="flex flex-1 flex-col gap-2 p-6 sm:p-7">
+              <p className="title">{profile.name}</p>
+              <p className="text-[14.5px] leading-relaxed text-ink-3">
+                {profile.role}. Founding engineer at ngram. Writing code since {profile.codingSince}.
+              </p>
+              <ul className="mt-auto flex flex-wrap gap-2 pt-4">
+                {profile.socials.map((s) => {
+                  const Icon = socialIcon[s.label as keyof typeof socialIcon];
+                  return (
+                    <li key={s.href}>
+                      <a href={s.href} target="_blank" rel="me noopener" className="btn btn-secondary btn-sm" aria-label={`${s.label}: ${s.handle}`}>
+                        <Icon size={14} />
+                        {s.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
             </figcaption>
           </figure>
 

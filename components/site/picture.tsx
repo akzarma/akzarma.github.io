@@ -5,7 +5,7 @@ type Entry = { width: number; height: number; widths: number[]; blur: string };
 const images = manifest as Record<string, Entry>;
 
 type PictureProps = Omit<ImageProps, "src" | "width" | "height" | "placeholder" | "blurDataURL"> & {
-  /** Manifest key, e.g. /images/photos/portrait-bw */
+  /** Manifest key, e.g. /images/photos/profile */
   src: string;
   alt: string;
   /** Show the blurred placeholder while loading (default true). */
