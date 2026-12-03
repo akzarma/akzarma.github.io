@@ -13,7 +13,7 @@ ${profile.name} (${profile.handle}) builds products end to end. ${profile.lines.
 
 ## Experience
 
-${roles.map((r) => `- ${r.title}, ${r.org} (${r.when}${r.place ? `, ${r.place}` : ""}): ${r.summary}`).join("\n")}
+${roles.map((r) => `- ${r.title}, ${r.org} (${r.when}${r.place ? `, ${r.place.name}` : ""}): ${r.summary}`).join("\n")}
 
 ## Projects
 
@@ -30,6 +30,7 @@ ${writing.map((w) => `- [${w.title}](${w.external ? w.href : absoluteUrl(w.href)
 ## Contact
 
 - Email: ${profile.email}
+- Book a 30-minute call: ${profile.booking}
 ${profile.socials.map((s) => `- ${s.label}: ${s.href}`).join("\n")}
 
 ## Pages
