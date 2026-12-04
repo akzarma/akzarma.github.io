@@ -45,13 +45,13 @@ export function ExperiencePanel({ className, style }: { className?: string; styl
         <div className="mx-auto w-full max-w-[260px] sm:max-w-[290px]">
           <Globe places={allPlaces} focus={role?.place ?? null} />
         </div>
-        <p className="mx-auto -mt-2 min-h-[2.6em] max-w-[24rem] text-center text-[13px] leading-snug text-ink-3" aria-live="polite">
+        <p className="mx-auto -mt-2 min-h-[2.75em] max-w-[24rem] text-center text-[13px] leading-snug text-ink-3" aria-live="polite">
           {role ? (
             <>
               <span className="text-ink">{role.place?.name ?? role.org}</span>, {role.when}
             </>
           ) : (
-            "Pune and San Francisco, where this work happened, and Jaipur, whose buses I track."
+            "Bangalore today, Pune before that, and Jaipur, whose buses I track."
           )}
         </p>
       </div>

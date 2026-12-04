@@ -2,14 +2,14 @@
  * Work history, newest first. Roles, dates and outcomes are taken (in
  * substance) from the experience section of the earlier portfolio drafts,
  * the project pages and Akshay’s published case studies. Places are only
- * given where the source states them.
+ * given where Akshay or a source states them.
  */
 export type Place = { name: string; lat: number; lng: number };
 
 /** Marked on the globe: where the work happened, and the city whose buses I track. */
 export const places = {
+  bangalore: { name: "Bangalore", lat: 12.9716, lng: 77.5946 },
   pune: { name: "Pune", lat: 18.5204, lng: 73.8567 },
-  sanFrancisco: { name: "San Francisco", lat: 37.7749, lng: -122.4194 },
   jaipur: { name: "Jaipur", lat: 26.9124, lng: 75.7873 },
 } satisfies Record<string, Place>;
 
@@ -32,6 +32,7 @@ export const roles: Role[] = [
     title: "Founding engineer",
     when: "Mar 2025 – now",
     current: true,
+    place: places.bangalore,
     summary: "Building AI-native creative tools from the first commit.",
     points: [
       "Built a web-based video editor with an AI companion that edits timelines, clips, effects and captions from plain-English requests.",

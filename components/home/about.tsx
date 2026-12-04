@@ -54,7 +54,7 @@ export function About() {
             </p>
             <p className="text-[15.5px] leading-relaxed text-ink-2">
               I started writing code in {profile.codingSince}, worked on product teams at Deqode and Blueshift in Pune, and joined
-              ngram as a founding engineer in 2025. These days I build with AI agents running in parallel, and I write skills
+              ngram in Bangalore as a founding engineer in 2025. These days I build with AI agents running in parallel, and I write skills
               and tools that make them more useful, like a search plugin for Claude Code and a debugging command that reads
               production logs for you.
             </p>
