@@ -19,8 +19,8 @@ const AGENTS: Agent[] = [
 const CYCLE: BotAvatarState[] = ["working", "working", "default", "sleeping"];
 
 /**
- * bot-avatars (libraries.dev, MIT): four agents working in parallel, the way
- * the “40x engineer” post describes. States rotate on a staggered clock.
+ * bot-avatars (libraries.dev, MIT): four agents working in parallel. States
+ * rotate on a staggered clock.
  */
 export function ParallelAgents() {
   const ref = useRef<HTMLDivElement>(null);

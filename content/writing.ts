@@ -44,15 +44,6 @@ export const writing: Post[] = [
     href: "/blog/from-log-chaos-to-clarity/",
     canonical: "https://www.ngram.com/blog/company-news/from-log-chaos-to-clarity-debugging-at-scale",
   },
-  {
-    title: "How to become a 40x engineer with AI",
-    summary: "The case for running several AI agents in parallel, each on its own task, and orchestrating them instead of waiting on one.",
-    date: "Aug 2025",
-    iso: "2025-08",
-    where: "LinkedIn",
-    href: "https://www.linkedin.com/posts/activity-7375431512470650880-rzto",
-    external: true,
-  },
 ];
 
 export type Award = {

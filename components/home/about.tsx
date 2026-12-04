@@ -1,6 +1,6 @@
 import { LazyParallelAgents as ParallelAgents } from "@/components/fx/lazy-agents";
 import { PhotoStack } from "@/components/home/photo-stack";
-import { ArrowUpRight, socialIcon } from "@/components/site/icons";
+import { socialIcon } from "@/components/site/icons";
 import { Picture } from "@/components/site/picture";
 import { profile } from "@/content/profile";
 
@@ -72,10 +72,6 @@ export function About() {
               </p>
             </div>
             <ParallelAgents />
-            <a href="https://www.linkedin.com/posts/activity-7375431512470650880-rzto" target="_blank" rel="noopener" className="link-arrow text-[14.5px]">
-              How I work with agents
-              <ArrowUpRight size={15} />
-            </a>
           </div>
 
           <div className="card flex flex-col justify-between gap-6 p-6 sm:p-8 md:col-span-3 lg:col-span-3" data-reveal="rise" style={{ ["--i" as string]: 2 }}>

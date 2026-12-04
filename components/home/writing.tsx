@@ -115,11 +115,11 @@ export function Writing() {
               return (
                 <article key={post.href} className="card lift relative flex flex-1 flex-col p-6 sm:p-8" data-reveal="rise" style={{ ["--i" as string]: i + 1 }}>
                   {external ? (
-                    <a href={post.href} target="_blank" rel="noopener" className="flex flex-1 flex-col">
+                    <a href={post.href} target="_blank" rel="noopener" className="flex flex-1 flex-col justify-end">
                       {body}
                     </a>
                   ) : (
-                    <Link href={post.href} className="flex flex-1 flex-col">
+                    <Link href={post.href} className="flex flex-1 flex-col justify-end">
                       {body}
                     </Link>
                   )}
