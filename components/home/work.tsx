@@ -105,8 +105,6 @@ function ProjectTile({ slug, i, media, className, wellClassName }: { slug: strin
           live={p.frameable}
           name={p.name}
           sizes="(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw"
-          className="static"
-          toggleClassName="absolute bottom-3 right-3"
         />
       </div>
     );
@@ -119,8 +117,7 @@ function ProjectTile({ slug, i, media, className, wellClassName }: { slug: strin
           live={p.frameable}
           name={p.name}
           sizes="240px"
-          className="static w-[38%] max-w-none"
-          toggleClassName="absolute bottom-3 right-3"
+          className="w-[38%] max-w-none"
         />
       </div>
     );
@@ -227,8 +224,8 @@ export function Work() {
             </h2>
           </div>
           <p className="lede md:col-span-5" data-reveal="fade">
-            Work at ngram, builds for clients, and products and tools of my own. Where a site allows it, you can run it
-            right here.
+            Work at ngram, builds for clients, and products and tools of my own. Where a site allows it, its card runs the
+            live site.
           </p>
         </div>
 

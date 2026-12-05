@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 import { BrowserFrame } from "@/components/fx/browser-frame";
-import { Close, Play } from "@/components/site/icons";
 import { Picture, imageSize, imageTop } from "@/components/site/picture";
 import { Iphone } from "@/components/ui/iphone";
 import type { Shot } from "@/content/projects";
+import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
 
 const DESKTOP = { w: 1280, h: 800 };
@@ -55,11 +55,13 @@ function StatusBar({ colour }: { colour: string }) {
 }
 
 /**
- * A project preview: a screenshot from the live product, and, for sites that
- * allow framing, a button that swaps in the real site, running, at desktop
- * or phone size. Nothing third-party loads until the visitor asks for it.
+ * A project preview: a screenshot from the live product and, for sites that
+ * allow framing, the real site running over it at desktop or phone size. The
+ * site loads as the preview nears the viewport and fades in once it has
+ * loaded. It plays like a video: it takes no clicks, focus or scrolling, so
+ * the page scrolls as usual. With Save-Data on, the screenshot stays.
  * Browser shots fill a 16:10 window; app screens (frame: "screen") and
- * `natural` previews keep the screenshot's own proportions.
+ * `natural` previews keep the screenshot's own proportions and never run live.
  */
 export function LivePreview({
   shot,
@@ -69,7 +71,6 @@ export function LivePreview({
   sizes,
   natural,
   className,
-  toggleClassName,
 }: {
   shot: Shot;
   device?: "desktop" | "mobile";
@@ -79,68 +80,57 @@ export function LivePreview({
   /** Keep the screenshot's own aspect ratio instead of a 16:10 window. */
   natural?: boolean;
   className?: string;
-  /** Where the run-it-live button sits. Defaults to the frame's corner (desktop) or below the phone. */
-  toggleClassName?: string;
 }) {
-  const [on, setOn] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  const near = useInView(box, { rootMargin: "400px", once: true });
+  const [loaded, setLoaded] = useState(false);
   const [scale, setScale] = useState(1);
   const vp = device === "mobile" ? MOBILE : DESKTOP;
   const isScreen = device === "desktop" && shot.frame === "screen";
   const own = imageSize(shot.src);
-  const aspect = device === "desktop" && (natural || isScreen) && own && !on ? `${own.width} / ${own.height}` : `${vp.w} / ${vp.h}`;
+  const ownAspect = device === "desktop" && (natural || isScreen) && own;
+  const aspect = ownAspect ? `${own.width} / ${own.height}` : `${vp.w} / ${vp.h}`;
   const inset = device === "mobile" && !shot.statusBar;
+  // `near` is false on the server and on the first render, so reading navigator here cannot change hydration.
+  const saveData = typeof navigator !== "undefined" && Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+  const run = Boolean(live) && !ownAspect && near && !saveData;
 
   useEffect(() => {
     const el = box.current;
-    if (!el || !on) return;
+    if (!el || !run) return;
     const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / vp.w));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [on, vp.w]);
+  }, [run, vp.w]);
 
   const screen = (
     <div ref={box} className="relative w-full overflow-hidden [container-type:inline-size]" style={{ aspectRatio: aspect }}>
       {inset && <StatusBar colour={imageTop(shot.src) ?? "#ffffff"} />}
       <div className="absolute inset-x-0 bottom-0" style={{ top: inset ? `${STATUS_BAR}%` : 0 }}>
-        {on && live ? (
+        <Picture src={shot.src} alt={shot.alt} sizes={sizes ?? "(min-width: 1024px) 640px, 100vw"} className="absolute inset-0 size-full object-cover object-top" />
+        {run && (
           <iframe
             src={live}
-            title={`${name}, live`}
-            loading="lazy"
+            title={`${name}, running live`}
+            inert
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             referrerPolicy="no-referrer"
-            className="absolute left-0 top-0 origin-top-left border-0 bg-white"
+            onLoad={() => setLoaded(true)}
+            className={cn(
+              "pointer-events-none absolute left-0 top-0 origin-top-left border-0 bg-white transition-opacity duration-500 ease-[var(--ease)]",
+              loaded ? "opacity-100" : "opacity-0",
+            )}
             style={{ width: vp.w, height: vp.h, transform: `scale(${scale})` }}
           />
-        ) : (
-          <Picture src={shot.src} alt={shot.alt} sizes={sizes ?? "(min-width: 1024px) 640px, 100vw"} className="absolute inset-0 size-full object-cover object-top" />
         )}
       </div>
     </div>
   );
 
-  const toggle = live ? (
-    <button
-      type="button"
-      onClick={() => setOn((v) => !v)}
-      aria-pressed={on}
-      className={cn(
-        "btn btn-sm z-10 border border-line shadow-[var(--shadow-2)] backdrop-blur-md",
-        toggleClassName ?? (device === "mobile" ? undefined : "absolute bottom-3 right-3"),
-        on ? "bg-pill text-pill-ink" : "bg-[color-mix(in_oklab,var(--elevated)_88%,transparent)] text-ink",
-      )}
-    >
-      {on ? <Close size={14} /> : <Play size={13} />}
-      {on ? "Back to screenshot" : "Run it live"}
-    </button>
-  ) : null;
-
   if (device === "mobile") {
     return (
       <div className={cn("relative mx-auto w-full max-w-[260px]", className)}>
         <Iphone>{screen}</Iphone>
-        {toggle && (toggleClassName ? toggle : <div className="mt-4 flex justify-center">{toggle}</div>)}
       </div>
     );
   }
@@ -151,7 +141,6 @@ export function LivePreview({
         <div className="overflow-hidden rounded-[14px] border border-line bg-elevated" style={{ boxShadow: "var(--frame-shadow)" }}>
           {screen}
         </div>
-        {toggle}
       </div>
     );
   }
@@ -159,7 +148,6 @@ export function LivePreview({
   return (
     <div className={cn("relative", className)}>
       <BrowserFrame url={shot.url}>{screen}</BrowserFrame>
-      {toggle}
     </div>
   );
 }
