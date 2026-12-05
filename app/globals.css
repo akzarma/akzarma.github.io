@@ -517,30 +517,6 @@
   }
 }
 
-/* ------------------------------------------------------- disclosures */
-
-/* Experience highlights: a native <details> whose content slides open where
-   the browser can animate to an auto height, and simply appears elsewhere. */
-.xp-more {
-  interpolate-size: allow-keywords;
-}
-
-.xp-more > summary::-webkit-details-marker {
-  display: none;
-}
-
-.xp-more::details-content {
-  block-size: 0;
-  overflow-y: clip;
-  transition:
-    block-size 0.5s var(--ease),
-    content-visibility 0.5s allow-discrete;
-}
-
-.xp-more[open]::details-content {
-  block-size: auto;
-}
-
 /* Project tiles: the sketches grow with their well, so wide tiles are not
    left mostly empty. */
 .well-art {

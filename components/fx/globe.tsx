@@ -19,8 +19,8 @@ function anglesFor(place: Place) {
 }
 
 /**
- * cobe (MIT): a WebGL globe with a marker per place in the work history. It
- * drifts slowly and turns to the place of the role in focus. Drag to spin.
+ * cobe (MIT): a WebGL globe with a marker per place in the timeline. It drifts
+ * slowly and turns to the place of the entry in focus. Drag to spin.
  */
 export function Globe({ places, focus }: { places: Place[]; focus: Place | null }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -130,7 +130,7 @@ export function Globe({ places, focus }: { places: Place[]; focus: Place | null 
   }, [seen, theme, places, reduce]);
 
   return (
-    <div ref={wrap} className="relative mx-auto aspect-square w-full">
+    <div ref={wrap} className="relative mx-auto aspect-square w-full max-w-[520px]">
       <div
         aria-hidden
         className="absolute inset-[6%] rounded-full"

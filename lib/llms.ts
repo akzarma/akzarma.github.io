@@ -1,10 +1,11 @@
 import { absoluteUrl, profile } from "@/content/profile";
-import { roles } from "@/content/experience";
+import { timeline } from "@/content/experience";
 import { projects, projectsWithPages } from "@/content/projects";
 import { awards, writing } from "@/content/writing";
 
 /** A plain-text summary for language models (llmstxt.org), built from the same data as the site. */
 export function llmsText() {
+  const roles = timeline.filter((t) => t.kind === "role");
   return `# ${profile.name}
 
 > ${profile.role}. Founding engineer at ngram. Writing code since ${profile.codingSince}.

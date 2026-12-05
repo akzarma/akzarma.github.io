@@ -20,7 +20,7 @@ export const libraries: Credit[] = [
   { name: "Tailwind CSS 4", href: "https://tailwindcss.com", licence: "MIT", use: "Styling, on top of the site’s own design tokens." },
   { name: "Motion 14", href: "https://motion.dev", licence: "MIT", use: "Magnetic buttons, the stack filter’s layout animation, and the Magic UI components." },
   { name: "Lenis 1.3", href: "https://lenis.darkroom.engineering", licence: "MIT", use: "Smooth scrolling with a mouse or trackpad; off for reduced motion and touch." },
-  { name: "cobe 2.1", href: "https://cobe.vercel.app", licence: "MIT", use: "The globe in the home page’s experience panel." },
+  { name: "cobe 2.1", href: "https://cobe.vercel.app", licence: "MIT", use: "The globe in the home page’s experience section." },
   { name: "Magic UI", href: "https://magicui.design", licence: "MIT", use: "Adapted: Terminal (writing), iPhone mockup (previews), Magic Card (project tiles), Scroll Progress (articles), Animated Theme Toggler (header)." },
   { name: "shadcn CLI", href: "https://ui.shadcn.com", licence: "MIT", use: "Installs the Magic UI components from their registry (components.json)." },
   { name: "clsx and tailwind-merge", href: "https://github.com/dcastil/tailwind-merge", licence: "MIT", use: "Class name helpers." },

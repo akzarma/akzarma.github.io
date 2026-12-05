@@ -1,5 +1,6 @@
 import { About } from "@/components/home/about";
 import { Contact } from "@/components/home/contact";
+import { Experience } from "@/components/home/experience";
 import { Hero } from "@/components/home/hero";
 import { Recognition } from "@/components/home/recognition";
 import { Stack } from "@/components/home/stack";
@@ -13,6 +14,7 @@ export default function Home() {
       <JsonLd data={[personJsonLd(), websiteJsonLd()]} />
       <Hero />
       <Work />
+      <Experience />
       <Stack />
       <Writing />
       <Recognition />

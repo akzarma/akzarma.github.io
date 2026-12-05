@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { ExperiencePanel } from "@/components/home/experience";
 import { Orb } from "@/components/fx/thinking-orb";
 import { ArrowRight, Mail } from "@/components/site/icons";
 import { Magnetic } from "@/components/site/magnetic";
@@ -10,6 +9,7 @@ import { writing } from "@/content/writing";
 const latest = writing[0];
 
 const facts = [
+  { k: "Now", v: "Founding engineer at ngram" },
   { k: "Oct 2025", v: "Top 6 at GitHub HQ’s Edge AI hackathon" },
   { k: "Since 2014", v: "Over a million lines of code at work" },
 ];
@@ -23,8 +23,8 @@ export function Hero() {
         <span className="orb" style={{ width: 380, height: 380, left: "-10%", bottom: "-24%", background: "var(--orb-3)", ["--orb-dx" as string]: "70px", ["--orb-duration" as string]: "29s" }} />
       </div>
 
-      <div className="page grid gap-x-12 gap-y-12 pb-20 pt-12 md:pb-28 md:pt-16 lg:grid-cols-12 lg:items-start lg:pb-28 lg:pt-20">
-        <div className="lg:col-span-7 lg:pt-3">
+      <div className="page grid gap-x-10 pb-20 pt-14 md:pb-28 md:pt-20 lg:grid-cols-12 lg:pb-32 lg:pt-24">
+        <div className="lg:col-span-8">
           <Link
             href={latest.href}
             className="hero-fade group inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-[color-mix(in_oklab,var(--elevated)_70%,transparent)] py-1.5 pl-2 pr-3.5 text-[13.5px] text-ink-2 backdrop-blur transition-colors hover:border-line-strong hover:text-ink"
@@ -71,7 +71,7 @@ export function Hero() {
             </Magnetic>
           </div>
 
-          <dl className="hero-fade mt-14 grid max-w-[32rem] gap-x-8 gap-y-5 border-t border-line pt-6 sm:grid-cols-2" style={{ ["--d" as string]: "700ms" }}>
+          <dl className="hero-fade mt-14 grid max-w-[40rem] gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-3" style={{ ["--d" as string]: "700ms" }}>
             {facts.map((f) => (
               <div key={f.k}>
                 <dt className="eyebrow">{f.k}</dt>
@@ -80,8 +80,6 @@ export function Hero() {
             ))}
           </dl>
         </div>
-
-        <ExperiencePanel className="hero-fade lg:col-span-5" style={{ ["--d" as string]: "300ms" }} />
       </div>
     </section>
   );

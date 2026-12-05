@@ -2,113 +2,119 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { ArrowRight, Plus } from "@/components/site/icons";
-import { places, roles, type Role } from "@/content/experience";
+import { ArrowRight } from "@/components/site/icons";
+import { places, timeline, type Place } from "@/content/experience";
 import { cn } from "@/lib/utils";
 
 const Globe = dynamic(() => import("@/components/fx/globe").then((m) => m.Globe), {
   ssr: false,
-  loading: () => <div className="aspect-square w-full" />,
+  loading: () => <div className="mx-auto aspect-square w-full max-w-[520px]" />,
 });
 
-const allPlaces = Object.values(places);
-
-/**
- * Work history for the hero, around the globe. Pointing at a role (or
- * focusing it) turns the globe to where that work happened. Each role's
- * highlights open with a native <details>, so they work without JavaScript.
- */
-export function ExperiencePanel({ className, style }: { className?: string; style?: CSSProperties }) {
+export function Experience() {
   const [active, setActive] = useState<string | null>(null);
-  const role = roles.find((r) => r.id === active) ?? null;
+  const list = useRef<HTMLOListElement>(null);
+  const allPlaces = useMemo(() => Object.values(places), []);
+  const focus: Place | null = timeline.find((t) => t.id === active)?.place ?? null;
+
+  // The entry crossing the middle of the viewport becomes the focus.
+  useEffect(() => {
+    const items = list.current?.querySelectorAll<HTMLElement>("[data-entry]");
+    if (!items) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((e) => e.isIntersecting);
+        if (hit) setActive((hit.target as HTMLElement).dataset.entry ?? null);
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <section
-      id="experience"
-      aria-labelledby="experience-title"
-      className={cn(
-        "rounded-[24px] border border-line bg-[color-mix(in_oklab,var(--elevated)_84%,transparent)] p-5 shadow-[var(--shadow-2)] backdrop-blur-xl sm:rounded-[28px] sm:p-7",
-        className,
-      )}
-      style={style}
-    >
-      <div className="flex items-center justify-between gap-4">
-        <h2 id="experience-title" className="eyebrow">
-          Experience
+    <section id="experience" aria-labelledby="experience-title" className="section">
+      <div className="page">
+        <p className="eyebrow" data-reveal="fade">Experience</p>
+        <h2 id="experience-title" className="display-md mt-5 max-w-[16ch]" data-reveal="rise">
+          Twelve years of code, newest first.
         </h2>
-        <p className="mono text-[12px] text-ink-3">2019 – now</p>
       </div>
-
-      <div className="mt-4 rounded-[18px] bg-surface px-4 pb-4 pt-2">
-        <div className="mx-auto w-full max-w-[260px] sm:max-w-[290px]">
-          <Globe places={allPlaces} focus={role?.place ?? null} />
+      <div className="page mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
+          <ol ref={list} className="relative border-l border-line">
+            {timeline.map((entry) => {
+              const on = active === entry.id;
+              return (
+                <li
+                  key={entry.id}
+                  data-entry={entry.id}
+                  className="relative pb-12 pl-7 last:pb-0 sm:pl-10"
+                  onPointerEnter={() => setActive(entry.id)}
+                  onFocusCapture={() => setActive(entry.id)}
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute -left-[5px] top-[0.55rem] size-[9px] rounded-full border transition-all duration-500",
+                      entry.kind === "role" ? "border-ink bg-ink" : "border-ink-3 bg-paper",
+                      on && "scale-[1.35] border-ink",
+                    )}
+                  />
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="mono text-[12.5px] text-ink-3">{entry.when}</span>
+                    {entry.place && <span className="text-[12.5px] text-ink-3">{entry.place.name}</span>}
+                  </div>
+                  <h3 className="title mt-2">
+                    {entry.title}
+                    {entry.org && <span className="text-ink-3">, {entry.org}</span>}
+                  </h3>
+                  <p className="mt-2 max-w-[38rem] text-[15.5px] leading-relaxed text-ink-2">{entry.summary}</p>
+                  {entry.points && (
+                    <ul className="mt-4 max-w-[38rem] space-y-2 text-[15px] leading-relaxed text-ink-2">
+                      {entry.points.map((pt) => (
+                        <li key={pt} className="relative pl-5 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-ink-3">
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {entry.links && (
+                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                      {entry.links.map((l) => (
+                        <Link key={l.href} href={l.href} className="link-arrow text-[14.5px]">
+                          {l.label}
+                          <ArrowRight size={14} />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         </div>
-        <p className="mx-auto -mt-2 min-h-[2.75em] max-w-[24rem] text-center text-[13px] leading-snug text-ink-3" aria-live="polite">
-          {role ? (
-            <>
-              <span className="text-ink">{role.place?.name ?? role.org}</span>, {role.when}
-            </>
-          ) : (
-            "Bangalore today, Pune before that, and Jaipur, whose buses I track."
-          )}
-        </p>
-      </div>
 
-      <ol className="mt-3" onPointerLeave={() => setActive(null)}>
-        {roles.map((r) => (
-          <RoleItem key={r.id} role={r} onActive={() => setActive(r.id)} />
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-function RoleItem({ role, onActive }: { role: Role; onActive: () => void }) {
-  return (
-    <li className="border-t border-line" onPointerEnter={onActive} onFocusCapture={onActive}>
-      <details className="xp-more group">
-        <summary className="grid cursor-pointer list-none grid-cols-[20px_minmax(0,1fr)_auto] items-start gap-x-3 rounded-xl py-3.5 outline-offset-2 sm:gap-x-3.5">
-          <span aria-hidden className="grid h-[1.6rem] place-items-center">
-            {role.current ? <span className="status-dot" /> : <span className="size-[7px] rounded-full border border-ink-3" />}
-          </span>
-          <span className="min-w-0">
-            <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-              <span className="title">{role.org}</span>
-              <span className="mono text-[12px] text-ink-3">
-                {role.current && <span className="sr-only">Current role, </span>}
-                {role.when}
-              </span>
-            </span>
-            <span className="mt-0.5 block text-[14px] text-ink-2">
-              {role.title}
-              {role.place && <span className="text-ink-3">, {role.place.name}</span>}
-            </span>
-          </span>
-          <Plus size={16} aria-hidden className="mt-1.5 text-ink-3 transition-transform duration-300 ease-[var(--ease)] group-open:rotate-45" />
-        </summary>
-        <div className="pb-5 pl-[32px] sm:pl-[34px]">
-          <p className="text-[14.5px] leading-relaxed text-ink">{role.summary}</p>
-          <ul className="mt-3 space-y-2 text-[14px] leading-relaxed text-ink-2">
-            {role.points.map((pt) => (
-              <li key={pt} className="relative pl-4 before:absolute before:left-0 before:top-[0.78em] before:h-px before:w-2 before:bg-ink-3">
-                {pt}
-              </li>
-            ))}
-          </ul>
-          {role.links && (
-            <div className="flex flex-wrap gap-x-5 gap-y-2 pt-4">
-              {role.links.map((l) => (
-                <Link key={l.href} href={l.href} className="link-arrow text-[14px]">
-                  {l.label}
-                  <ArrowRight size={14} />
-                </Link>
-              ))}
+        <div className="order-first lg:order-none lg:col-span-5">
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+40px)]">
+            <div className="panel mx-auto max-w-[340px] p-5 sm:max-w-[460px] sm:p-6 lg:max-w-none lg:p-8">
+              <Globe places={allPlaces} focus={focus} />
+              {/* Two lines tall either way, so the panel keeps its height as the caption changes. */}
+              <p className="mt-4 min-h-[2.75em] text-center text-[13.5px] leading-snug text-ink-3" aria-live="polite">
+                {focus ? (
+                  <>
+                    <span className="text-ink">{focus.name}</span>, {timeline.find((t) => t.id === active)?.when}
+                  </>
+                ) : (
+                  "Bangalore today, Pune before that, and Jaipur, whose buses I track."
+                )}
+              </p>
             </div>
-          )}
+          </div>
         </div>
-      </details>
-    </li>
+      </div>
+    </section>
   );
 }
