@@ -81,7 +81,9 @@ for (const path of pages) {
       const page = await context.newPage();
       const errors = [];
       page.on("console", (msg) => {
-        if (msg.type() === "error") errors.push(`console: ${msg.text()}`);
+        // Live sites running in project previews log from their own origins; only this site's errors count.
+        const where = msg.location()?.url ?? "";
+        if (msg.type() === "error" && (!where || where.startsWith(origin))) errors.push(`console: ${msg.text()}`);
       });
       page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
       page.on("response", (res) => {
