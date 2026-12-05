@@ -23,7 +23,8 @@ const FA = "https://fieldatlas-app.vercel.app";
  * Each job: url, viewport width, and one or more crops. A crop is either
  * { name, viewport: true } for the first screen, or { name, section } where
  * section is the heading text of a <section> to capture whole, or
- * { name, from, to } in page pixels.
+ * { name, from, to } in page pixels, or { name, element } for one element
+ * (a CSS selector), with an optional margin (pad) and trimTop/trimBottom.
  */
 const jobs = {
   fieldatlas: [
@@ -48,6 +49,18 @@ const jobs = {
   hellotag: [
     { url: "https://hellotag.site/", width: 1440, crops: [{ name: "top", viewport: true }] },
     { url: "https://hellotag.site/", width: 390, height: 844, crops: [{ name: "mobile", viewport: true }] },
+  ],
+  langfree: [
+    {
+      url: "https://langfree.vercel.app/",
+      width: 1440,
+      crops: [
+        { name: "home", viewport: true },
+        // The scripted meeting on the landing page, down to the line that says it is scripted.
+        { name: "demo", element: ".theme-call", pad: 48, trimBottom: -28 },
+        { name: "routes", element: "#routes", trimTop: 56, trimBottom: 72 },
+      ],
+    },
   ],
 };
 
@@ -108,6 +121,23 @@ async function shoot(project, job) {
       if (top == null) throw new Error(`Selector not found on ${job.url}: ${crop.fromSelector}`);
       const y = Math.max(0, Math.round(top - (crop.pad ?? 0)));
       clip = { x: 0, y, width: job.width, height: crop.to - y };
+    } else if (crop.element) {
+      const box = await page.evaluate((sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.left, y: r.top + window.scrollY, width: r.width, height: r.height };
+      }, crop.element);
+      if (!box) throw new Error(`Element not found on ${job.url}: ${crop.element}`);
+      const pad = crop.pad ?? 0;
+      const x = Math.max(0, Math.round(box.x - pad));
+      const y = Math.max(0, Math.round(box.y - pad + (crop.trimTop ?? 0)));
+      clip = {
+        x,
+        y,
+        width: Math.min(job.width - x, Math.round(box.width + pad * 2)),
+        height: Math.round(box.height + pad * 2 - (crop.trimTop ?? 0) - (crop.trimBottom ?? 0)),
+      };
     }
     const file = out(project, crop.name);
     await mkdir(dirname(file), { recursive: true });

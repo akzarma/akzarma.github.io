@@ -201,6 +201,42 @@
     "top": "#fdf4f7",
     "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAAAwAQCdASoQAAoAA4BaJYwAA3AA/vHO7fbWk0mCBmPJ8WAA"
   },
+  "/images/shots/langfree/demo": {
+    "width": 2392,
+    "height": 1146,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "top": "#f7f4ed",
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAgAA4BaJZQAAubM8r8IAP5N5FesNBm5MDcStASFLIOaTku8U31d/Y4VLJGIhqk6jMbZMwLZx0CTOWYeToyAAAA="
+  },
+  "/images/shots/langfree/home": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "top": "#f7f4ed",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwAgCdASoQAAoAA4BaJZwC7AERHsgtMnyIAAD+9xEMqnN+wLLJtfZ+Eo3/8OU/33pXUcGJT/wqGttTAuMmilnL6SzAAA=="
+  },
+  "/images/shots/langfree/routes": {
+    "width": 2880,
+    "height": 1696,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2048
+    ],
+    "top": "#f7f4ed",
+    "blur": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAkAA4BaJZwABDOAAP7znB5EPcUdnAOgVW3i4AA="
+  },
   "/images/shots/ngram-ai-studio/plan": {
     "width": 768,
     "height": 535,

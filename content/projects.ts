@@ -222,6 +222,82 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "langfree",
+    name: "LangFree",
+    tagline: "Browser meetings with live translation",
+    summary:
+      "A browser meeting with one extra button: Translate. Each speaker’s language is detected line by line, and every listener follows the call in their own language, as captions or a natural voice.",
+    kind: "product",
+    status: "Private pilot",
+    stack: ["Next.js", "TypeScript", "WebRTC", "On-device Whisper", "PostgreSQL"],
+    links: [{ label: "Visit the site", href: "https://langfree.vercel.app/" }],
+    frameable: "https://langfree.vercel.app/",
+    shots: {
+      desktop: {
+        src: "/images/shots/langfree/home",
+        alt: "The LangFree homepage: “Meetings without the language gap.” above a dark meeting window that is translating to English.",
+        url: "langfree.vercel.app",
+      },
+    },
+    gallery: [
+      {
+        device: "desktop",
+        shot: {
+          src: "/images/shots/langfree/demo",
+          alt: "A meeting window with four participants. Claire’s line, detected as French, is shown in English with the French original below it.",
+          url: "langfree.vercel.app",
+        },
+        caption: "The scripted meeting on the landing page: Claire’s French is detected and shown in English, with the original underneath.",
+      },
+      {
+        device: "desktop",
+        shot: {
+          src: "/images/shots/langfree/routes",
+          alt: "Tabs for on this device, hosted, my API key and local models, above a path from the browser through the meeting and a translation worker to the model provider.",
+          url: "langfree.vercel.app",
+        },
+        caption: "The workspace owner chooses where translation runs: on the device, hosted, on their own API key or on local models.",
+      },
+    ],
+    page: {
+      overview: [
+        "LangFree is a browser meeting, with camera, microphone, screen sharing and a lobby, plus one extra button: Translate. Nobody says which language they speak. Each speaker’s language is detected line by line, and each listener picks the language they want to follow, as captions or a translated voice, so one call can be followed in English, Spanish and Japanese at once.",
+        "Guests join from a link by typing a name, with no account and nothing to install. Calls are peer-to-peer WebRTC by default, with LiveKit as the option for larger rooms. Recognition runs on the speaker’s device and translation on the listener’s, wherever the browser supports it.",
+      ],
+      flow: {
+        title: "From one speaker to every listener",
+        steps: [
+          { title: "Detect", body: "The speaker’s browser runs Whisper, splits speech into utterances, identifies each one’s language and transcribes it. Only the text is shared with the call." },
+          { title: "Translate", body: "Each line is translated for each listener with Chrome’s on-device Translator API, or through the workspace’s route when that isn’t available. A line is translated once per language and shared." },
+          { title: "Speak", body: "Listeners who turn on voice hear a natural neural voice, one line at a time. The original stays underneath, low or off, and one tap switches back." },
+        ],
+      },
+      features: [
+        "Automatic language detection, with no language settings for anyone",
+        "Captions or a translated voice, chosen by each listener",
+        "Guests join from a link with just a name: no account, no install",
+        "Lobby, lock and remove controls for the host",
+        "Passkey sign-in for hosts, with no password to remember",
+        "No recording and no transcript archive: captions live in memory while the room is open",
+      ],
+      hard: [
+        {
+          title: "Nobody picks a language",
+          body: "Whisper runs in the speaker’s browser through transformers.js, on WebGPU where it can and WASM where it can’t. Voice-activity detection splits speech into utterances, each one is identified and transcribed on its own, and very short ones reuse the speaker’s last language. Phones and low-memory devices fall back to their own speech service.",
+        },
+        {
+          title: "A voice that doesn’t caption itself",
+          body: "Each speaker keeps one distinct voice, and each line is generated once for everyone who needs it. While a translated voice plays, transcripts that repeat it are treated as microphone echo and never captioned as the listener’s own speech.",
+        },
+        {
+          title: "Cheap to run, private by default",
+          body: "Browsers connect directly, with signalling over a Postgres long-poll that doubles as the presence heartbeat, so a small call needs nothing beyond the app and its database. Provider keys are envelope-encrypted and never reach the browser, and invites are short-lived signed tokens.",
+        },
+      ],
+      note: "On-device translation needs desktop Chrome; other browsers use the workspace’s translation route.",
+    },
+  },
+  {
     slug: "ngram-ai-studio",
     name: "Ngram AI Studio",
     tagline: "Product videos from the material a team already has",

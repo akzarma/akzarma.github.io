@@ -26,6 +26,7 @@ const p = {
   rivayat: { label: "Rivayat.art", href: "/projects/rivayat-art/" },
   drape: { label: "Drape", href: "/projects/drape/" },
   tidelathe: { label: "Tidelathe", href: "/projects/tidelathe/" },
+  langfree: { label: "LangFree", href: "/projects/langfree/" },
   plugin: { label: "find-conversation", href: "/blog/claude-find-conversation/" },
   logs: { label: "Debugging skill (ngram)", href: "/blog/from-log-chaos-to-clarity/" },
   overnight: { label: "Overnight agent workflow (ngram)", href: "/blog/i-sleep-my-agents-keep-working/" },
@@ -35,7 +36,7 @@ const p = {
 } satisfies Record<string, Evidence>;
 
 export const skills: Skill[] = [
-  { name: "TypeScript", category: "Languages", used: [p.iphone, p.studio, p.video, p.hellotag, p.rivayat, p.jctsl] },
+  { name: "TypeScript", category: "Languages", used: [p.iphone, p.studio, p.video, p.hellotag, p.rivayat, p.jctsl, p.langfree] },
   { name: "Python", category: "Languages", used: [p.stockgpt, p.inbox, p.plugin] },
   { name: "JavaScript", category: "Languages", used: [p.fieldatlas, p.deqode] },
   { name: "PHP", category: "Languages", used: [p.fieldatlas, p.tidelathe], note: "Drupal 11 and WordPress" },
@@ -46,9 +47,10 @@ export const skills: Skill[] = [
   { name: "SQL", category: "Languages", used: [p.fieldatlas, p.exportDesk, p.stockgpt] },
 
   { name: "React", category: "Interfaces", used: [p.studio, p.video, p.rivayat, p.exportDesk, p.stockgpt, p.inbox, p.deqode] },
-  { name: "Next.js", category: "Interfaces", used: [p.jctsl, p.drape, p.resume] },
+  { name: "Next.js", category: "Interfaces", used: [p.jctsl, p.drape, p.resume, p.langfree] },
   { name: "SwiftUI", category: "Interfaces", used: [p.threadboard] },
   { name: "WebGL", category: "Interfaces", used: [p.video] },
+  { name: "WebRTC", category: "Interfaces", used: [p.langfree], note: "Peer-to-peer calls, with LiveKit as the option for larger rooms" },
   { name: "MapLibre", category: "Interfaces", used: [p.jctsl] },
   { name: "Angular", category: "Interfaces", used: [p.blueshift] },
   { name: "Vue.js", category: "Interfaces", used: [p.blueshift] },
@@ -67,7 +69,7 @@ export const skills: Skill[] = [
   { name: "WordPress", category: "Backend", used: [p.tidelathe], note: "Custom blocks with the ACF Blocks API" },
   { name: "Supabase", category: "Backend", used: [p.hellotag, p.drape, p.exportDesk, p.stockgpt] },
 
-  { name: "PostgreSQL", category: "Data", used: [p.fieldatlas, p.exportDesk, p.stockgpt] },
+  { name: "PostgreSQL", category: "Data", used: [p.fieldatlas, p.exportDesk, p.stockgpt, p.langfree] },
   { name: "Redis", category: "Data", used: [p.fieldatlas] },
   { name: "Solr", category: "Data", used: [p.fieldatlas] },
   { name: "SQLite", category: "Data", used: [p.executorch] },
@@ -78,7 +80,7 @@ export const skills: Skill[] = [
   { name: "AI image and video generation", category: "AI", used: [p.studio, p.drape] },
   { name: "AI agents and skills", category: "AI", used: [p.overnight, p.logs, p.plugin, p.threadboard] },
   { name: "ExecuTorch", category: "AI", used: [p.executorch] },
-  { name: "On-device inference", category: "AI", used: [p.executorch], note: "TinyLlama on Qualcomm QNN" },
+  { name: "On-device inference", category: "AI", used: [p.executorch, p.langfree], note: "TinyLlama on Qualcomm QNN, and Whisper in the browser" },
   { name: "Gemini API", category: "AI", used: [p.gemini] },
   { name: "scikit-learn and LightGBM", category: "AI", used: [p.stockgpt] },
 
