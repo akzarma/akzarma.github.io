@@ -1,3 +1,4 @@
+import { education } from "@/content/education";
 import { absoluteUrl, profile } from "@/content/profile";
 
 type Json = Record<string, unknown>;
@@ -24,6 +25,7 @@ export function personJsonLd(): Json {
     email: `mailto:${profile.email}`,
     jobTitle: "Founding engineer",
     worksFor: { "@type": "Organization", name: "ngram", url: "https://www.ngram.com" },
+    alumniOf: education.filter((e) => e.completed).map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
     knowsAbout: ["Full-stack development", "AI engineering", "React", "Next.js", "TypeScript", "Python", "Drupal", "On-device AI", "Model Context Protocol"],
     sameAs: profile.socials.map((s) => s.href),
   };

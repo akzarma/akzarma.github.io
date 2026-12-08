@@ -2,6 +2,7 @@ import { LazyParallelAgents as ParallelAgents } from "@/components/fx/lazy-agent
 import { PhotoStack } from "@/components/home/photo-stack";
 import { socialIcon } from "@/components/site/icons";
 import { Picture } from "@/components/site/picture";
+import { education } from "@/content/education";
 import { profile } from "@/content/profile";
 
 const nf = new Intl.NumberFormat("en-GB");
@@ -89,7 +90,23 @@ export function About() {
             <p className="text-[12.5px] text-ink-3">Counted in {profile.lines.asOf}.</p>
           </div>
 
-          <div className="card overflow-hidden p-6 sm:p-8 md:col-span-6 lg:col-span-12" data-reveal="rise" style={{ ["--i" as string]: 3 }}>
+          <div className="card p-6 sm:p-8 md:col-span-6 lg:col-span-12" data-reveal="rise" style={{ ["--i" as string]: 3 }}>
+            <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+              <h3 className="title lg:col-span-4">Education</h3>
+              <ol className="lg:col-span-8">
+                {education.map((e) => (
+                  <li key={e.school} className="border-t border-line pt-6 first:border-t-0 first:pt-0 [&+li]:mt-6">
+                    <p className="mono text-[12.5px] text-ink-3">{e.when}</p>
+                    <h4 className="mt-2 font-display text-[17px] leading-snug tracking-[-0.01em] text-ink">{e.school}</h4>
+                    <p className="mt-1 text-[14.5px] text-ink-3">{e.course}</p>
+                    <p className="mt-3 max-w-[38rem] text-[15px] leading-relaxed text-ink-2">{e.note}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          <div className="card overflow-hidden p-6 sm:p-8 md:col-span-6 lg:col-span-12" data-reveal="rise" style={{ ["--i" as string]: 4 }}>
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <h3 className="title">Off the clock</h3>

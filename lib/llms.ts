@@ -1,4 +1,5 @@
 import { absoluteUrl, profile } from "@/content/profile";
+import { education } from "@/content/education";
 import { timeline } from "@/content/experience";
 import { projects, projectsWithPages } from "@/content/projects";
 import { awards, writing } from "@/content/writing";
@@ -15,6 +16,10 @@ ${profile.name} (${profile.handle}) builds products end to end. ${profile.lines.
 ## Experience
 
 ${roles.map((r) => `- ${r.title}, ${r.org} (${r.when}${r.place ? `, ${r.place.name}` : ""}): ${r.summary}`).join("\n")}
+
+## Education
+
+${education.map((e) => `- ${e.school}: ${e.course} (${e.when}). ${e.note}`).join("\n")}
 
 ## Projects
 
