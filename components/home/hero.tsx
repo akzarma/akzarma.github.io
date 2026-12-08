@@ -19,11 +19,21 @@ function project(slug: string) {
   return found;
 }
 
-/** The apps on the phone's screen, one after another. */
-const screens = ["hellotag", "ngram-iphone", "jctsl"].map((slug) => {
-  const shot = project(slug).shots?.mobile;
-  if (!shot) throw new Error(`No phone screenshot for ${slug}`);
-  return { src: shot.src, alt: shot.alt, top: imageTop(shot.src) ?? "#ffffff", statusBar: !!shot.statusBar };
+/**
+ * The projects on the phone's screen, one after another, starting with ngram.
+ * Where the projects list has no phone capture, the hero has its own.
+ */
+const screens = [
+  { slug: "ngram-iphone" },
+  { slug: "hellotag" },
+  { slug: "fieldatlas", shot: { src: "/images/shots/fieldatlas/mobile", alt: "The FieldAtlas website on a phone: “Evidence management for research and field teams”." } },
+  { slug: "langfree", shot: { src: "/images/shots/langfree/mobile", alt: "The LangFree website on a phone: “Meetings without the language gap”." } },
+  { slug: "rivayat-art", shot: { src: "/images/shots/rivayat-art/mobile", alt: "The Rivayat.art store on a phone, showing blue pottery, marble and terracotta pieces." } },
+].map(({ slug, shot }) => {
+  const p = project(slug);
+  const used: { src: string; alt: string; statusBar?: boolean } | undefined = shot ?? p.shots?.mobile;
+  if (!used) throw new Error(`No phone screenshot for ${slug}`);
+  return { slug, name: p.name, src: used.src, alt: used.alt, top: imageTop(used.src) ?? "#ffffff", statusBar: !!used.statusBar };
 });
 
 /** Loose parts on the bench around the phone, placed as shares of the stage. */

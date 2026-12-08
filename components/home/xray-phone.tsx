@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
+import { ProjectJump } from "@/components/home/project-jump";
 import { Picture } from "@/components/site/picture";
 import { cn } from "@/lib/utils";
 
 /** `top` is the colour of the capture's top edge. Captures without a status bar sit below one in that colour. */
-export type XrayScreen = { src: string; alt: string; top: string; statusBar: boolean };
+export type XrayScreen = { slug: string; name: string; src: string; alt: string; top: string; statusBar: boolean };
 /** A loose part on the bench: `depth` is how far it shifts with the pointer, in pixels. */
 export type XrayPart = { src: string; className: string; depth: number; rotate?: number; seconds?: number };
 
@@ -25,6 +26,8 @@ export function XrayPhone({ screens, parts, caption }: { screens: XrayScreen[]; 
   const root = useRef<HTMLElement>(null);
   const phone = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(0);
+  // Counts the visitor's own picks, so the timer starts again from each one.
+  const [picks, setPicks] = useState(0);
 
   useEffect(() => {
     const el = root.current;
@@ -116,9 +119,9 @@ export function XrayPhone({ screens, parts, caption }: { screens: XrayScreen[]; 
     if (screens.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) setShown((n) => (n + 1) % screens.length);
-    }, 5000);
+    }, 3800);
     return () => window.clearInterval(timer);
-  }, [screens.length]);
+  }, [screens.length, picks]);
 
   return (
     <figure ref={root} className="xray">
@@ -167,7 +170,30 @@ export function XrayPhone({ screens, parts, caption }: { screens: XrayScreen[]; 
         </div>
       </div>
 
-      <figcaption className="mx-auto mt-7 max-w-[19.5rem] text-center text-[13.5px] leading-snug text-ink-3">
+      {/* Which project is on the screen: its name jumps to its card, the dots switch project. */}
+      <div className="mt-5 flex items-center justify-center gap-3 text-[14px]">
+        <span className="text-ink-3">On screen:</span>
+        <ProjectJump slug={screens[shown].slug}>{screens[shown].name}</ProjectJump>
+        <span className="flex items-center" role="group" aria-label="Project on the phone">
+          {screens.map((screen, i) => (
+            <button
+              key={screen.slug}
+              type="button"
+              aria-label={`Show ${screen.name}`}
+              aria-current={i === shown}
+              onClick={() => {
+                setShown(i);
+                setPicks((n) => n + 1);
+              }}
+              className="grid size-6 place-items-center"
+            >
+              <span className={cn("block h-1.5 rounded-full transition-all duration-300", i === shown ? "w-4 bg-ink" : "w-1.5 bg-ink-3 opacity-50")} />
+            </button>
+          ))}
+        </span>
+      </div>
+
+      <figcaption className="mx-auto mt-4 max-w-[19.5rem] text-center text-[13.5px] leading-snug text-ink-3">
         <span className="text-ink-2">
           <span className="xray-hint-mouse">Move over</span>
           <span className="xray-hint-touch">Touch</span> the phone to look inside.

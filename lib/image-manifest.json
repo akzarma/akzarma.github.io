@@ -212,6 +212,16 @@
     "top": "#10151f",
     "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAsAA4BaJZwCw7EO9rQRCAD+9crVAyFblnVg/dcKxMPHhPwIM2JEbbyPwetzYAA="
   },
+  "/images/shots/fieldatlas/mobile": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      640,
+      780
+    ],
+    "top": "#fdfcfa",
+    "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADQBACdASoQACMAPulgp02pJaOiNVgIASAdCWcAAD6v72Zpf0zoQ7zQqWSktV7KAAD+8BE6baJLxj62Xvr21q5UH4GlFCD5jEmPqxLsB0g5O1sgJS74RRh4mVLGr29hmV+RR/4U8nTax21kGH7E0OPvgNnIasWYnCPdXtZeR+FU/ox36xnwJl+zCf5eiI8+LaIZgAAA"
+  },
   "/images/shots/fieldatlas/site-home": {
     "width": 2880,
     "height": 1800,
@@ -291,6 +301,16 @@
     ],
     "top": "#f7f4ed",
     "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwAgCdASoQAAoAA4BaJZwC7AERHsgtMnyIAAD+9xEMqnN+wLLJtfZ+Eo3/8OU/33pXUcGJT/wqGttTAuMmilnL6SzAAA=="
+  },
+  "/images/shots/langfree/mobile": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      640,
+      780
+    ],
+    "top": "#f7f4ed",
+    "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAwBQCdASoQACMAPt1apE2opSOiNUgBEBuJYwDE81MigADp/vXdUQvFnvK+VKlbg0LvAAD+8eEnT1iX+2Kaux7mrhcWEWIgPLQxXLcKkhUIeZDDyG5DTUdqmctNBbG54HjPH7WVOuJ4wUDrQv85goxvLqO3ZmMjbsysDLtEzpkhVQRn7IPT+E/PnmHRZSZvQp94XAUAXCoiyIO4Nxo8ZfwVVQAAAA=="
   },
   "/images/shots/langfree/routes": {
     "width": 2880,
@@ -386,6 +406,16 @@
     ],
     "top": "#b96e53",
     "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAkAA4BaJQBOgMXIts3QDrngAAD+4d3huXkB6VydKo9Hsz3FuPjL9drV93iQ22T7T3BznCa9FjZ0LHUWeC8liip1HXFQKEIfrMyGYQE/GKAA"
+  },
+  "/images/shots/rivayat-art/mobile": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      640,
+      780
+    ],
+    "top": "#c16c4d",
+    "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABQBQCdASoQACMAPulip02pJaOiNVgIASAdCWIAnTKEZJAZB/+DUW65kOW1s+x6xFSaMAAA/eOrWdqg1zjAtc5lUZxlqDxVeqn+N37wD0EAWs2a/z+yOjB9RXXXsMceuuZ2m6Nq1Ipg0uf53FG8fl2VTfp2QteVwnlkvG0yzOiIwMsXQbogkEe1GZivWcN7q4CFimXvWy3BDTxkSRZ3b9q7MA8m3BIyd9EK1fPgC8xsOB2aFIbAAA=="
   },
   "/images/shots/rivayat-art/product": {
     "width": 1441,
