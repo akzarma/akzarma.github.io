@@ -27,16 +27,8 @@ export type TimelineEntry = {
   links?: { label: string; href: string }[];
 };
 
+/** The page puts this year's open-source count on top when the build could fetch it (lib/github.ts). */
 export const timeline: TimelineEntry[] = [
-  {
-    id: "find-conversation",
-    kind: "milestone",
-    when: "Mar 2026",
-    date: "2026-03",
-    title: "Open-sourced a search plugin for Claude Code",
-    summary: "find-conversation searches every past Claude Code session and hands back the command to resume it. Pure Python, no dependencies.",
-    links: [{ label: "Read the write-up", href: "/blog/claude-find-conversation/" }],
-  },
   {
     id: "hackathons",
     kind: "milestone",

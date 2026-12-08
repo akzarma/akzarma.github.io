@@ -11,6 +11,9 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  # Daily, so the GitHub contribution graph and open-source count stay current.
+  schedule:
+    - cron: "30 0 * * *"
 
 permissions:
   contents: read
@@ -48,6 +51,8 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_TELEMETRY_DISABLED: 1
+          # Read-only use: scripts/github-data.mjs counts public contributions.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # GitHub Pages runs Jekyll on uploaded files unless told not to, which
       # would hide the _next/ folder.

@@ -5,7 +5,10 @@
   "description": "Akshay Kumar Sharma's portfolio. Next.js static export, deployed to GitHub Pages.",
   "type": "module",
   "scripts": {
+    "github-data": "node scripts/github-data.mjs",
+    "predev": "node scripts/github-data.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/github-data.mjs",
     "build": "next build",
     "preview": "node scripts/preview.mjs",
     "lint": "eslint .",

@@ -19,3 +19,6 @@ review/
 
 # local tool config
 .claude/
+
+# fetched from GitHub before each build (scripts/github-data.mjs)
+.data/

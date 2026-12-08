@@ -1,13 +1,18 @@
 import { LazyParallelAgents as ParallelAgents } from "@/components/fx/lazy-agents";
+import { ContributionGraph } from "@/components/home/contribution-graph";
 import { PhotoStack } from "@/components/home/photo-stack";
-import { socialIcon } from "@/components/site/icons";
+import { ArrowRight, socialIcon } from "@/components/site/icons";
 import { Picture } from "@/components/site/picture";
 import { education } from "@/content/education";
 import { profile } from "@/content/profile";
+import type { ContributionCalendar } from "@/lib/github";
 
 const nf = new Intl.NumberFormat("en-GB");
+const updatedFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+const github = profile.socials.find((s) => s.label === "GitHub")!;
 
-export function About() {
+/** The GitHub card is left out when the build could not fetch the contribution graph. */
+export function About({ calendar, fetchedAt }: { calendar: ContributionCalendar | null; fetchedAt: string | null }) {
   return (
     <section id="about" aria-labelledby="about-title" className="section">
       <div className="page">
@@ -90,7 +95,28 @@ export function About() {
             <p className="text-[12.5px] text-ink-3">Counted in {profile.lines.asOf}.</p>
           </div>
 
-          <div className="card p-6 sm:p-8 md:col-span-6 lg:col-span-12" data-reveal="rise" style={{ ["--i" as string]: 3 }}>
+          {calendar && (
+            <div className="card p-6 sm:p-8 md:col-span-6 lg:col-span-12" data-reveal="rise" style={{ ["--i" as string]: 3 }}>
+              <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+                <div className="flex flex-col lg:col-span-3">
+                  <h3 className="title">On GitHub</h3>
+                  <p className="mt-6 font-display text-[2rem] font-light leading-none tracking-[-0.04em] text-ink tabular-nums">
+                    {nf.format(calendar.total)}
+                  </p>
+                  <p className="mt-2 text-[14.5px] leading-snug text-ink-3">contributions in the last year, public and private</p>
+                  <a href={github.href} target="_blank" rel="me noopener" className="link-arrow mt-6 self-start text-[14.5px] lg:mt-auto">
+                    github.com/{github.handle}
+                    <ArrowRight size={14} />
+                  </a>
+                </div>
+                <div className="min-w-0 lg:col-span-9">
+                  <ContributionGraph days={calendar.days} note={fetchedAt && `Updated ${updatedFmt.format(new Date(fetchedAt))}.`} />
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="card p-6 sm:p-8 md:col-span-6 lg:col-span-12" data-reveal="rise" style={{ ["--i" as string]: 4 }}>
             <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
               <h3 className="title lg:col-span-4">Education</h3>
               <ol className="lg:col-span-8">
@@ -106,7 +132,7 @@ export function About() {
             </div>
           </div>
 
-          <div className="card overflow-hidden p-6 sm:p-8 md:col-span-6 lg:col-span-12" data-reveal="rise" style={{ ["--i" as string]: 4 }}>
+          <div className="card overflow-hidden p-6 sm:p-8 md:col-span-6 lg:col-span-12" data-reveal="rise" style={{ ["--i" as string]: 5 }}>
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <h3 className="title">Off the clock</h3>

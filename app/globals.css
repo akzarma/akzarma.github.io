@@ -39,6 +39,13 @@
   --orb-4: #ade9d0;
   --orb-opacity: 0.85;
 
+  /* Contribution graph: one hue, light to dark, for GitHub's five levels */
+  --heat-0: #ebe8e3;
+  --heat-1: #d6cdfa;
+  --heat-2: #a793f0;
+  --heat-3: #7458e2;
+  --heat-4: #4a2fc4;
+
   /* Status */
   --ok: #1d7a4c;
   --live: #16a34a;
@@ -86,6 +93,12 @@
   --orb-3: #ff6a3d;
   --orb-4: #12b39a;
   --orb-opacity: 0.42;
+
+  --heat-0: #2a2926;
+  --heat-1: #2d2563;
+  --heat-2: #4634a0;
+  --heat-3: #6950df;
+  --heat-4: #a490ff;
 
   --ok: #4ade80;
   --live: #4ade80;
@@ -574,6 +587,36 @@
   100% {
     transform: translate3d(calc(var(--orb-dx, 40px) * -0.6), calc(var(--orb-dy, -30px) * -0.8), 0) scale(0.96);
   }
+}
+
+/* ------------------------------------------------- contribution graph */
+
+.heat-cell {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--heat-0);
+}
+
+.heat-cell[data-level="1"] {
+  background: var(--heat-1);
+}
+
+.heat-cell[data-level="2"] {
+  background: var(--heat-2);
+}
+
+.heat-cell[data-level="3"] {
+  background: var(--heat-3);
+}
+
+.heat-cell[data-level="4"] {
+  background: var(--heat-4);
+}
+
+[data-i].heat-cell:hover {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 1px;
 }
 
 /* ------------------------------------------------ iPhone status-bar strip */

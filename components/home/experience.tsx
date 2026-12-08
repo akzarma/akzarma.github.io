@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ArrowRight } from "@/components/site/icons";
-import { places, timeline, type Place } from "@/content/experience";
+import { places, timeline, type Place, type TimelineEntry } from "@/content/experience";
 import { cn } from "@/lib/utils";
 
 const Globe = dynamic(() => import("@/components/fx/globe").then((m) => m.Globe), {
@@ -13,11 +13,13 @@ const Globe = dynamic(() => import("@/components/fx/globe").then((m) => m.Globe)
   loading: () => <div className="mx-auto aspect-square w-full max-w-[520px]" />,
 });
 
-export function Experience() {
+/** `lead` is a milestone built at build time (this year's open-source count), shown first. */
+export function Experience({ lead }: { lead?: TimelineEntry | null }) {
   const [active, setActive] = useState<string | null>(null);
   const list = useRef<HTMLOListElement>(null);
   const allPlaces = useMemo(() => Object.values(places), []);
-  const focus: Place | null = timeline.find((t) => t.id === active)?.place ?? null;
+  const shown = useMemo(() => (lead ? [lead, ...timeline] : timeline), [lead]);
+  const focus: Place | null = shown.find((t) => t.id === active)?.place ?? null;
 
   // The entry crossing the middle of the viewport becomes the focus.
   useEffect(() => {
@@ -45,7 +47,7 @@ export function Experience() {
       <div className="page mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <ol ref={list} className="relative border-l border-line">
-            {timeline.map((entry) => {
+            {shown.map((entry) => {
               const on = active === entry.id;
               return (
                 <li
@@ -105,7 +107,7 @@ export function Experience() {
               <p className="mt-4 min-h-[2.75em] text-center text-[13.5px] leading-snug text-ink-3" aria-live="polite">
                 {focus ? (
                   <>
-                    <span className="text-ink">{focus.name}</span>, {timeline.find((t) => t.id === active)?.when}
+                    <span className="text-ink">{focus.name}</span>, {shown.find((t) => t.id === active)?.when}
                   </>
                 ) : (
                   "Bangalore today, Pune before that, and Jaipur, whose buses I track."

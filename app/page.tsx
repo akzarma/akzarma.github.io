@@ -7,18 +7,21 @@ import { Stack } from "@/components/home/stack";
 import { Work } from "@/components/home/work";
 import { Writing } from "@/components/home/writing";
 import { JsonLd, personJsonLd, websiteJsonLd } from "@/components/site/json-ld";
+import { githubData, openSourceMilestone } from "@/lib/github";
 
 export default function Home() {
+  // Fetched from GitHub just before the build; anything missing is left out.
+  const github = githubData();
   return (
     <>
       <JsonLd data={[personJsonLd(), websiteJsonLd()]} />
       <Hero />
       <Work />
-      <Experience />
+      <Experience lead={github.openSource && openSourceMilestone(github.openSource)} />
       <Stack />
       <Writing />
       <Recognition />
-      <About />
+      <About calendar={github.calendar} fetchedAt={github.fetchedAt} />
       <Contact />
     </>
   );
