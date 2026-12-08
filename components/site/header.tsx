@@ -19,10 +19,20 @@ export function Header() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let settle: number | undefined;
+    const onScroll = () => {
+      window.clearTimeout(settle);
+      if (window.scrollY > 8) setScrolled(true);
+      // Back at the top, wait until scrolling (and the bounce) has settled:
+      // iOS Safari drops a status-bar colour change made mid-bounce.
+      else settle = window.setTimeout(() => setScrolled(window.scrollY > 8), 150);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.clearTimeout(settle);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   // Close the menu after navigating.
@@ -41,12 +51,14 @@ export function Header() {
       <header
         data-scrolled={scrolled || undefined}
         className={cn(
-          "sticky top-0 z-50 h-[var(--header-h)] border-b transition-[background-color,border-color,backdrop-filter] duration-500",
+          "sticky top-0 z-50 h-[var(--header-h)] border-b transition-[background-color,border-color,backdrop-filter] duration-500 max-sm:transition-none",
+          // Solid and instant on phones, in step with the status-bar strip Safari paints above it.
           scrolled
-            ? "border-line bg-[color-mix(in_oklab,var(--paper)_74%,transparent)] backdrop-blur-xl backdrop-saturate-150"
+            ? "border-line bg-paper sm:bg-[color-mix(in_oklab,var(--paper)_74%,transparent)] sm:backdrop-blur-xl sm:backdrop-saturate-150"
             : "border-transparent bg-transparent",
         )}
       >
+        <span aria-hidden className="chrome-band" />
         <div className="page flex h-full items-center justify-between gap-6">
           <Link href="/" className="group flex items-center gap-2.5 rounded-full text-ink" aria-label={`${profile.name}, home`}>
             <Mark className="transition-transform duration-500 group-hover:rotate-[60deg]" />

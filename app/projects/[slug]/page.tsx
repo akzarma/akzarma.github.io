@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           keywords: p.stack.join(", "),
         }}
       />
-      <header className="has-orbs relative isolate -mt-[var(--header-h)] overflow-hidden pt-[var(--header-h)]">
+      <header data-top-tint="orb-2" className="has-orbs relative isolate -mt-[var(--header-h)] overflow-hidden pt-[var(--header-h)]">
         <div className="orbs" aria-hidden>
           <span className="orb" style={{ width: 480, height: 480, right: "-8%", top: "-24%", background: "var(--orb-2)" }} />
         </div>
