@@ -14,6 +14,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCES = [
   { dir: "assets/photos", out: "images/photos", widths: [384, 640, 1080, 1600, 2048], quality: 78 },
   { dir: "assets/shots", out: "images/shots", widths: [640, 1080, 1600, 2048], quality: 80 },
+  // Illustrations with transparent backgrounds, generated with Codex.
+  { dir: "assets/art", out: "images/art", widths: [384, 640, 1080], quality: 84 },
 ];
 
 async function* walk(dir) {

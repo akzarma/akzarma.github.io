@@ -56,6 +56,13 @@ export function About({ calendar, fetchedAt }: { calendar: ContributionCalendar 
 
           <div className="panel flex flex-col gap-5 p-6 sm:p-8 md:col-span-3 lg:col-span-8" data-reveal="rise">
             <p className="lede text-ink">{about.lede}</p>
+            <Picture
+              src="/images/art/tv-taken-apart"
+              alt="A drawing of an old television taken apart: front bezel, picture tube, circuit board, speaker and back cover, with loose screws and a screwdriver."
+              blur={false}
+              sizes="(min-width: 1024px) 560px, 90vw"
+              className="my-1 h-auto w-full max-w-[35rem]"
+            />
             <p className="text-[15.5px] leading-relaxed text-ink-2">{about.story}</p>
             <blockquote className="mt-auto border-l-2 border-ink pl-4">
               <p className="title">“{profile.quote}”</p>

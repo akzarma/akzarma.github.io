@@ -24,7 +24,7 @@
   --ink-2: #3a3732;
   --ink-3: #6a655e;
   /* In-page links that are not underlined, such as the hero's project names. */
-  --link: #5b45d6;
+  --link: #4a35c6;
   --ink-4: #8e8981;
   --on-ink: #ffffff;
 
@@ -605,6 +605,156 @@
   }
   100% {
     transform: translate3d(calc(var(--orb-dx, 40px) * -0.6), calc(var(--orb-dy, -30px) * -0.8), 0) scale(0.96);
+  }
+}
+
+/* ------------------------------------------------------------ x-ray phone */
+
+/* The hero's phone (components/home/xray-phone.tsx). Its script sets --lx and
+   --ly, the lens centre as a share of the phone, and --px and --py, the
+   pointer's position over the figure from -1 to 1. */
+.xray {
+  --lx: 68%;
+  --ly: 30%;
+  --px: 0;
+  --py: 0;
+  --phone-w: min(27svh, 258px);
+}
+
+.xray-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-block: 1.25rem;
+  touch-action: pan-y;
+}
+
+/* A dotted bench mat that fades out towards the edges. */
+.xray-stage::before {
+  content: "";
+  position: absolute;
+  inset: -4% -2%;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--line-strong) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(closest-side, #000 35%, transparent 100%);
+}
+
+.xray-phone {
+  position: relative;
+  width: var(--phone-w);
+  aspect-ratio: 813 / 1642;
+  container-type: inline-size;
+  translate: calc(var(--px) * -5px) calc(var(--py) * -5px);
+  filter: drop-shadow(0 26px 30px rgb(23 20 16 / 0.2));
+  animation: xray-bob 7s ease-in-out infinite alternate;
+}
+
+/* The front of the phone, with a hole where the lens is. */
+.xray-front {
+  position: absolute;
+  inset: 0.5%;
+  padding: 2.6cqw;
+  border-radius: 12.4cqw;
+  background: #0c0c0d;
+  box-shadow: inset 0 0 0 0.8cqw #b7a4f2;
+  -webkit-mask-image: radial-gradient(circle 27cqw at var(--lx) var(--ly), transparent 98%, #000 100%);
+  mask-image: radial-gradient(circle 27cqw at var(--lx) var(--ly), transparent 98%, #000 100%);
+}
+
+.xray-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10cqw;
+  background: var(--surface);
+}
+
+/* A capture without its own status bar starts below the island. */
+.xray-below-bar {
+  top: 12cqw;
+  height: calc(100% - 12cqw);
+}
+
+.xray-island {
+  position: absolute;
+  top: 2.6cqw;
+  left: 50%;
+  width: 27cqw;
+  height: 7.4cqw;
+  translate: -50% 0;
+  border-radius: 9999px;
+  background: #0c0c0d;
+}
+
+.xray-lens {
+  position: absolute;
+  left: var(--lx);
+  top: var(--ly);
+  width: 55cqw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1cqw solid var(--ink);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0.6cqw color-mix(in srgb, var(--paper) 85%, transparent),
+    inset 0 0 0 0.6cqw color-mix(in srgb, var(--paper) 60%, transparent),
+    0 5cqw 9cqw -3cqw rgb(0 0 0 / 0.4);
+  pointer-events: none;
+}
+
+.xray-part {
+  position: absolute;
+  display: block;
+  translate: calc(var(--px) * var(--depth) * 1px) calc(var(--py) * var(--depth) * 1px);
+  filter: drop-shadow(0 10px 12px rgb(23 20 16 / 0.14));
+  animation: xray-bob var(--seconds, 9s) ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] .xray-phone,
+[data-theme="dark"] .xray-part {
+  filter: drop-shadow(0 0 0.6px rgb(255 255 255 / 0.55)) drop-shadow(0 22px 30px rgb(0 0 0 / 0.6));
+}
+
+/* On a narrow stage the phone and the parts shrink so the parts stay clear of it. */
+@media (max-width: 639px) {
+  .xray {
+    --phone-w: min(24svh, 186px);
+  }
+
+  .xray-part {
+    scale: 0.8;
+  }
+}
+
+.xray-hint-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .xray-hint-mouse {
+    display: none;
+  }
+
+  .xray-hint-touch {
+    display: inline;
+  }
+}
+
+@keyframes xray-bob {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xray-phone,
+  .xray-part {
+    animation: none;
   }
 }
 

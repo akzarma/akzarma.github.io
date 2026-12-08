@@ -4,28 +4,30 @@ import { profile } from "./profile";
  * Akshay's own story, in his words (shared in December 2026). The home page,
  * llms-full.txt and the "Ask me anything" assistant all read it from here.
  */
+export type IntroPart = string | { slug: string; text: string };
+
+/** The introduction as plain text. */
+export const introText = () => about.intro.map((part) => (typeof part === "string" ? part : part.text)).join("");
+
 export const about = {
-  /** The hero introduction. */
-  intro: `I’m ${profile.shortName}, a full-stack and AI engineer, currently a founding engineer at ngram. I have been writing software since ${profile.codingSince}, when I was in 10th standard, and electronics has fascinated me for even longer.`,
-  /** The hero's project index: what Akshay built at ngram and on his own. Names come from content/projects.ts; each one jumps to its card in Work. */
-  highlights: [
-    {
-      label: "At ngram, we built",
-      items: [
-        { slug: "ngram-ai-studio", line: "Demos, launch videos and teasers in minutes, not weeks" },
-        { slug: "ai-video-editor", line: "Edit video in plain language, not just English" },
-      ],
-    },
-    {
-      label: "I have also built",
-      items: [
-        { slug: "fieldatlas", line: "Evidence management for research and field teams" },
-        { slug: "hellotag" },
-        { slug: "langfree", line: "Browser meetings with live translation" },
-        { slug: "rivayat-art", line: "An online store for handcrafted pieces from Rajasthan" },
-      ],
-    },
-  ],
+  /** The hero introduction. Named projects link to their cards in Work. */
+  intro: [
+    `I’m ${profile.shortName}, a founding engineer at ngram, where we built an `,
+    { slug: "ngram-ai-studio", text: "AI studio" },
+    " that produces product demos, launch videos and teasers in minutes instead of weeks, and a ",
+    { slug: "ai-video-editor", text: "video editor" },
+    " you direct in plain language. I have also built ",
+    { slug: "fieldatlas", text: "FieldAtlas" },
+    ", ",
+    { slug: "hellotag", text: "Hello Tag" },
+    ", ",
+    { slug: "langfree", text: "LangFree" },
+    ", ",
+    { slug: "rivayat-art", text: "Rivayat.art" },
+    " and more.",
+  ] as IntroPart[],
+  /** Under the hero's phone, which opens up to show its insides. */
+  lookInside: `I was taking electronics apart long before I wrote my first program, in ${profile.codingSince}.`,
   /** The About section's opening line. */
   lede: `My interest in engineering began with electronics, dismantling household appliances with my father to see how they worked. I wrote my first program in ${profile.codingSince}, in 10th standard, and computers have come first for me ever since, with electronics a close second.`,
   story:

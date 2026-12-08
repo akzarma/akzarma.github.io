@@ -2,26 +2,38 @@ import Link from "next/link";
 
 import { Orb } from "@/components/fx/thinking-orb";
 import { ProjectJump } from "@/components/home/project-jump";
+import { XrayPhone, type XrayPart } from "@/components/home/xray-phone";
 import { ArrowRight, Mail } from "@/components/site/icons";
 import { Magnetic } from "@/components/site/magnetic";
+import { imageTop } from "@/components/site/picture";
 import { about } from "@/content/about";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { writing } from "@/content/writing";
-import { countInWords } from "@/lib/utils";
 
 const latest = writing[0];
 
-/** The project index beside the headline, with names from the projects list. */
-const groups = about.highlights.map((group) => ({
-  label: group.label,
-  items: group.items.map((item) => {
-    const project = projects.find((p) => p.slug === item.slug);
-    if (!project) throw new Error(`Hero highlight without a project: ${item.slug}`);
-    return { ...item, name: project.name };
-  }),
-}));
-const more = projects.length - groups.reduce((n, g) => n + g.items.length, 0);
+function project(slug: string) {
+  const found = projects.find((p) => p.slug === slug);
+  if (!found) throw new Error(`Hero names an unknown project: ${slug}`);
+  return found;
+}
+
+/** The apps on the phone's screen, one after another. */
+const screens = ["hellotag", "ngram-iphone", "jctsl"].map((slug) => {
+  const shot = project(slug).shots?.mobile;
+  if (!shot) throw new Error(`No phone screenshot for ${slug}`);
+  return { src: shot.src, alt: shot.alt, top: imageTop(shot.src) ?? "#ffffff", statusBar: !!shot.statusBar };
+});
+
+/** Loose parts on the bench around the phone, placed as shares of the stage. */
+const parts: XrayPart[] = [
+  { src: "/images/art/part-screwdriver", className: "left-[1%] bottom-[3%] w-[25%]", depth: 16, rotate: -8, seconds: 9 },
+  { src: "/images/art/part-chip", className: "right-[5%] top-[7%] w-[17%]", depth: 22, rotate: 12, seconds: 11 },
+  { src: "/images/art/part-board", className: "left-[4%] top-[14%] w-[19%]", depth: 12, rotate: -10, seconds: 12 },
+  { src: "/images/art/part-screws", className: "right-[9%] bottom-[9%] w-[14%]", depth: 26, rotate: 14, seconds: 8 },
+  { src: "/images/art/part-pick", className: "right-[1%] top-[44%] w-[12%]", depth: 9, rotate: 20, seconds: 10 },
+];
 
 export function Hero() {
   return (
@@ -32,8 +44,8 @@ export function Hero() {
         <span className="orb" style={{ width: 380, height: 380, left: "-10%", bottom: "-24%", background: "var(--orb-3)", ["--orb-dx" as string]: "70px", ["--orb-duration" as string]: "29s" }} />
       </div>
 
-      {/* From 1024px the hero fills the first screen; from 1280px the project index sits beside the headline. */}
-      <div className="page grid gap-x-10 pb-20 pt-12 md:pb-24 md:pt-16 lg:min-h-[calc(100svh-var(--header-h))] lg:content-center lg:pb-[9svh] lg:pt-[5svh] xl:grid-cols-12 xl:items-end">
+      {/* From 1024px the hero fills the first screen; from 1280px the phone sits beside the headline. */}
+      <div className="page grid gap-x-10 gap-y-14 pb-20 pt-12 md:pb-24 md:pt-16 lg:min-h-[calc(100svh-var(--header-h))] lg:content-center lg:pb-[8svh] lg:pt-[4svh] xl:grid-cols-12 xl:items-center">
         <div className="xl:col-span-7">
           <Link
             href={latest.href}
@@ -57,8 +69,16 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="lede hero-fade mt-7 max-w-[33rem]" style={{ ["--d" as string]: "420ms" }}>
-            {about.intro}
+          <p className="lede hero-fade mt-7 max-w-[35rem]" style={{ ["--d" as string]: "420ms" }}>
+            {about.intro.map((part, i) => {
+              if (typeof part === "string") return part;
+              const shot = project(part.slug).shots?.desktop;
+              return (
+                <ProjectJump key={i} slug={part.slug} preview={shot && { src: shot.src, alt: shot.alt }}>
+                  {part.text}
+                </ProjectJump>
+              );
+            })}
           </p>
 
           <div className="hero-fade mt-9 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "560ms" }}>
@@ -82,36 +102,9 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Each name jumps to its card in Work. Below 1280px the index follows the buttons. */}
-        <nav aria-label="Projects" className="hero-fade mt-14 max-w-[36rem] xl:col-span-5 xl:mt-0 xl:max-w-none" style={{ ["--d" as string]: "700ms" }}>
-          <div className="rounded-[28px] border border-line bg-[color-mix(in_oklab,var(--elevated)_72%,transparent)] p-2 shadow-[var(--shadow-2)] backdrop-blur-xl">
-            {groups.map((group) => (
-              <div key={group.label}>
-                <p className="px-4 pb-1 pt-4 text-[13.5px] text-ink-3">{group.label}</p>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item.slug}>
-                      <ProjectJump
-                        slug={item.slug}
-                        className="group block rounded-[20px] px-4 py-2.5 transition-colors hover:bg-[color-mix(in_oklab,var(--surface)_85%,transparent)]"
-                      >
-                        <span className="block text-[15.5px] font-medium leading-snug text-link">{item.name}</span>
-                        {item.line && <span className="mt-0.5 block text-[13.5px] leading-snug text-ink-3">{item.line}</span>}
-                      </ProjectJump>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <Link
-              href="/#work"
-              className="group mx-2 mt-2 flex items-center justify-between border-t border-line px-2 pb-2.5 pt-3.5 text-[14px] text-ink-2 transition-colors hover:text-ink"
-            >
-              {countInWords(more, true)} more projects
-              <ArrowRight size={16} className="rotate-90 transition-[translate] duration-300 group-hover:translate-y-0.5" />
-            </Link>
-          </div>
-        </nav>
+        <div className="hero-fade xl:col-span-5" style={{ ["--d" as string]: "700ms" }}>
+          <XrayPhone screens={screens} parts={parts} caption={about.lookInside} />
+        </div>
       </div>
     </section>
   );

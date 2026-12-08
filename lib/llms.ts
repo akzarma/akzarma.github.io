@@ -1,4 +1,4 @@
-import { about } from "@/content/about";
+import { about, introText } from "@/content/about";
 import { absoluteUrl, profile } from "@/content/profile";
 import { education } from "@/content/education";
 import { timeline } from "@/content/experience";
@@ -102,7 +102,9 @@ export function llmsFullText() {
 
 ## About
 
-${about.intro}
+${introText()}
+
+${about.lookInside}
 
 ${about.lede} ${about.story}
 
