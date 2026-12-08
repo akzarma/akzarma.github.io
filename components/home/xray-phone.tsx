@@ -172,7 +172,7 @@ export function XrayPhone({ screens, parts, caption }: { screens: XrayScreen[]; 
 
       {/* Which project is on the screen: its name jumps to its card, the dots switch project. */}
       <div className="mt-5 flex items-center justify-center gap-3 text-[14px]">
-        <span className="text-ink-3">On screen:</span>
+        <span className="text-ink-2">On screen:</span>
         <ProjectJump slug={screens[shown].slug}>{screens[shown].name}</ProjectJump>
         <span className="flex items-center" role="group" aria-label="Project on the phone">
           {screens.map((screen, i) => (
@@ -187,7 +187,7 @@ export function XrayPhone({ screens, parts, caption }: { screens: XrayScreen[]; 
               }}
               className="grid size-6 place-items-center"
             >
-              <span className={cn("block h-1.5 rounded-full transition-all duration-300", i === shown ? "w-4 bg-ink" : "w-1.5 bg-ink-3 opacity-50")} />
+              <span className={cn("block h-1.5 rounded-full transition-all duration-300", i === shown ? "w-4 bg-ink" : "w-1.5 bg-ink-2 opacity-60")} />
             </button>
           ))}
         </span>
