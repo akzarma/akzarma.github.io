@@ -60,9 +60,9 @@ function Stack({ items }: { items: string[] }) {
   );
 }
 
-function Tile({ children, className, i = 0 }: { children: ReactNode; className?: string; i?: number }) {
+function Tile({ children, className, i = 0, id }: { children: ReactNode; className?: string; i?: number; id?: string }) {
   return (
-    <div className={cn("lift rounded-[24px]", className)} data-reveal="rise" style={{ ["--i" as string]: i }}>
+    <div id={id} className={cn("lift rounded-[24px]", className)} data-reveal="rise" style={{ ["--i" as string]: i }}>
       <MagicCard
         className="h-full rounded-[24px]"
         gradientSize={320}
@@ -130,7 +130,7 @@ function ProjectTile({ slug, i, media, className, wellClassName }: { slug: strin
   }
 
   return (
-    <Tile className={className} i={i}>
+    <Tile id={`project-${slug}`} className={className} i={i}>
       <div className="flex h-full flex-col p-2.5 sm:p-3">
         {content}
         <div className="flex flex-1 flex-col gap-5 px-3 pb-4 pt-6 sm:px-5 sm:pb-6 sm:pt-7">

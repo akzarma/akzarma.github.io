@@ -6,7 +6,26 @@ import { profile } from "./profile";
  */
 export const about = {
   /** The hero introduction. */
-  intro: `I’m ${profile.shortName}, a full-stack and AI engineer. I have been writing software since ${profile.codingSince}, when I was in 10th standard, and electronics has fascinated me for even longer. At ngram, we built an AI studio that produces product demos, launch videos and teasers in a few minutes, work that once took weeks, and a web video editor you direct in plain language, not just English. Independently, I have built FieldAtlas (evidence management for research and field teams), Hello Tag (a windscreen QR code that lets anyone message a vehicle’s owner), LangFree (browser meetings with live translation), Rivayat.art (an online store for handcrafted pieces from Rajasthan) and more.`,
+  intro: `I’m ${profile.shortName}, a full-stack and AI engineer, currently a founding engineer at ngram. I have been writing software since ${profile.codingSince}, when I was in 10th standard, and electronics has fascinated me for even longer.`,
+  /** The hero's project index: what Akshay built at ngram and on his own. Names come from content/projects.ts; each one jumps to its card in Work. */
+  highlights: [
+    {
+      label: "At ngram, we built",
+      items: [
+        { slug: "ngram-ai-studio", line: "Demos, launch videos and teasers in minutes, not weeks" },
+        { slug: "ai-video-editor", line: "Edit video in plain language, not just English" },
+      ],
+    },
+    {
+      label: "I have also built",
+      items: [
+        { slug: "fieldatlas", line: "Evidence management for research and field teams" },
+        { slug: "hellotag" },
+        { slug: "langfree", line: "Browser meetings with live translation" },
+        { slug: "rivayat-art", line: "An online store for handcrafted pieces from Rajasthan" },
+      ],
+    },
+  ],
   /** The About section's opening line. */
   lede: `My interest in engineering began with electronics, dismantling household appliances with my father to see how they worked. I wrote my first program in ${profile.codingSince}, in 10th standard, and computers have come first for me ever since, with electronics a close second.`,
   story:

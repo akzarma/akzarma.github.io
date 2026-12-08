@@ -23,6 +23,8 @@
   --ink: #0a0a0a;
   --ink-2: #3a3732;
   --ink-3: #6a655e;
+  /* In-page links that are not underlined, such as the hero's project names. */
+  --link: #5b45d6;
   --ink-4: #8e8981;
   --on-ink: #ffffff;
 
@@ -80,6 +82,7 @@
   --ink: #f7f6f3;
   --ink-2: #d3cfc8;
   --ink-3: #a39e96;
+  --link: #ab9dff;
   --ink-4: #78736c;
   --on-ink: #0a0a0a;
 
@@ -124,6 +127,7 @@
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
+  --color-link: var(--link);
   --color-ink-4: var(--ink-4);
   --color-pill: var(--pill);
   --color-pill-ink: var(--pill-ink);
@@ -215,6 +219,21 @@
     line-height: 0.92;
     letter-spacing: -0.052em;
     color: var(--ink);
+  }
+
+  /* The home headline, sized to the viewport's height as well as its width so
+     the headline, intro and buttons fit the first screen. From 1280px it shares
+     that screen with the project index. */
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: clamp(4rem, min(9.4vw, 15svh), 9.5rem);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero-title {
+      font-size: clamp(4rem, min(7.2vw, 13.5svh), 7.5rem);
+    }
   }
 
   .display-lg {
@@ -586,6 +605,30 @@
   }
   100% {
     transform: translate3d(calc(var(--orb-dx, 40px) * -0.6), calc(var(--orb-dy, -30px) * -0.8), 0) scale(0.96);
+  }
+}
+
+/* ------------------------------------------------------- project highlight */
+
+/* A Work card the hero's project index jumped to rings briefly in the link
+   colour. :target covers visitors without JavaScript. */
+.card-flash,
+html:not(.js) [id^="project-"]:target {
+  animation: card-flash 2s var(--ease);
+}
+
+@keyframes card-flash {
+  0% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  15%,
+  60% {
+    box-shadow:
+      0 0 0 2px var(--link),
+      0 0 0 10px color-mix(in srgb, var(--link) 18%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 
