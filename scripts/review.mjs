@@ -78,6 +78,11 @@ for (const path of pages) {
         isMobile: !!vp.mobile,
         hasTouch: !!vp.mobile,
       });
+      // The "Ask me anything" API is a separate service that only accepts the live site's origin.
+      // Answer its health check here as closed, so the review stays offline and the bar stays hidden.
+      await context.route(/akzarma-chat\.vercel\.app\/api\/chat/, (route) =>
+        route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: '{"ok":true,"open":false}' }),
+      );
       const page = await context.newPage();
       const errors = [];
       page.on("console", (msg) => {

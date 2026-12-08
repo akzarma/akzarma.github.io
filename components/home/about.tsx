@@ -3,6 +3,7 @@ import { ContributionGraph } from "@/components/home/contribution-graph";
 import { PhotoStack } from "@/components/home/photo-stack";
 import { ArrowRight, socialIcon } from "@/components/site/icons";
 import { Picture } from "@/components/site/picture";
+import { about } from "@/content/about";
 import { education } from "@/content/education";
 import { profile } from "@/content/profile";
 import type { ContributionCalendar } from "@/lib/github";
@@ -54,16 +55,8 @@ export function About({ calendar, fetchedAt }: { calendar: ContributionCalendar 
           </figure>
 
           <div className="panel flex flex-col gap-5 p-6 sm:p-8 md:col-span-3 lg:col-span-8" data-reveal="rise">
-            <p className="lede text-ink">
-              Electronics was my first love. Code took over in class 11, when my school was about to drop its coding subject
-              because nobody had chosen it, and I talked the principal into running it.
-            </p>
-            <p className="text-[15.5px] leading-relaxed text-ink-2">
-              I wrote Java apps in that class and billing software for my family’s businesses, and knew my future was in code.
-              After computer engineering in Pune, I worked on product teams at Deqode and Blueshift, and in 2025 joined ngram in
-              Bangalore as a founding engineer. I still like the whole job, from an empty repository to something people rely on,
-              and these days I build with AI agents running in parallel.
-            </p>
+            <p className="lede text-ink">{about.lede}</p>
+            <p className="text-[15.5px] leading-relaxed text-ink-2">{about.story}</p>
             <blockquote className="mt-auto border-l-2 border-ink pl-4">
               <p className="title">“{profile.quote}”</p>
             </blockquote>
@@ -72,10 +65,7 @@ export function About({ calendar, fetchedAt }: { calendar: ContributionCalendar 
           <div className="card flex flex-col gap-6 p-6 sm:p-8 md:col-span-3 lg:col-span-5" data-reveal="rise" style={{ ["--i" as string]: 1 }}>
             <div>
               <h3 className="title">Agents in parallel</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
-                One agent per task, all running at once, while I review and steer. Threadboard, my Mac app, keeps track of
-                their sessions.
-              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{about.agents}</p>
             </div>
             <ParallelAgents />
           </div>
@@ -136,9 +126,7 @@ export function About({ calendar, fetchedAt }: { calendar: ContributionCalendar 
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <h3 className="title">Off the clock</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
-                  Skydiving over Las Vegas, the Grand Canyon, Yosemite, Sikkim and a fair amount of Rajasthan dust.
-                </p>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{about.offTheClock}</p>
               </div>
               <div className="lg:col-span-8">
                 <PhotoStack />

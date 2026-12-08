@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Orb } from "@/components/fx/thinking-orb";
 import { ArrowRight, Mail } from "@/components/site/icons";
 import { Magnetic } from "@/components/site/magnetic";
+import { about } from "@/content/about";
 import { profile } from "@/content/profile";
 import { writing } from "@/content/writing";
 
@@ -51,9 +52,7 @@ export function Hero() {
           </h1>
 
           <p className="lede hero-fade mt-8 max-w-[36rem]" style={{ ["--d" as string]: "420ms" }}>
-            I’m {profile.shortName}. I grew up taking apart TVs and microwaves with my father, and in {profile.codingSince} I talked
-            my school into a coding class nobody had signed up for. I’ve been building ever since: at ngram, a video editor you
-            direct in plain English; on my own, Hello Tag, Threadboard and a live bus tracker for Jaipur.
+            {about.intro}
           </p>
 
           <div className="hero-fade mt-10 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "560ms" }}>

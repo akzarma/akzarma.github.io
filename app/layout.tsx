@@ -4,6 +4,7 @@ import "./globals.css";
 import { geist, geistMono, inter } from "./fonts";
 import { Analytics } from "@/components/site/analytics";
 import { Footer } from "@/components/site/footer";
+import { AskMe } from "@/components/site/ask-me";
 import { Header } from "@/components/site/header";
 import { RevealObserver } from "@/components/site/reveal-observer";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <AskMe />
         <SmoothScroll />
         <RevealObserver />
         <Analytics />

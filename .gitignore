@@ -22,3 +22,6 @@ review/
 
 # fetched from GitHub before each build (scripts/github-data.mjs)
 .data/
+
+# The chat API (a separate Vercel project). Its prompt, guard rules and backstory stay out of this public repo.
+/chat-api/

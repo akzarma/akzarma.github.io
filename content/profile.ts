@@ -11,11 +11,13 @@ export const profile = {
   email: "akzarma@gmail.com",
   /** Google Calendar booking page for a 30-minute call. */
   booking: "https://calendar.app.google/fq4A7R8FwtGom2PC6",
-  /** First lines of code: class 11, in 2012 (from Akshay, December 2026). */
+  /** First lines of code: 10th standard, in 2012 (from Akshay, December 2026). */
   codingSince: 2012,
   /** Lines of code tracked since 2014, as published on the previous site (Feb 2026). */
   lines: { since: 2014, work: 1_006_891, personal: 625_356, asOf: "February 2026" },
   quote: "English is the new programming language.",
+  /** The "Ask me anything" API (the akzarma-chat project on Vercel). NEXT_PUBLIC_CHAT_API overrides it for local testing. */
+  chatApi: process.env.NEXT_PUBLIC_CHAT_API ?? "https://akzarma-chat.vercel.app/api/chat",
   socials: [
     { label: "GitHub", href: "https://github.com/akzarma", handle: "akzarma" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/akzarma", handle: "in/akzarma" },

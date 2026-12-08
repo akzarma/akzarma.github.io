@@ -97,6 +97,6 @@ export const timeline: TimelineEntry[] = [
     date: "2012-01",
     title: "First lines of code",
     summary:
-      "Before I wrote a line, I was taking apart TVs, microwaves and air conditioners at home with my father. In class 11, my school was about to drop Informatics Practices because nobody had chosen it, so I rounded up a few classmates, got them excited about code and talked the principal into starting the class. I wrote Java apps there and billing software for my family’s businesses, and knew my future was in code. Electronics is still my second love, after computers.",
+      "I wrote my first program in 10th standard. Electronics had held my interest long before that: at home, my father and I would dismantle appliances to see how they worked, and it remains a close second to computers. In 11th standard, my school was about to drop Informatics Practices because no student had chosen it, so I brought together a few classmates, got them interested in programming and persuaded the principal to run the course officially. At the time, I was also writing Java applications, including billing software for my family’s businesses, and I knew my career would be in software.",
   },
 ];

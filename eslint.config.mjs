@@ -12,5 +12,5 @@ export default defineConfig([
       "@next/next/no-img-element": "error",
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "node_modules/**"]),
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "node_modules/**", "chat-api/**"]),
 ]);
