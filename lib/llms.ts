@@ -11,7 +11,7 @@ export function llmsText() {
 
 > ${profile.role}. Founding engineer at ngram. Writing code since ${profile.codingSince}.
 
-${profile.name} (${profile.handle}) builds products end to end. ${profile.lines.work.toLocaleString("en-GB")} lines of code at work and ${profile.lines.personal.toLocaleString("en-GB")} on personal projects since ${profile.codingSince} (counted ${profile.lines.asOf}).
+${profile.name} (${profile.handle}) builds products end to end. ${profile.lines.work.toLocaleString("en-GB")} lines of code at work and ${profile.lines.personal.toLocaleString("en-GB")} on personal projects since ${profile.lines.since} (counted ${profile.lines.asOf}).
 
 ## Experience
 

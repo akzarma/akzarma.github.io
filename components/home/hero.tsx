@@ -11,7 +11,7 @@ const latest = writing[0];
 const facts = [
   { k: "Now", v: "Founding engineer at ngram" },
   { k: "Oct 2025", v: "Top 6 at GitHub HQ’s Edge AI hackathon" },
-  { k: "Since 2014", v: "Over a million lines of code at work" },
+  { k: `Since ${profile.lines.since}`, v: "Over a million lines of code at work" },
 ];
 
 export function Hero() {
@@ -51,9 +51,9 @@ export function Hero() {
           </h1>
 
           <p className="lede hero-fade mt-8 max-w-[36rem]" style={{ ["--d" as string]: "420ms" }}>
-            I’m {profile.name}, a full-stack and AI engineer, writing code since {profile.codingSince}. At ngram I built a video
-            editor you can direct in plain English. On my own I ship products like Hello Tag, Threadboard and a live bus tracker
-            for Jaipur.
+            I’m {profile.shortName}. I grew up taking apart TVs and microwaves with my father, and in {profile.codingSince} I talked
+            my school into a coding class nobody had signed up for. I’ve been building ever since: at ngram, a video editor you
+            direct in plain English; on my own, Hello Tag, Threadboard and a live bus tracker for Jaipur.
           </p>
 
           <div className="hero-fade mt-10 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "560ms" }}>
@@ -61,6 +61,11 @@ export function Hero() {
               <Link href="/#work" className="btn btn-primary">
                 See my work
                 <ArrowRight size={16} />
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <Link href="/#about" className="btn btn-secondary">
+                About me
               </Link>
             </Magnetic>
             <Magnetic>

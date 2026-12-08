@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { profile } from "@/content/profile";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -81,7 +82,7 @@ export async function homeOgImage() {
             <span>end to end.</span>
           </div>
           <div style={{ fontSize: 26, color: "#3a3732", marginTop: 30, display: "flex" }}>
-            Founding engineer at ngram. Writing code since 2014.
+            {`Founding engineer at ngram. Writing code since ${profile.codingSince}.`}
           </div>
         </div>
       </div>

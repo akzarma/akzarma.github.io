@@ -93,9 +93,10 @@ export const timeline: TimelineEntry[] = [
   {
     id: "first-code",
     kind: "milestone",
-    when: "2014",
-    date: "2014-01",
+    when: "2012",
+    date: "2012-01",
     title: "First lines of code",
-    summary: "The start of a count that passed a million lines at work by early 2026.",
+    summary:
+      "Before I wrote a line, I was taking apart TVs, microwaves and air conditioners at home with my father. In class 11, my school was about to drop Informatics Practices because nobody had chosen it, so I rounded up a few classmates, got them excited about code and talked the principal into starting the class. I wrote Java apps there and billing software for my family’s businesses, and knew my future was in code. Electronics is still my second love, after computers.",
   },
 ];

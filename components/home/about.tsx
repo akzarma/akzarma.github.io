@@ -55,14 +55,14 @@ export function About({ calendar, fetchedAt }: { calendar: ContributionCalendar 
 
           <div className="panel flex flex-col gap-5 p-6 sm:p-8 md:col-span-3 lg:col-span-8" data-reveal="rise">
             <p className="lede text-ink">
-              I take products from a blank repository to something people rely on: the interface, the backend, the deploy
-              pipeline and the boring parts that keep it running.
+              Electronics was my first love. Code took over in class 11, when my school was about to drop its coding subject
+              because nobody had chosen it, and I talked the principal into running it.
             </p>
             <p className="text-[15.5px] leading-relaxed text-ink-2">
-              I started writing code in {profile.codingSince}, worked on product teams at Deqode and Blueshift in Pune, and joined
-              ngram in Bangalore as a founding engineer in 2025. These days I build with AI agents running in parallel, and I write skills
-              and tools that make them more useful, like a search plugin for Claude Code and a debugging command that reads
-              production logs for you.
+              I wrote Java apps in that class and billing software for my family’s businesses, and knew my future was in code.
+              After computer engineering in Pune, I worked on product teams at Deqode and Blueshift, and in 2025 joined ngram in
+              Bangalore as a founding engineer. I still like the whole job, from an empty repository to something people rely on,
+              and these days I build with AI agents running in parallel.
             </p>
             <blockquote className="mt-auto border-l-2 border-ink pl-4">
               <p className="title">“{profile.quote}”</p>
@@ -81,7 +81,7 @@ export function About({ calendar, fetchedAt }: { calendar: ContributionCalendar 
           </div>
 
           <div className="card flex flex-col justify-between gap-6 p-6 sm:p-8 md:col-span-3 lg:col-span-3" data-reveal="rise" style={{ ["--i" as string]: 2 }}>
-            <h3 className="title">Lines written since {profile.codingSince}</h3>
+            <h3 className="title">Lines written since {profile.lines.since}</h3>
             <dl className="space-y-4">
               <div>
                 <dt className="text-[13.5px] text-ink-3">At work</dt>

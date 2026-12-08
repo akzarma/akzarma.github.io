@@ -7,6 +7,7 @@ import { Stack } from "@/components/home/stack";
 import { Work } from "@/components/home/work";
 import { Writing } from "@/components/home/writing";
 import { JsonLd, personJsonLd, websiteJsonLd } from "@/components/site/json-ld";
+import { profile } from "@/content/profile";
 import { githubData, openSourceMilestone } from "@/lib/github";
 
 export default function Home() {
@@ -17,11 +18,12 @@ export default function Home() {
       <JsonLd data={[personJsonLd(), websiteJsonLd()]} />
       <Hero />
       <Work />
-      <Experience lead={github.openSource && openSourceMilestone(github.openSource)} />
       <Stack />
       <Writing />
       <Recognition />
       <About calendar={github.calendar} fetchedAt={github.fetchedAt} />
+      {/* Right after About, so "About me" leads on to the work history. */}
+      <Experience lead={github.openSource && openSourceMilestone(github.openSource)} years={new Date().getFullYear() - profile.codingSince} />
       <Contact />
     </>
   );

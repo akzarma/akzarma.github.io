@@ -6,15 +6,18 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ArrowRight } from "@/components/site/icons";
 import { places, timeline, type Place, type TimelineEntry } from "@/content/experience";
-import { cn } from "@/lib/utils";
+import { cn, countInWords } from "@/lib/utils";
 
 const Globe = dynamic(() => import("@/components/fx/globe").then((m) => m.Globe), {
   ssr: false,
   loading: () => <div className="mx-auto aspect-square w-full max-w-[520px]" />,
 });
 
-/** `lead` is a milestone built at build time (this year's open-source count), shown first. */
-export function Experience({ lead }: { lead?: TimelineEntry | null }) {
+/**
+ * `lead` is a milestone built at build time (this year's open-source count),
+ * shown first; `years` is how long Akshay has been writing code, as of the build.
+ */
+export function Experience({ lead, years }: { lead?: TimelineEntry | null; years: number }) {
   const [active, setActive] = useState<string | null>(null);
   const list = useRef<HTMLOListElement>(null);
   const allPlaces = useMemo(() => Object.values(places), []);
@@ -41,7 +44,7 @@ export function Experience({ lead }: { lead?: TimelineEntry | null }) {
       <div className="page">
         <p className="eyebrow" data-reveal="fade">Experience</p>
         <h2 id="experience-title" className="display-md mt-5 max-w-[16ch]" data-reveal="rise">
-          Twelve years of code, newest first.
+          {countInWords(years, true)} years of code, newest first.
         </h2>
       </div>
       <div className="page mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-10">
