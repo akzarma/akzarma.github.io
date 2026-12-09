@@ -104,8 +104,6 @@ export function llmsFullText() {
 
 ${introText()}
 
-${about.lookInside}
-
 ${about.lede} ${about.story}
 
 Agents in parallel: ${about.agents}

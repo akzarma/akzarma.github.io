@@ -31,11 +31,6 @@ const jobs = {
     // The product site. Only its footer mentions the company behind it, and
     // every crop here stops well above the footer.
     { url: `${FA}/`, width: 1440, crops: [{ name: "site-home", viewport: true }] },
-    { url: `${FA}/`, width: 390, height: 844, crops: [{ name: "mobile", viewport: true }] },
-  ],
-  "rivayat-art": [
-    // Only the phone capture comes from here; the desktop images were supplied.
-    { url: "https://www.rivayat.art/", width: 390, height: 844, crops: [{ name: "mobile", viewport: true }] },
   ],
   threadboard: [
     {
@@ -66,7 +61,6 @@ const jobs = {
         { name: "routes", element: "#routes", trimTop: 56, trimBottom: 72 },
       ],
     },
-    { url: "https://langfree.vercel.app/", width: 390, height: 844, crops: [{ name: "mobile", viewport: true }] },
   ],
 };
 

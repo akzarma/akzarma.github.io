@@ -2,10 +2,8 @@ import Link from "next/link";
 
 import { Orb } from "@/components/fx/thinking-orb";
 import { ProjectJump } from "@/components/home/project-jump";
-import { XrayPhone, type XrayPart } from "@/components/home/xray-phone";
 import { ArrowRight, Mail } from "@/components/site/icons";
 import { Magnetic } from "@/components/site/magnetic";
-import { imageTop } from "@/components/site/picture";
 import { about } from "@/content/about";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
@@ -19,42 +17,17 @@ function project(slug: string) {
   return found;
 }
 
-/**
- * The projects on the phone's screen, one after another, starting with ngram.
- * Where the projects list has no phone capture, the hero has its own.
- */
-const screens = [
-  { slug: "ngram-iphone" },
-  { slug: "hellotag" },
-  { slug: "fieldatlas", shot: { src: "/images/shots/fieldatlas/mobile", alt: "The FieldAtlas website on a phone: “Evidence management for research and field teams”." } },
-  { slug: "langfree", shot: { src: "/images/shots/langfree/mobile", alt: "The LangFree website on a phone: “Meetings without the language gap”." } },
-  { slug: "rivayat-art", shot: { src: "/images/shots/rivayat-art/mobile", alt: "The Rivayat.art store on a phone, showing blue pottery, marble and terracotta pieces." } },
-].map(({ slug, shot }) => {
-  const p = project(slug);
-  const used: { src: string; alt: string; statusBar?: boolean } | undefined = shot ?? p.shots?.mobile;
-  if (!used) throw new Error(`No phone screenshot for ${slug}`);
-  return { slug, name: p.name, src: used.src, alt: used.alt, top: imageTop(used.src) ?? "#ffffff", statusBar: !!used.statusBar };
-});
-
-/** Loose parts on the bench around the phone, placed as shares of the stage. */
-const parts: XrayPart[] = [
-  { src: "/images/art/part-screwdriver", className: "left-[1%] bottom-[3%] w-[25%]", depth: 16, rotate: -8, seconds: 9 },
-  { src: "/images/art/part-chip", className: "right-[5%] top-[7%] w-[17%]", depth: 22, rotate: 12, seconds: 11 },
-  { src: "/images/art/part-board", className: "left-[4%] top-[14%] w-[19%]", depth: 12, rotate: -10, seconds: 12 },
-  { src: "/images/art/part-screws", className: "right-[9%] bottom-[9%] w-[14%]", depth: 26, rotate: 14, seconds: 8 },
-  { src: "/images/art/part-pick", className: "right-[1%] top-[44%] w-[12%]", depth: 9, rotate: 20, seconds: 10 },
-];
-
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" data-top-tint="orb-1" className="has-orbs relative isolate -mt-[var(--header-h)] overflow-hidden pt-[var(--header-h)]">
       <div className="orbs" aria-hidden>
         <span className="orb" style={{ width: 520, height: 520, right: "-8%", top: "-18%", background: "var(--orb-1)", ["--orb-dx" as string]: "-60px", ["--orb-dy" as string]: "40px" }} />
         <span className="orb" style={{ width: 420, height: 420, right: "22%", top: "38%", background: "var(--orb-2)", ["--orb-duration" as string]: "32s" }} />
-        <span className="orb" style={{ width: 380, height: 380, left: "-10%", bottom: "-24%", background: "var(--orb-3)", ["--orb-dx" as string]: "70px", ["--orb-duration" as string]: "29s" }} />
+        {/* On phones the hero is short, so this one sits lower to stay clear of the intro's links. */}
+        <span className="orb max-sm:translate-y-1/2" style={{ width: 380, height: 380, left: "-10%", bottom: "-24%", background: "var(--orb-3)", ["--orb-dx" as string]: "70px", ["--orb-duration" as string]: "29s" }} />
       </div>
 
-      {/* From 1024px the hero fills the first screen; from 1280px the phone sits beside the headline. */}
+      {/* From 1024px the hero fills the first screen. The right side is left open. */}
       <div className="page grid gap-x-10 gap-y-14 pb-20 pt-12 md:pb-24 md:pt-16 lg:min-h-[calc(100svh-var(--header-h))] lg:content-center lg:pb-[8svh] lg:pt-[4svh] xl:grid-cols-12 xl:items-center">
         <div className="xl:col-span-7">
           <Link
@@ -112,9 +85,6 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-fade xl:col-span-5" style={{ ["--d" as string]: "700ms" }}>
-          <XrayPhone screens={screens} parts={parts} caption={about.lookInside} />
-        </div>
       </div>
     </section>
   );

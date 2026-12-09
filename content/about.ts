@@ -26,8 +26,6 @@ export const about = {
     { slug: "rivayat-art", text: "Rivayat.art" },
     " and more.",
   ] as IntroPart[],
-  /** Under the hero's phone, which opens up to show its insides. */
-  lookInside: `I was taking electronics apart long before I wrote my first program, in ${profile.codingSince}.`,
   /** The About section's opening line. */
   lede: `My interest in engineering began with electronics, dismantling household appliances with my father to see how they worked. I wrote my first program in ${profile.codingSince}, in 10th standard, and computers have come first for me ever since, with electronics a close second.`,
   story:
