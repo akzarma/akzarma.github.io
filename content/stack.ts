@@ -11,6 +11,7 @@ export type Evidence = { label: string; href: string };
 export type Skill = { name: string; category: Category; used: Evidence[]; note?: string };
 
 const p = {
+  clinicatlas: { label: "ClinicAtlas", href: "/projects/clinicatlas/" },
   fieldatlas: { label: "FieldAtlas", href: "/projects/fieldatlas/" },
   threadboard: { label: "Threadboard", href: "https://threadboard-mac.vercel.app/" },
   jctsl: { label: "JCTSL bus tracker", href: "https://jctsl-unofficial.site/" },
@@ -36,7 +37,7 @@ const p = {
 } satisfies Record<string, Evidence>;
 
 export const skills: Skill[] = [
-  { name: "TypeScript", category: "Languages", used: [p.iphone, p.studio, p.video, p.hellotag, p.rivayat, p.jctsl, p.langfree] },
+  { name: "TypeScript", category: "Languages", used: [p.iphone, p.studio, p.video, p.hellotag, p.clinicatlas, p.rivayat, p.jctsl, p.langfree] },
   { name: "Python", category: "Languages", used: [p.stockgpt, p.inbox, p.plugin] },
   { name: "JavaScript", category: "Languages", used: [p.fieldatlas, p.deqode] },
   { name: "PHP", category: "Languages", used: [p.fieldatlas, p.tidelathe], note: "Drupal 11 and WordPress" },
@@ -47,7 +48,7 @@ export const skills: Skill[] = [
   { name: "SQL", category: "Languages", used: [p.fieldatlas, p.exportDesk, p.stockgpt] },
 
   { name: "React", category: "Interfaces", used: [p.studio, p.video, p.rivayat, p.exportDesk, p.stockgpt, p.inbox, p.deqode] },
-  { name: "Next.js", category: "Interfaces", used: [p.jctsl, p.drape, p.resume, p.langfree] },
+  { name: "Next.js", category: "Interfaces", used: [p.jctsl, p.drape, p.resume, p.langfree, p.clinicatlas] },
   { name: "SwiftUI", category: "Interfaces", used: [p.threadboard] },
   { name: "WebGL", category: "Interfaces", used: [p.video] },
   { name: "WebRTC", category: "Interfaces", used: [p.langfree], note: "Peer-to-peer calls, with LiveKit as the option for larger rooms" },
@@ -69,10 +70,10 @@ export const skills: Skill[] = [
   { name: "WordPress", category: "Backend", used: [p.tidelathe], note: "Custom blocks with the ACF Blocks API" },
   { name: "Supabase", category: "Backend", used: [p.hellotag, p.drape, p.exportDesk, p.stockgpt] },
 
-  { name: "PostgreSQL", category: "Data", used: [p.fieldatlas, p.exportDesk, p.stockgpt, p.langfree] },
+  { name: "PostgreSQL", category: "Data", used: [p.fieldatlas, p.exportDesk, p.stockgpt, p.langfree, p.clinicatlas] },
   { name: "Redis", category: "Data", used: [p.fieldatlas] },
   { name: "Solr", category: "Data", used: [p.fieldatlas] },
-  { name: "SQLite", category: "Data", used: [p.executorch] },
+  { name: "SQLite", category: "Data", used: [p.executorch, p.clinicatlas] },
 
   { name: "LLM apps", category: "AI", used: [p.inbox, p.resume], note: "Claude and GPT-4" },
   { name: "RAG", category: "AI", used: [p.inbox] },
