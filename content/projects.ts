@@ -1,8 +1,7 @@
 /**
  * Projects, in the order the work section shows them. Descriptions are
- * condensed from the project pages of the previous site, FieldAtlas’s repository
- * and live site, and Akshay’s own published case studies; nothing has been
- * added that those sources do not say. Status labels are only shown where the sources agree.
+ * based on Akshay’s account of the work, the project repositories and live
+ * sites, and his published case studies. Status labels are only shown where the sources agree.
  */
 export type Shot = {
   /** Key in lib/image-manifest.json, e.g. /images/shots/jctsl/top */
@@ -161,6 +160,64 @@ export const projects: Project[] = [
           title: "QR codes behind glass",
           body: "Early codes failed on older Android phones in bright light. The fix was high error correction, a minimum print size, strong contrast, a quiet zone that allows for reflections, and a short URL to keep the code simple.",
         },
+      ],
+    },
+  },
+  {
+    slug: "clinicatlas",
+    name: "ClinicAtlas",
+    tagline: "From a walk-in’s queue token to the final bill",
+    summary:
+      "A clinic in Kerala and a doctor in Tamil Nadu reached out to us at Launchr Space. We built ClinicAtlas so reception, doctors and accounts can follow the same outpatient visit. The front desk can still issue tokens when the internet drops.",
+    kind: "work",
+    context: "Client project at Launchr Space",
+    stack: ["Next.js", "TypeScript", "SQLite", "PostgreSQL", "IndexedDB"],
+    links: [{ label: "Visit ClinicAtlas", href: "https://clinicatlas.site/" }],
+    shots: {
+      desktop: {
+        src: "/images/shots/clinicatlas/product-site",
+        alt: "ClinicAtlas’s visit walkthrough shows A-10 on the waiting-room display and A-12 on a sample patient’s ticket.",
+        url: "clinicatlas.site",
+      },
+    },
+    gallery: [
+      {
+        device: "desktop",
+        shot: { src: "/images/shots/clinicatlas/today", alt: "Asha Family Clinic’s Today screen shows each doctor’s current token, waiting count and completed visits.", frame: "screen" },
+        caption: "Reception’s view across the consulting rooms. The people and figures are from the fictional Asha Family Clinic.",
+      },
+      {
+        device: "mobile",
+        shot: { src: "/images/shots/clinicatlas/queue", alt: "The phone queue shows 14 waiting and offers buttons to issue a token and call the next patient." },
+        caption: "Reception can issue a token or call the next patient from a phone.",
+      },
+      {
+        device: "desktop",
+        shot: { src: "/images/shots/clinicatlas/billing", alt: "An itemised sample bill shows a consultation, a procedure, medicine, a recorded payment and a zero balance.", frame: "screen" },
+        caption: "The paid bill keeps the charges, payment and receipt together.",
+      },
+    ],
+    page: {
+      overview: [
+        "ClinicAtlas began with a clinic in Kerala and a doctor in Tamil Nadu who approached our team at Launchr Space. One ordinary walk-in gave us a way to think through the build. Reception needs to know whose turn it is, the doctor needs the patient’s history, and the cashier needs to know what to charge.",
+        "We built the app around the visit. Reception opens it by issuing a token. The doctor picks it up from the queue and writes the prescription. Completing the consultation opens a draft bill for accounts to check and settle.",
+      ],
+      flow: {
+        title: "What each desk sees",
+        steps: [
+          { title: "Reception", body: "Find a returning patient or register a walk-in, assign a doctor and issue a queue token. The waiting-room screen shows the token being called." },
+          { title: "Consultation", body: "Open the next visit, review the patient’s earlier notes and write a prescription that can be printed on clinic letterhead." },
+          { title: "Accounts", body: "Review the draft charges, record the payment and print a receipt. The bill keeps the outstanding balance visible." },
+        ],
+      },
+      features: [
+        "A shared queue with a waiting-room display and a phone view for staff",
+        "Prescription and invoice PDFs that the clinic can print",
+        "An installable web app with a local clinic-PC or hosted database option",
+      ],
+      hard: [
+        { title: "Registering a walk-in with the server offline", body: "The browser stores the registration and token together with the changes it still needs to send. In the project’s offline test, both survived the interruption and synced after the server restarted." },
+        { title: "Two devices editing the same note", body: "A clinician might edit a note on one device before another has synced. The sync engine preserves both versions and flags the conflict so staff can review the difference." },
       ],
     },
   },

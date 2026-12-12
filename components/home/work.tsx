@@ -232,14 +232,15 @@ export function Work() {
         <div className="mt-14 grid gap-4 md:grid-cols-12 md:gap-5">
           <ProjectTile slug="ngram-iphone" media="phone" i={0} className="md:col-span-6" />
           <ProjectTile slug="hellotag" media="phone" i={1} className="md:col-span-6" />
-          <ProjectTile slug="fieldatlas" media="desktop" i={0} className="md:col-span-6" />
-          <ProjectTile slug="langfree" media="desktop" i={1} className="md:col-span-6" />
-          <ProjectTile slug="ngram-ai-studio" media="desktop" i={0} className="md:col-span-6" />
-          <ProjectTile slug="rivayat-art" media="desktop" i={1} className="md:col-span-6" />
-          <ProjectTile slug="tidelathe" media="desktop" i={0} className="md:col-span-6" />
-          <ProjectTile slug="rivayat-export" media="desktop" i={1} className="md:col-span-6" />
-          <ProjectTile slug="drape" media="desktop" i={0} className="md:col-span-6" />
-          <ProjectTile slug="ai-video-editor" media={visuals.video} i={1} className="md:col-span-6" />
+          <ProjectTile slug="clinicatlas" media="desktop" i={0} className="md:col-span-6" />
+          <ProjectTile slug="fieldatlas" media="desktop" i={1} className="md:col-span-6" />
+          <ProjectTile slug="langfree" media="desktop" i={0} className="md:col-span-6" />
+          <ProjectTile slug="ngram-ai-studio" media="desktop" i={1} className="md:col-span-6" />
+          <ProjectTile slug="rivayat-art" media="desktop" i={0} className="md:col-span-6" />
+          <ProjectTile slug="tidelathe" media="desktop" i={1} className="md:col-span-6" />
+          <ProjectTile slug="rivayat-export" media="desktop" i={0} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="drape" media="desktop" i={1} className="md:col-span-6 lg:col-span-4" />
+          <ProjectTile slug="ai-video-editor" media={visuals.video} i={2} className="md:col-span-6 lg:col-span-4" />
 
           <ProjectTile slug="jctsl" media="phone" i={0} className="md:col-span-6 lg:col-span-4" />
           <ProjectTile slug="threadboard" media="desktop" i={1} className="md:col-span-6 lg:col-span-4" />

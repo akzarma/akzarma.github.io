@@ -113,6 +113,49 @@
     "top": "#96b0cb",
     "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOnKAAcc7OYOLlRFi3yAAD+Ud73z2EF9hq51d1uDGTaVCY5RAzm1EaCLh75OL3z+MYqWJsqde7xzvkfCV12AAA="
   },
+  "/images/shots/clinicatlas/billing": {
+    "width": 1440,
+    "height": 900,
+    "widths": [
+      640,
+      1080,
+      1440
+    ],
+    "top": "#ffffff",
+    "blur": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoQAAoAA4BaJaQAAsf8MIgAAP73UIRbCMgY7ut/QAAAAA=="
+  },
+  "/images/shots/clinicatlas/product-site": {
+    "width": 1440,
+    "height": 900,
+    "widths": [
+      640,
+      1080,
+      1440
+    ],
+    "top": "#0e0e0d",
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAoAA4BaJaQAAueLMK3OgAD+8E0/zIC1IwQGtdQ0lJrI4O5VLSFf0DNL3Ih1Jt9+2WXdmHfKGf1dfRAAAA=="
+  },
+  "/images/shots/clinicatlas/queue": {
+    "width": 780,
+    "height": 1580,
+    "widths": [
+      640,
+      780
+    ],
+    "top": "#ffffff",
+    "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoQACAAPu1krU2ppaSiMAgBMB2JaQAAUyz3+5FaKNdgJYgA/vA0F7ynyj85tmcFD9hBdifkE2bfle43DKFlaCkyCEdmZfMQ7YXXqHxTUCnxyA0l6WdAX8x2TU+5evuAeb23suOdy8koqVzUMMhVc0q3AAA="
+  },
+  "/images/shots/clinicatlas/today": {
+    "width": 1440,
+    "height": 900,
+    "widths": [
+      640,
+      1080,
+      1440
+    ],
+    "top": "#ffffff",
+    "blur": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAoAA4BaJaQAAu19iAk4AAD+9yR+UelsP/I9yG7ivX4Oql1lz+cAAAA="
+  },
   "/images/shots/craftmyresume/top": {
     "width": 2880,
     "height": 1800,
