@@ -8,6 +8,7 @@
 //   PORT=5000 npm run preview
 //   NEXT_PUBLIC_BASE_PATH=/portfolio ...      serves the build under that path
 import { createServer } from "node:http";
+import { createReadStream } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,6 +28,8 @@ const types = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".webp": "image/webp",
+  ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
   ".webmanifest": "application/manifest+json",
@@ -78,6 +81,26 @@ createServer(async (req, res) => {
     return;
   }
   if (found?.file) {
+    // Safari probes the first two bytes before it will play a movie.
+    if (extname(found.file) === ".mp4") {
+      const { size } = await stat(found.file);
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "");
+      const start = range ? Number(range[1]) : 0;
+      const end = range?.[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+      if (start > end) {
+        res.writeHead(416, { "Content-Range": `bytes */${size}` }).end();
+        return;
+      }
+      if (range) res.setHeader("Content-Range", `bytes ${start}-${end}/${size}`);
+      res.writeHead(range ? 206 : 200, {
+        "Content-Type": types[".mp4"],
+        "Accept-Ranges": "bytes",
+        "Content-Length": end - start + 1,
+      });
+      if (req.method === "HEAD") res.end();
+      else createReadStream(found.file, { start, end }).pipe(res);
+      return;
+    }
     res.writeHead(200, { "Content-Type": types[extname(found.file)] ?? "application/octet-stream" });
     res.end(await readFile(found.file));
     return;

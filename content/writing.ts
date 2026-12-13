@@ -1,6 +1,7 @@
 export type Post = {
   slug?: string;
   title: string;
+  shortTitle?: string;
   summary: string;
   date: string;
   /** ISO date for metadata and sorting. */
@@ -26,6 +27,7 @@ export const writing: Post[] = [
   {
     slug: "claude-find-conversation",
     title: "I built a search plugin for Claude Code",
+    shortTitle: "A search plugin for Claude Code",
     summary:
       "Finding an old Claude Code session meant grepping encoded folder names. find-conversation searches every session and gives you the command to resume it.",
     date: "Mar 2026",

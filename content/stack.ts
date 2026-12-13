@@ -11,6 +11,7 @@ export type Evidence = { label: string; href: string };
 export type Skill = { name: string; category: Category; used: Evidence[]; note?: string };
 
 const p = {
+  aircontrol: { label: "AirControl", href: "/projects/aircontrol/" },
   clinicatlas: { label: "ClinicAtlas", href: "/projects/clinicatlas/" },
   fieldatlas: { label: "FieldAtlas", href: "/projects/fieldatlas/" },
   threadboard: { label: "Threadboard", href: "https://threadboard-mac.vercel.app/" },
@@ -39,9 +40,9 @@ const p = {
 export const skills: Skill[] = [
   { name: "TypeScript", category: "Languages", used: [p.iphone, p.studio, p.video, p.hellotag, p.clinicatlas, p.rivayat, p.jctsl, p.langfree] },
   { name: "Python", category: "Languages", used: [p.stockgpt, p.inbox, p.plugin] },
-  { name: "JavaScript", category: "Languages", used: [p.fieldatlas, p.deqode] },
+  { name: "JavaScript", category: "Languages", used: [p.aircontrol, p.fieldatlas, p.deqode] },
   { name: "PHP", category: "Languages", used: [p.fieldatlas, p.tidelathe], note: "Drupal 11 and WordPress" },
-  { name: "Swift", category: "Languages", used: [p.threadboard], note: "SwiftUI" },
+  { name: "Swift", category: "Languages", used: [p.aircontrol, p.threadboard], note: "SwiftUI" },
   { name: "Kotlin", category: "Languages", used: [p.executorch] },
   { name: "Ruby", category: "Languages", used: [p.blueshift], note: "Ruby on Rails" },
   { name: "Java", category: "Languages", used: [] },
@@ -49,7 +50,7 @@ export const skills: Skill[] = [
 
   { name: "React", category: "Interfaces", used: [p.studio, p.video, p.rivayat, p.exportDesk, p.stockgpt, p.inbox, p.deqode] },
   { name: "Next.js", category: "Interfaces", used: [p.jctsl, p.drape, p.resume, p.langfree, p.clinicatlas] },
-  { name: "SwiftUI", category: "Interfaces", used: [p.threadboard] },
+  { name: "SwiftUI", category: "Interfaces", used: [p.aircontrol, p.threadboard] },
   { name: "WebGL", category: "Interfaces", used: [p.video] },
   { name: "WebRTC", category: "Interfaces", used: [p.langfree], note: "Peer-to-peer calls, with LiveKit as the option for larger rooms" },
   { name: "MapLibre", category: "Interfaces", used: [p.jctsl] },

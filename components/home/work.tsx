@@ -32,8 +32,8 @@ function Links({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
       {project.page && (
-        <Link href={`/projects/${project.slug}/`} className="link-arrow">
-          How it works
+        <Link href={`/projects/${project.slug}/${project.page.demo ? "#demo" : ""}`} className="link-arrow">
+          {project.page.demo ? "Watch demo" : "How it works"}
           <ArrowRight size={15} />
           <span className="sr-only">: {project.name}</span>
         </Link>
@@ -83,6 +83,34 @@ function Heading({ project }: { project: Project }) {
       <h3 className="display-sm">{project.name}</h3>
       <p className="mt-2 text-[15px] text-ink-3">{project.tagline}</p>
     </div>
+  );
+}
+
+function FeaturedProject({ slug }: { slug: string }) {
+  const project = get(slug);
+  const remote = project.shots?.mobile;
+  const second = project.gallery?.find((g) => g.device === "mobile")?.shot;
+  return (
+    <Tile id={`project-${slug}`} className="md:col-span-12">
+      <div className="grid gap-4 p-2.5 sm:p-3 md:grid-cols-2 md:gap-6">
+        <div
+          className="relative flex items-center justify-center gap-[5%] overflow-hidden rounded-[18px] bg-[color-mix(in_oklab,var(--orb-2)_42%,var(--surface))] py-7 sm:py-9"
+        >
+          {remote && <LivePreview shot={remote} device="mobile" name={project.name} sizes="(min-width: 580px) 184px, 36vw" className="mx-0 w-[36%] max-w-[184px] -translate-y-2" />}
+          {second && <LivePreview shot={second} device="mobile" name={project.name} sizes="(min-width: 580px) 184px, 36vw" className="mx-0 w-[36%] max-w-[184px] translate-y-2" />}
+          <Link href={`/projects/${slug}/`} className="absolute inset-0 rounded-[18px] focus-visible:-outline-offset-4">
+            <span className="sr-only">Explore {project.name}</span>
+          </Link>
+        </div>
+        <div className="flex flex-col items-start justify-center gap-5 px-3 pb-4 pt-2 sm:px-5 sm:py-6 lg:p-10">
+          <Meta project={project} />
+          <Heading project={project} />
+          <p className="max-w-[42ch] text-[15px] leading-relaxed text-ink-2">{project.summary}</p>
+          <Stack items={project.stack} />
+          <Links project={project} />
+        </div>
+      </div>
+    </Tile>
   );
 }
 
@@ -230,6 +258,7 @@ export function Work() {
         </div>
 
         <div className="mt-14 grid gap-4 md:grid-cols-12 md:gap-5">
+          <FeaturedProject slug="aircontrol" />
           <ProjectTile slug="ngram-iphone" media="phone" i={0} className="md:col-span-6" />
           <ProjectTile slug="hellotag" media="phone" i={1} className="md:col-span-6" />
           <ProjectTile slug="clinicatlas" media="desktop" i={0} className="md:col-span-6" />
