@@ -7,7 +7,7 @@ import { asset } from "@/content/profile";
 import styles from "./project-demo.module.css";
 
 function setCaptionMode(track: TextTrack, enabled: boolean) {
-  track.mode = enabled ? "showing" : "disabled";
+  track.mode = enabled ? "showing" : "hidden";
 }
 
 export function ProjectDemo({ demo, label, preview = false }: { demo: Demo; label: string; preview?: boolean }) {
@@ -36,20 +36,27 @@ export function ProjectDemo({ demo, label, preview = false }: { demo: Demo; labe
         if (video.autoplay && video.paused) setNeedsTap(true);
       });
     }
+    // The initial pageshow can arrive after someone has already tapped Play.
+    function restore(event: PageTransitionEvent) {
+      if (event.persisted) sync();
+    }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      // Fetch the caption cues before the first line, without showing them by default.
+      const track = video.textTracks[0];
+      if (visible && track?.mode === "disabled") setCaptionMode(track, false);
       sync();
     });
     observer.observe(video);
     document.addEventListener("visibilitychange", sync);
-    window.addEventListener("pageshow", sync);
+    window.addEventListener("pageshow", restore);
     reduced.addEventListener("change", sync);
     return () => {
       video.autoplay = false;
       video.pause();
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
-      window.removeEventListener("pageshow", sync);
+      window.removeEventListener("pageshow", restore);
       reduced.removeEventListener("change", sync);
     };
   }, []);

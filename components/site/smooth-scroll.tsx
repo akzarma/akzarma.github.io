@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 
@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
  */
 export function SmoothScroll() {
   const pathname = usePathname();
+  const previousPath = useRef(pathname);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,8 +30,10 @@ export function SmoothScroll() {
     };
   }, []);
 
-  // Start each page at the top unless the URL targets an anchor.
+  // Keep a scroll to the Work cards made before hydration. Only reset on navigation.
   useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
     if (window.location.hash) return;
     window.__lenis?.scrollTo(0, { immediate: true });
   }, [pathname]);
