@@ -64,10 +64,10 @@ export const projects: Project[] = [
     slug: "aircontrol",
     added: "2026-12-13",
     name: "AirControl",
-    tagline: "An iPhone remote for your Mac",
-    shortTagline: "iPhone remote for Mac",
+    tagline: "Vibe code on your Mac from your iPhone",
+    shortTagline: "Vibe code by voice",
     summary:
-      "I built AirControl for movie nights with my Mac plugged into the TV. From the sofa I can skip the intro, turn down the volume or type a search on my iPhone.",
+      "I speak into my iPhone and Wispr Flow types into the app I’m using on my Mac. Even on a walk, I can send a prompt to Codex, review changes or reply to a message.",
     kind: "tool",
     context: "Open source",
     stack: ["Swift", "SwiftUI", "JavaScript", "WebSockets", "Tailscale"],
@@ -119,16 +119,17 @@ export const projects: Project[] = [
       },
       note: "macOS 14 or later. The preview build isn’t notarized by Apple.",
       overview: [
-        "A play button solves the easy part. When a site asks which profile to use, or the subtitles are wrong, I still need a cursor. So I gave most of the phone screen to the trackpad and kept playback within thumb’s reach.",
-        "The Mac runs a menu bar app. Scan its QR code on trusted Wi-Fi and the remote opens in Safari. I save it to the Home Screen so the next movie starts with a tap. The phone remembers the Mac and retries the connection if Wi-Fi drops.",
+        "Say I’m testing a form and the keyboard covers the Save button. I open Screen View on my iPhone, click into Codex on my Mac and tap the mic. “Keep the Save button above the keyboard.” I can check what Wispr Flow typed, hit Return and see the updated preview without going back to my desk.",
+        "I use the same mic to draft a reply in Messages or jot down an idea in Notes. For a link or a line of code, I paste it on my phone, check which Mac app will receive it and tap Send.",
+        "AirControl runs in the Mac menu bar. I scan its QR code on trusted Wi-Fi and save the remote to my iPhone Home Screen. The phone remembers my Mac and reconnects if Wi-Fi drops. When I’m out, I use Tailscale and leave my Mac awake.",
         "Nearby devices can connect automatically by default. Anyone on that network can control the Mac and, with screen recording allowed, see its unlocked display. On a shared network, turn off auto-connect in the Mac app to review new devices.",
       ],
       features: [
-        "Move the pointer with one finger, scroll with two and tap with both to right-click.",
-        "Seek through supported videos during playback. Swipe directly on Volume or Brightness to adjust either one.",
+        "Dictate into the selected text field with Wispr Flow on the Mac. This experimental feature requires macOS 15 or later.",
         "Turn the phone sideways in Screen View to see the Mac display and use the whole picture as a trackpad.",
-        "Type or paste a draft, check which Mac app has focus and send the text in one go.",
-        "Use the experimental voice mode with Wispr Flow on macOS 15 or later. The phone doubles as a microphone.",
+        "Move the pointer with one finger, scroll with two and tap with both to right-click.",
+        "Pause the music, skip a song or switch a movie to full screen. Scrub through supported videos during playback.",
+        "Swipe directly on Volume or Brightness, or tap either one for a larger slider.",
       ],
       hard: [
         {
