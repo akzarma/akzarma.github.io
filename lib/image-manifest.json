@@ -113,6 +113,45 @@
     "top": "#96b0cb",
     "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOnKAAcc7OYOLlRFi3yAAD+Ud73z2EF9hq51d1uDGTaVCY5RAzm1EaCLh75OL3z+MYqWJsqde7xzvkfCV12AAA="
   },
+  "/images/shots/aircontrol/away": {
+    "width": 393,
+    "height": 793,
+    "widths": [
+      393
+    ],
+    "top": "#0f0f11",
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoQACAAPu1iqU2ppaOiMAgBMB2JaQABHuj9a77QhDEc8wAA/v1XlWzetsFprLTwUWNtZSlHXcIUK7wzm/qORMj1ArE2kE4+jOm7DE8ZTEdqH2hMEAA="
+  },
+  "/images/shots/aircontrol/keyboard": {
+    "width": 786,
+    "height": 1600,
+    "widths": [
+      640,
+      786
+    ],
+    "top": "#0f0f11",
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoQACEAPtlapE2oJSOiNUgBABsJaQAAmCS2+vwIRgAA/vCKqMhVoGoHzwM/0YoSWevQR0d4FZPnWCrbw63kDmEAAAA="
+  },
+  "/images/shots/aircontrol/remote": {
+    "width": 786,
+    "height": 1600,
+    "widths": [
+      640,
+      786
+    ],
+    "top": "#1c1d20",
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQAwCdASoQACEAPu1kqk4ppaQjKqwBMB2JaQAATysndwSXK3AAAP7uF+3zGLTGKXN+pHN57rw9SMAilZPyoXsOInor1DpzK4fmK+ogm/CvmslkxB5W4UvROZ4JlXd44GgmZGWc+EaX4xhQe7a3adRIxZ7v/XrVoFAAAA=="
+  },
+  "/images/shots/aircontrol/voice": {
+    "width": 786,
+    "height": 1704,
+    "widths": [
+      640,
+      786
+    ],
+    "top": "#0f0f11",
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQACMAPulgp02pJaOiNVgIASAdCWUAzuxKP/1vwoKHQAD+8Ry+ikROqof7DgUYirFmJq8YF3st3DemdLtZFqtrCcFSCyvVQesd3ztr/oo1hQAA"
+  },
   "/images/shots/clinicatlas/billing": {
     "width": 1440,
     "height": 900,

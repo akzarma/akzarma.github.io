@@ -10,11 +10,12 @@ export const dynamic = "force-static";
 const REVAMP = "2026-12-03";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const latest = [REVAMP, ...projectsWithPages.map((p) => p.added), ...writing.map((post) => post.iso)].sort().at(-1);
   const pages: MetadataRoute.Sitemap = [
-    { url: absoluteUrl("/"), lastModified: REVAMP, changeFrequency: "monthly", priority: 1 },
+    { url: absoluteUrl("/"), lastModified: latest, changeFrequency: "monthly", priority: 1 },
     ...projectsWithPages.map((p) => ({
       url: absoluteUrl(`/projects/${p.slug}/`),
-      lastModified: REVAMP,
+      lastModified: p.added > REVAMP ? p.added : REVAMP,
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Orb } from "@/components/fx/thinking-orb";
+import { RecentPill } from "@/components/home/recent-pill";
 import { ProjectJump } from "@/components/home/project-jump";
 import { ArrowRight, Mail } from "@/components/site/icons";
 import { Magnetic } from "@/components/site/magnetic";
@@ -9,7 +9,23 @@ import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { writing } from "@/content/writing";
 
-const latest = writing[0];
+// Mix the two newest entries from each collection, starting with the most recent.
+const recentProjects = projects
+  .map((p) => ({
+    kind: "Project",
+    title: p.name,
+    detail: p.shortTagline ?? p.tagline,
+    href: p.page ? `/projects/${p.slug}/` : `/#project-${p.slug}`,
+    date: p.added,
+  }))
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 2);
+const recentPosts = writing
+  .map((post) => ({ kind: "Post", title: post.shortTitle ?? post.title, detail: "", href: post.href, date: post.iso }))
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 2);
+const feeds = [recentProjects, recentPosts].sort((a, b) => (b[0]?.date ?? "").localeCompare(a[0]?.date ?? ""));
+const recent = [0, 1].flatMap((i) => feeds.flatMap((feed) => feed.slice(i, i + 1)));
 
 function project(slug: string) {
   const found = projects.find((p) => p.slug === slug);
@@ -30,18 +46,7 @@ export function Hero() {
       {/* From 1024px the hero fills the first screen. The right side is left open. */}
       <div className="page grid gap-x-10 gap-y-14 pb-20 pt-12 md:pb-24 md:pt-16 lg:min-h-[calc(100svh-var(--header-h))] lg:content-center lg:pb-[8svh] lg:pt-[4svh] xl:grid-cols-12 xl:items-center">
         <div className="xl:col-span-7">
-          <Link
-            href={latest.href}
-            className="hero-fade group inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-[color-mix(in_oklab,var(--elevated)_70%,transparent)] py-1.5 pl-2 pr-3.5 text-[13.5px] text-ink-2 backdrop-blur transition-colors hover:border-line-strong hover:text-ink"
-            style={{ ["--d" as string]: "0ms" }}
-          >
-            <Orb state="working" size={20} />
-            <span className="min-w-0">
-              <span className="max-sm:sr-only">New post: </span>
-              <span className="text-ink">{latest.title}</span>
-            </span>
-            <ArrowRight size={14} className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
-          </Link>
+          <RecentPill items={recent} />
 
           <h1 id="hero-title" className="display-xl hero-title mt-7">
             <span className="hero-line" style={{ ["--l" as string]: 0 }}>

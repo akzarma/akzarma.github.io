@@ -49,6 +49,8 @@ Pages are exported as `/path/index.html` (`trailingSlash: true`). Next.js also w
 
 Everything the site says lives in `content/`. The rule: only facts that were already on the previous site, in its drafts, or in the FieldAtlas repository and its live site. Nothing estimated, nothing invented; where sources disagreed (for example project status labels), the detail is left out.
 
+The homepage pill alternates between the two most recently added projects and the two most recent posts. Give each new entry its ISO date in `content/projects.ts` (`added`) or `content/writing.ts` (`iso`). The newest item leads on the next build. The optional `shortTagline` for projects and `shortTitle` for posts keep longer labels compact on phones.
+
 ## Old URLs
 
 Every page of the previous site still resolves. `/projects/stockgpt.html` and the other project and blog pages redirect to their new addresses; the two retired project pages (`rag-chat`, `performance-optimization`) and `/projects.html` redirect to the work section. The redirect pages are in `public/`.

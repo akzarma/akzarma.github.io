@@ -21,8 +21,12 @@ export type Section = { heading: string; body: string[] };
 
 export type Project = {
   slug: string;
+  /** ISO date this project joined the portfolio, independent of its display order. */
+  added: string;
   name: string;
   tagline: string;
+  /** Optional compact wording for the homepage pill. */
+  shortTagline?: string;
   summary: string;
   kind: "product" | "tool" | "experiment" | "work";
   context?: string;
@@ -36,6 +40,7 @@ export type Project = {
   gallery?: GalleryItem[];
   /** Detail page content. Projects without it link straight out. */
   page?: {
+    demo?: { src: string; poster: string; captions: string; caption: string; width: number; height: number };
     overview: string[];
     flow?: { title: string; steps: { title: string; body: string }[] };
     features: string[];
@@ -46,7 +51,93 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "aircontrol",
+    added: "2026-12-13",
+    name: "AirControl",
+    tagline: "An iPhone remote for your Mac",
+    shortTagline: "iPhone remote for Mac",
+    summary:
+      "I built AirControl for movie nights with my Mac plugged into the TV. From the sofa I can skip the intro, turn down the volume or type a search on my iPhone.",
+    kind: "tool",
+    context: "Open source",
+    stack: ["Swift", "SwiftUI", "JavaScript", "WebSockets", "Tailscale"],
+    links: [
+      { label: "Download for Mac", href: "https://github.com/akzarma/AirControl/releases/latest/download/AirControl.dmg" },
+      { label: "GitHub", href: "https://github.com/akzarma/AirControl" },
+    ],
+    shots: {
+      mobile: {
+        src: "/images/shots/aircontrol/remote",
+        alt: "The iPhone remote with a large trackpad above playback, volume and brightness controls.",
+      },
+    },
+    gallery: [
+      {
+        device: "mobile",
+        shot: {
+          src: "/images/shots/aircontrol/voice",
+          alt: "AirControl listening for dictation with Wispr Flow.",
+        },
+        caption: "Speak into the phone to type on the Mac.",
+      },
+      {
+        device: "mobile",
+        shot: {
+          src: "/images/shots/aircontrol/keyboard",
+          alt: "A message in the keyboard sheet, ready to send to the Mac.",
+        },
+        caption: "Check the text and its destination before sending.",
+      },
+      {
+        device: "mobile",
+        shot: {
+          src: "/images/shots/aircontrol/away",
+          alt: "The Away from Home connection check shows Ready anywhere.",
+        },
+        caption: "Check the Tailscale connection before leaving home.",
+      },
+    ],
+    page: {
+      demo: {
+        src: "/work/videos/aircontrol.mp4",
+        poster: "/work/videos/aircontrol.webp",
+        captions: "/work/videos/aircontrol.vtt",
+        width: 1080,
+        height: 1350,
+        caption: "A sample dictation with Wispr Flow, shown in an illustrated Mac note.",
+      },
+      note: "macOS 14 or later. The preview build isn’t notarized by Apple.",
+      overview: [
+        "A play button solves the easy part. When a site asks which profile to use, or the subtitles are wrong, I still need a cursor. So I gave most of the phone screen to the trackpad and kept playback within thumb’s reach.",
+        "The Mac runs a menu bar app. Scan its QR code on trusted Wi-Fi and the remote opens in Safari. I save it to the Home Screen so the next movie starts with a tap. The phone remembers the Mac and retries the connection if Wi-Fi drops.",
+        "Nearby devices can connect automatically by default. Anyone on that network can control the Mac and, with screen recording allowed, see its unlocked display. On a shared network, turn off auto-connect in the Mac app to review new devices.",
+      ],
+      features: [
+        "Move the pointer with one finger, scroll with two and tap with both to right-click.",
+        "Seek through supported videos during playback. Swipe directly on Volume or Brightness to adjust either one.",
+        "Turn the phone sideways in Screen View to see the Mac display and use the whole picture as a trackpad.",
+        "Type or paste a draft, check which Mac app has focus and send the text in one go.",
+        "Use the experimental voice mode with Wispr Flow on macOS 15 or later. The phone doubles as a microphone.",
+      ],
+      hard: [
+        {
+          title: "Keeping the pointer under my finger",
+          body: "A normal button can wait for a response. A trackpad feels sluggish if each move waits for the last one. I send movement over a persistent WebSocket and combine small deltas so a swipe stays continuous.",
+        },
+        {
+          title: "Knowing when the mic stops",
+          body: "The secure web app streams phone audio to a virtual microphone on the Mac. AirControl switches Wispr Flow to that input while I speak, then tries to restore the previous mic. If the stream cuts out, two falling notes tell me to stop talking.",
+        },
+        {
+          title: "Leaving the house",
+          body: "At home the phone talks directly to the Mac over Wi-Fi. Away from Home checks a private Tailscale connection with a real round trip. I can test it on cellular while the Mac is still in front of me, then leave the Mac awake and use the same controls from outside.",
+        },
+      ],
+    },
+  },
+  {
     slug: "ngram-iphone",
+    added: "2026-12-04",
     name: "Ngram for iPhone",
     tagline: "Start, review and share an AI video from the phone",
     summary:
@@ -111,6 +202,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hellotag",
+    added: "2026-12-03",
     name: "Hello Tag",
     tagline: "Secure your vehicle, stay connected",
     summary:
@@ -165,8 +257,10 @@ export const projects: Project[] = [
   },
   {
     slug: "clinicatlas",
+    added: "2026-12-12",
     name: "ClinicAtlas",
     tagline: "From a walk-in’s queue token to the final bill",
+    shortTagline: "Outpatient visits",
     summary:
       "A clinic in Kerala and a doctor in Tamil Nadu reached out to us at Launchr Space. We built ClinicAtlas so reception, doctors and accounts can follow the same outpatient visit. The front desk can still issue tokens when the internet drops.",
     kind: "work",
@@ -223,6 +317,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fieldatlas",
+    added: "2026-12-03",
     name: "FieldAtlas",
     tagline: "Evidence management for research and field teams",
     summary:
@@ -280,6 +375,7 @@ export const projects: Project[] = [
   },
   {
     slug: "langfree",
+    added: "2026-12-05",
     name: "LangFree",
     tagline: "Browser meetings with live translation",
     summary:
@@ -356,6 +452,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ngram-ai-studio",
+    added: "2026-12-04",
     name: "Ngram AI Studio",
     tagline: "Product videos from the material a team already has",
     summary:
@@ -417,6 +514,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rivayat-art",
+    added: "2026-12-04",
     name: "Rivayat.art",
     tagline: "Online ordering, payments and store admin",
     summary:
@@ -475,6 +573,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tidelathe",
+    added: "2026-12-04",
     name: "Tidelathe",
     tagline: "Custom WordPress theme and HTML email",
     summary:
@@ -531,6 +630,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rivayat-export",
+    added: "2026-12-04",
     name: "Rivayat export workspace",
     tagline: "Export program eligibility and annual reporting",
     summary:
@@ -584,6 +684,7 @@ export const projects: Project[] = [
   },
   {
     slug: "drape",
+    added: "2026-12-04",
     name: "Drape",
     tagline: "AI virtual try-on for tailoring stores",
     summary:
@@ -651,6 +752,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-video-editor",
+    added: "2026-12-03",
     name: "AI video editor",
     tagline: "Edit videos in plain English",
     summary:
@@ -693,6 +795,7 @@ export const projects: Project[] = [
   },
   {
     slug: "jctsl",
+    added: "2026-12-03",
     name: "JCTSL Unofficial",
     tagline: "A live bus tracker for Jaipur",
     summary:
@@ -709,6 +812,7 @@ export const projects: Project[] = [
   },
   {
     slug: "threadboard",
+    added: "2026-12-03",
     name: "Threadboard",
     tagline: "A local-first board for your coding sessions",
     summary:
@@ -723,6 +827,7 @@ export const projects: Project[] = [
   },
   {
     slug: "executorch-mobile-kit",
+    added: "2026-12-03",
     name: "ExecuTorch Mobile Kit",
     tagline: "Private financial AI, fully on-device",
     summary:
@@ -769,6 +874,7 @@ export const projects: Project[] = [
   },
   {
     slug: "craftmyresume",
+    added: "2026-12-03",
     name: "CraftMyResume AI",
     tagline: "Build a polished resume through chat",
     summary:
@@ -818,6 +924,7 @@ export const projects: Project[] = [
   },
   {
     slug: "inbox-ai",
+    added: "2026-12-03",
     name: "Inbox AI",
     tagline: "Chat with all your emails",
     summary:
@@ -865,6 +972,7 @@ export const projects: Project[] = [
   },
   {
     slug: "stockgpt",
+    added: "2026-12-03",
     name: "StockGPT",
     tagline: "An AI trader that actually reads the market",
     summary:

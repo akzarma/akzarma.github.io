@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/site/icons";
 import { JsonLd } from "@/components/site/json-ld";
 import { imageSize } from "@/components/site/picture";
-import { absoluteUrl, profile } from "@/content/profile";
+import { absoluteUrl, asset, profile } from "@/content/profile";
 import { siteOgImage } from "@/lib/seo";
 import { projectBySlug, projectsWithPages } from "@/content/projects";
 
@@ -70,42 +70,64 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               { name: p.name, path: `/projects/${p.slug}/` },
             ]}
           />
-          <div className="mt-10 flex flex-wrap gap-2">
-            {p.status && (
-              <span className="chip">
-                <span className="status-dot !size-1.5" />
-                {p.status}
-              </span>
+          <div className={page.demo ? "mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_min(38%,420px)] lg:gap-14" : undefined}>
+            <div className="min-w-0">
+              <div className={page.demo ? "flex flex-wrap gap-2" : "mt-10 flex flex-wrap gap-2"}>
+                {p.status && (
+                  <span className="chip">
+                    <span className="status-dot !size-1.5" />
+                    {p.status}
+                  </span>
+                )}
+                {p.context && <span className="chip">{p.context}</span>}
+              </div>
+              <h1 className="display-lg mt-6">
+                <span className="hero-line" style={{ ["--l" as string]: 0 }}>
+                  <span>{p.name}</span>
+                </span>
+              </h1>
+              <p className="title hero-fade mt-5 text-ink-3" style={{ ["--d" as string]: "200ms" }}>
+                {p.tagline}
+              </p>
+              <p className="lede hero-fade mt-8 max-w-[42rem]" style={{ ["--d" as string]: "320ms" }}>
+                {p.summary}
+              </p>
+              <div className="hero-fade mt-10 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ ["--d" as string]: "440ms" }}>
+                {p.links.map((l, i) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener" className={i === 0 ? "btn btn-primary" : "link-arrow"}>
+                    {l.label}
+                    <ArrowUpRight size={16} />
+                  </a>
+                ))}
+                {page.note && <p className="text-[14.5px] text-ink-3">{page.note}</p>}
+              </div>
+              <ul className="hero-fade mt-12 flex flex-wrap gap-1.5 border-t border-line pt-8" aria-label="Built with" style={{ ["--d" as string]: "540ms" }}>
+                {p.stack.map((s) => (
+                  <li key={s} className="mono rounded-md bg-surface-2 px-2.5 py-1.5 text-[12.5px] text-ink-2">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {page.demo && (
+              <figure id="demo" className="mx-auto w-full max-w-[420px] scroll-mt-[calc(var(--header-h)+20px)]">
+                <video
+                  aria-label={p.name + " demo"}
+                  className="block h-auto w-full rounded-[24px] bg-black shadow-lg"
+                  src={asset(page.demo.src)}
+                  poster={asset(page.demo.poster)}
+                  width={page.demo.width}
+                  height={page.demo.height}
+                  preload="none"
+                  controls
+                  playsInline
+                >
+                  <track kind="captions" src={asset(page.demo.captions)} srcLang="en" label="English" />
+                </video>
+                <figcaption className="mt-4 text-center text-[13.5px] leading-snug text-ink-3">{page.demo.caption}</figcaption>
+              </figure>
             )}
-            {p.context && <span className="chip">{p.context}</span>}
           </div>
-          <h1 className="display-lg mt-6">
-            <span className="hero-line" style={{ ["--l" as string]: 0 }}>
-              <span>{p.name}</span>
-            </span>
-          </h1>
-          <p className="title hero-fade mt-5 text-ink-3" style={{ ["--d" as string]: "200ms" }}>
-            {p.tagline}
-          </p>
-          <p className="lede hero-fade mt-8 max-w-[42rem]" style={{ ["--d" as string]: "320ms" }}>
-            {p.summary}
-          </p>
-          <div className="hero-fade mt-10 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ ["--d" as string]: "440ms" }}>
-            {p.links.map((l, i) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener" className={i === 0 ? "btn btn-primary" : "link-arrow"}>
-                {l.label}
-                <ArrowUpRight size={16} />
-              </a>
-            ))}
-            {page.note && <p className="text-[14.5px] text-ink-3">{page.note}</p>}
-          </div>
-          <ul className="hero-fade mt-12 flex flex-wrap gap-1.5 border-t border-line pt-8" aria-label="Built with" style={{ ["--d" as string]: "540ms" }}>
-            {p.stack.map((s) => (
-              <li key={s} className="mono rounded-md bg-surface-2 px-2.5 py-1.5 text-[12.5px] text-ink-2">
-                {s}
-              </li>
-            ))}
-          </ul>
         </div>
       </header>
 
