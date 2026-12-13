@@ -25,7 +25,7 @@ export function RecentPill({ items }: { items: Item[] }) {
     function sync() {
       window.clearInterval(timer);
       if (!document.hidden) {
-        timer = window.setInterval(() => setIndex((n) => (n + 1) % items.length), 4500);
+        timer = window.setInterval(() => setIndex((n) => (n + 1) % items.length), 3000);
       }
     }
     sync();

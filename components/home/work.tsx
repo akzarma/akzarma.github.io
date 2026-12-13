@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { ProjectDemo } from "@/components/home/project-demo";
 import { LivePreview } from "@/components/home/live-preview";
 import { ArrowRight, ArrowUpRight } from "@/components/site/icons";
 import { MagicCard } from "@/components/ui/magic-card";
@@ -88,20 +89,20 @@ function Heading({ project }: { project: Project }) {
 
 function FeaturedProject({ slug }: { slug: string }) {
   const project = get(slug);
-  const remote = project.shots?.mobile;
-  const second = project.gallery?.find((g) => g.device === "mobile")?.shot;
+  const demo = project.page?.demo;
+  if (!demo) throw new Error(`Featured project ${slug} needs a demo`);
   return (
     <Tile id={`project-${slug}`} className="md:col-span-12">
       <div className="grid gap-4 p-2.5 sm:p-3 md:grid-cols-2 md:gap-6">
-        <div
-          className="relative flex items-center justify-center gap-[5%] overflow-hidden rounded-[18px] bg-[color-mix(in_oklab,var(--orb-2)_42%,var(--surface))] py-7 sm:py-9"
+        <Link
+          href={`/projects/${slug}/`}
+          aria-label={`Explore ${project.name}`}
+          className="grid place-items-center rounded-[18px] bg-[color-mix(in_oklab,var(--orb-2)_42%,var(--surface))] p-5 sm:p-7"
         >
-          {remote && <LivePreview shot={remote} device="mobile" name={project.name} sizes="(min-width: 580px) 184px, 36vw" className="mx-0 w-[36%] max-w-[184px] -translate-y-2" />}
-          {second && <LivePreview shot={second} device="mobile" name={project.name} sizes="(min-width: 580px) 184px, 36vw" className="mx-0 w-[36%] max-w-[184px] translate-y-2" />}
-          <Link href={`/projects/${slug}/`} className="absolute inset-0 rounded-[18px] focus-visible:-outline-offset-4">
-            <span className="sr-only">Explore {project.name}</span>
-          </Link>
-        </div>
+          <div className="w-full max-w-[340px] rounded-2xl shadow-lg">
+            <ProjectDemo demo={demo} label={project.name} preview />
+          </div>
+        </Link>
         <div className="flex flex-col items-start justify-center gap-5 px-3 pb-4 pt-2 sm:px-5 sm:py-6 lg:p-10">
           <Meta project={project} />
           <Heading project={project} />
