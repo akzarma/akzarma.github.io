@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ProjectDemo } from "@/components/home/project-demo";
 import { LivePreview } from "@/components/home/live-preview";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/site/icons";
 import { JsonLd } from "@/components/site/json-ld";
 import { imageSize } from "@/components/site/picture";
-import { absoluteUrl, asset, profile } from "@/content/profile";
+import { absoluteUrl, profile } from "@/content/profile";
 import { siteOgImage } from "@/lib/seo";
 import { projectBySlug, projectsWithPages } from "@/content/projects";
 
@@ -111,19 +112,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
             {page.demo && (
               <figure id="demo" className="mx-auto w-full max-w-[420px] scroll-mt-[calc(var(--header-h)+20px)]">
-                <video
-                  aria-label={p.name + " demo"}
-                  className="block h-auto w-full rounded-[24px] bg-black shadow-lg"
-                  src={asset(page.demo.src)}
-                  poster={asset(page.demo.poster)}
-                  width={page.demo.width}
-                  height={page.demo.height}
-                  preload="none"
-                  controls
-                  playsInline
-                >
-                  <track kind="captions" src={asset(page.demo.captions)} srcLang="en" label="English" />
-                </video>
+                <div className="rounded-[24px] shadow-lg">
+                  <ProjectDemo demo={page.demo} label={p.name + " demo"} />
+                </div>
                 <figcaption className="mt-4 text-center text-[13.5px] leading-snug text-ink-3">{page.demo.caption}</figcaption>
               </figure>
             )}

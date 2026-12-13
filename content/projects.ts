@@ -19,6 +19,16 @@ export type GalleryItem = { device: "desktop" | "mobile"; shot: Shot; caption: s
 
 export type Section = { heading: string; body: string[] };
 
+export type Demo = {
+  src: string;
+  preview: string;
+  poster: string;
+  captions: string;
+  width: number;
+  height: number;
+  caption: string;
+};
+
 export type Project = {
   slug: string;
   /** ISO date this project joined the portfolio, independent of its display order. */
@@ -40,7 +50,7 @@ export type Project = {
   gallery?: GalleryItem[];
   /** Detail page content. Projects without it link straight out. */
   page?: {
-    demo?: { src: string; poster: string; captions: string; caption: string; width: number; height: number };
+    demo?: Demo;
     overview: string[];
     flow?: { title: string; steps: { title: string; body: string }[] };
     features: string[];
@@ -100,6 +110,7 @@ export const projects: Project[] = [
     page: {
       demo: {
         src: "/work/videos/aircontrol.mp4",
+        preview: "/work/videos/aircontrol-preview.mp4",
         poster: "/work/videos/aircontrol.webp",
         captions: "/work/videos/aircontrol.vtt",
         width: 1080,
